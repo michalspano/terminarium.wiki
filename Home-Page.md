@@ -1,1 +1,1 @@
-## TODO
+This is the **homepage** of the project `Terminarium` = Terminal + Terrarium.
