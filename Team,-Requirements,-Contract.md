@@ -48,13 +48,13 @@ The following section contains an excerpt from the **Team Contract**.
 
 ### Communication platform
 
-- Principle platform – `Discord` ![Discord Logo](.placeholder/path)
+- Principle platform – `Discord`
 
 ### Management
 
 1. __PM:__ Michal. Re-election will take place on _April 21st_
 2. __Decisions:__ majority vote; subject to a same-day appeal process followed by a final revote
-3. Principle project management platform – ![ClickUp logo](.placeholder/path)
+3. Principle project management platform
 
 ### Motivation and ambition
 
