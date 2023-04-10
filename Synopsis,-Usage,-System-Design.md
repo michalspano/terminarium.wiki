@@ -1,3 +1,5 @@
+> __Video summary__ (pitch) of the project: [link](https://tinyurl.com/dit113-video-summary)
+
 ## Project's name
 
 The project is entitled _"Terminarium"_, a portmanteau derived from the words __Terrarium__ and __Terminal__ that represents the interplay between the physical components of our integrated system; environmental data is collected from within a terrarium physical sensors that are connected to a terminal.
@@ -24,7 +26,7 @@ Thus, monitoring becomes simple, problems become substantially more detectable, 
 
 The __initial system's design__ is depicted in the following diagram (with an additional legend):
 
-![Initial System Design](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/raw/main/docs/wiki/assets/system-design.jpg)
+![Initial System Design](assets/system-design.jpg)
 
 \*view the __diagram__ in an __uncompressed__ form (full quality): [link](https://tinyurl.com/dit113-init-system-design)
 
