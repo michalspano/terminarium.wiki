@@ -26,7 +26,7 @@ Thus, monitoring becomes simple, problems become substantially more detectable, 
 
 The __initial system's design__ is depicted in the following diagram (with an additional legend):
 
-![Initial System Design](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/raw/main/docs/wiki/assets/system-design.jpg)
+![Initial System Design](images/system-design.jpg)
 
 \*view the __diagram__ in an __uncompressed__ form (full quality): [link](https://tinyurl.com/dit113-init-system-design)
 
