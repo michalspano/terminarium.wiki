@@ -32,14 +32,14 @@ The team has considered the following sensors (as per the initial scope of the p
    
 ## Refined List of Requirements
 
-### Sprint #1
+### Sprint no. 1
 
-A more _refined_ list of requirements as part of the goals for __Sprint #1__ which it is represented by the following __milestone__ ([link](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/milestones/1)) can be obtained within the milestone's definition. Some highlighted requirement specifications (in the form of user stories) are:
+A more _refined_ list of requirements as part of the goals for __Sprint no. 1__, which it is represented by the following __milestone__ ([link](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/milestones/1)), can be obtained within the milestone's definition. Some highlighted requirement specifications (in the form of user stories) are:
 1. As a user, I want the temperature and humidity levels displayed in the Wio Teminal, so that I can check the current status of the enclosure. 
 2. As a user, I want to access to light intensity data, so that I can monitor my terrarium. 
 3. As a user, I want access to moisture data from my terrarium presented in a readable format, so that I can monitor the moisture levels. 
 
-### Sprint #2
+### Sprint no. 2
 
 \<TBA\>
 
