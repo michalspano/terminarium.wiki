@@ -1,5 +1,6 @@
 0. [Home](Home)
-1. [Team, Requirements, Sensors](Team,-Requirements,-Sensors)
-2. [Synopsis, Usage, System-Design](Synopsis,-Usage,-System-Design)
+1. [Synopsis, Usage, System-Design](synopsis_usage_system-design)
+2. [Requirements, System Sensors](requirements_system-sensors)
+3. [Team Contract](team_contract)
 
 [Edit sidebar](/_sidebar/edit)
