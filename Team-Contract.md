@@ -1,5 +1,3 @@
-## Team Contract
-
 The following section contains an excerpt from the **Team Contract**.
 
 ### Meetings
@@ -14,13 +12,13 @@ The following section contains an excerpt from the **Team Contract**.
 
 ### Management
 
-1. __PM:__ Michal. Re-election will take place on _April 21st_
+1. __PM:__ Michal (@spano). Re-election will take place on _April 21st_
 2. __Decisions:__ majority vote; subject to a same-day appeal process followed by a final revote
-3. Principle project management platform
+3. Principle project management platform - `ClickUp`
 
 ### Motivation and ambition
 
-- As a group, we all agree to aim for a GRADE 5
+- As a group, we all agree to aim for a **GRADE 5**
 
 ### Solving conflicts and disagreements
 
