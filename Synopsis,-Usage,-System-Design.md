@@ -29,5 +29,3 @@ The __initial system's design__ is depicted in the following diagram (with an ad
 ![Initial System Design](images/system-design.jpg)
 
 \*view the __diagram__ in an __uncompressed__ form (full quality): [link](https://tinyurl.com/dit113-init-system-design)
-
-<img src="https://fjwp.s3.amazonaws.com/blog/wp-content/uploads/2019/11/02060940/Untitled-design-16.png">
