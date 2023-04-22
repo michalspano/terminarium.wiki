@@ -1,6 +1,8 @@
 ## Scope
 > TODO: List of Requirements / Issues that you Worked on (complete or incomplete). Could be a link to a gitlab label 'Sprint \#3'
 
+The list of **requirements** that the team worked on during this sprint can be found via the `Sprint:3` __label__ at the following link: [__Sprint \#3__](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/issues/?sort=created_date&state=all&label_name%5B%5D=Sprint%3A3&first_page_size=20). 
+
 ## Challenges and Lessons Learned
 > TODO: Short description of the main challenges found and what you learned from them.
 
