@@ -1,5 +1,5 @@
 ## Scope
-> TODO: List of Requirements / Issues that you Worked on (complete or incomplete). Could be a link to a gitlab label 'Sprint \#1'
+> TODO: List of Requirements / Issues that you Worked on (complete or incomplete). Could be a link to a gitlab label 'Sprint \#2'
 
 ## Challenges and Lessons Learned
 > TODO: Short description of the main challenges found and what you learned from them.
