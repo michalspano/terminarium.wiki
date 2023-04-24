@@ -18,4 +18,6 @@ As part of __Sprint 1__, the team members have majorly applied the knowledge acq
 
 ## Video Demo
 
-TODO: add `HTML` __embedded__ video here.
+- [__Sprint #1__ Video Demo](https://youtu.be/Tl1SKAAZZEI) via YouTube
+- Additional [Terminarium `CLI` Demo](https://youtu.be/Gz2omDNVtLk)
+- Slides: [__Sprint #1__ Presentation](https://docs.google.com/presentation/d/1fSyF8DthaNrn-fpp6jxSoDXgLqFuAjDsFWb1ws3Axhs/edit?usp=sharing)
