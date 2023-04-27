@@ -1,3 +1,5 @@
+The __milestone__ can be found at the following link: [__Sprint \#1__](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/milestones/4).
+
 ## Objective
 
 > The objective of the milestone should be clearly stated, outlining the purpose of the milestone and the specific goals to be achieved.
