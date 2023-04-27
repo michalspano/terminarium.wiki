@@ -2,7 +2,7 @@
 1. [Sprint \#1 Delivery](Sprint-1-Delivery)
     1. [Sprint #1 Challenges](Sprint-1-Challenges)
 2. [Sprint \#2 Delivery](Sprint-2-Delivery)
-    2. [Sprint #2 Challenges](Sprint-2-Challenges)
+    1. [Sprint #2 Challenges](Sprint-2-Challenges)
 3. [Sprint \#3 Delivery](Sprint-3-Delivery)
     1. [Stretch Milestone Delivery](Stretch-Milestone-Delivery)
 4. [Team Contract](Team-Contract)
