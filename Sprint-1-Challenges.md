@@ -23,6 +23,11 @@ A considerable source of confusion came from ascertaining what information was t
 Discipline with regard to all processes on 'GitLab' needed to be cultivated as team members familiarized themselves with the platform. Details like forgetting to change status labels or including issue numbers in commit messages were commonplace, but expected. Eventually, as we learned our way around it, these oversights lessened. This challenge was solved definitively by producing our [__Code of Conduct__](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/blob/main/CONTRIBUTING.md), which codifies concrete contribution standards and even includes a checklist for team members to memorize. When in doubt, we can fall back on this.
 
 
-These challenges were overcome in large part thanks to [__Michal__](https://git.chalmers.se/spano), who had thorough prior experience and mentored us in its use. Through the oversight of his expertise and the additional guidance of our assigned teaching assistants, team members grasped the core concepts and learned the checklist of 
+All of these challenges were overcome in large part thanks to [__Michal__](https://git.chalmers.se/spano), who had thorough prior experience and mentored us in its use. Through the oversight of his expertise and the additional guidance of our assigned teaching assistants, team members grasped the core concepts and learned the checklist of 
 
 ## Wio Terminal
+
+Microcontrollers in general were new to several of our team members and required much learning of the software used in harnessing them (__Arduino IDE__) and its corresponding language (`C++` and `C`). The Wio Terminal specifically, as a relatively new piece of hardware, lacks the kind of documentation available on the internet that other more well established microcontrollers have, making it more difficult for us to learn about it and troubleshoot issues. In particular:
+
+### Parallel sensor reading & grove connectors
+Our project required the parallel use of 5 physical sensors. We expected to be able to connect them all to the Wio Terminal's 2 grove ports using port hubs. However, this proved to be impossible, as the first grove port only supports 1 connection, and the second is an I2C port that our sensors did not support. This challenge was solved by making use of the 40-pin GPIO on the back of the Wio Terminal and connecting  4 of the sensors to its pins (and 1 to the grove port).
