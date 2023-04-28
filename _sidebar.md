@@ -11,6 +11,7 @@
    2. [Sprint \#3 Challenges](Sprint-3-Challenges)
 5. [Stretch Milestone](Stretch)
    1. [Stretch Milestone Delivery](Stretch-Milestone-Delivery)
+   2. [Stretch Milestone Challenges](Stretch-Milestone-Challenges)
 6. [Team Contract](Team-Contract)
 
 [Edit sidebar](/_sidebar/edit)
