@@ -1,1 +1,1 @@
-TODO: write about the challenges for `Sprint #1`.
+TODO: write about the challenges for `Stretch` milestone.
