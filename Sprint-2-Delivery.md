@@ -6,6 +6,11 @@ The list of **requirements** that the team worked on during this sprint can be f
 ## Challenges and Lessons Learned
 > TODO: Short description of the main challenges found and what you learned from them.
 
+WIP:
+##### **Web Development Process**
+To reach the desired goals for `Sprint 2`, the Front-End sub-team had to go through a _crash-course_ in web-development in under a week, which included video-tutorials in `HTML`, `CSS` and `JavaScript`, as well as a *Codecademy*-course _Learn Vue.js_ in addition to a lot of reading the official documentation to understand the Vue framework. 
+
+
 ## Learning Outcomes
 > TODO: 1-2 sentences for about the course's concepts used by the team in this Sprint and their application in their project.     
 >> Examples: Git workflow, requirements tracing, documentation, MQTT, Arduino IDE, etc. Refer to topics that your components publish/subscribe, or different issues that were hard/easy to break down or complete, etc.
