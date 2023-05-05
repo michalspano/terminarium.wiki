@@ -113,8 +113,7 @@ TODO: provide a list of the technical stack and tools used in the project. Moreo
 TODO: provide a list of acknowledgements that are relevant to the project.
 
 ## Contributing
-
-TODO: provide the contributing guidelines, these ought to be spcified via the `CONTRIBUTING.md` file of the repository.
+The contributing guidelines for the Terminarium project should be adhered to by all contributors as specified by the guidelines in the document: [`CONTRIBUTING.md`](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/blob/1f8d174c6a9bcaf00cedd0d7cce114d175203101/CONTRIBUTING.md).
 
 ## License
 
