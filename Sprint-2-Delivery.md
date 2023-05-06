@@ -39,9 +39,9 @@ However, the team did not succeed in implementing the following issues: #45, #47
 - The team has seen further improvement with applying the `git` **workflow** in practice as well as designing requirements and/or issues. Designing and implementing a `GUI` for the system has also resulted in a better understanding about related concepts
 - The team has implemented `MQTT` related functionality such as th **publishing and subscribing** mechanisms and in the process have gotten a better understanding of these concepts along with working with `Mosquitto`
 - The team has exercised working with a **database** (Firebase Realtime Database) and has gained a better understanding of the concepts related to this topic
-- Working with web-based frameworks such as `Vue.js` and `Node.js` has resulted in a better understanding of the concepts related to these frameworks
-  - Similarly, working with web-based technologies and learning basic principles of web development: `HTML`, `CSS`, `JavaScript`.
-- Moreover, the team has acquired a better understanding of the **Wio Terminal** and its capabilities (e.g. memory optimization, package management, etc.)
+- Working with web-based technologies and learning basic principles of web development: `HTML`, `CSS`, `JavaScript`.
+  - Similarly, working with web-based frameworks such as `Vue.js` and utilities like `Node.js` has resulted in a better understanding of the concepts related to website/web-app development.
+- Moreover, the team has acquired a more profound understanding of the **Wio Terminal** and its capabilities (e.g. memory optimization, package management, etc.)
 
 > TODO: add more learning outcomes here (overall)
 
