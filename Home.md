@@ -100,7 +100,9 @@ TODO: provide a __demo__ of the system's usage.
 
 The __system's design__ is depicted in the following diagram (with an additional legend). The diagram mainly depicts the `MQTT` related components of the system. The primary use case of the `MQTT` protocol is to ensure data flow between the sensors and the terminal. The terminal is responsible for the data processing and the web-based user interface is responsible for the data visualization.
 
-![Initial System Design](images/system-design.jpg)
+![Initial System Design](images/system-design-new.jpg)
+
+<!-- Fix the link -->
 
 \*view the __diagram__ in an __uncompressed__ form (full quality): [link](https://tinyurl.com/dit113-init-system-design)
 
