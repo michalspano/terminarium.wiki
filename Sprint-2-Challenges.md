@@ -1,3 +1,7 @@
+## Web application
+
+TODO:
+
 ## Wio Terminal
 
 __Sprint #2__ provided numerous challenges, primarily stemming from the technical limitations of the Wio Terminal together with the use of external libraries. Together, these factors did not limit our potential to implement our desired features, but did severely impact the complexity of the task.
