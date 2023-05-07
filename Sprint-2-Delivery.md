@@ -43,4 +43,6 @@ However, the team did not succeed in implementing the following issues: #45, #47
 
 ## Video Demo
 
-> TODO: Link to a max 1-minute video demo of your application (can be printing, or just showing that data is being sent). Should be a simple video, no need to be fancy, or edit it!
+- [__Sprint #2__ Video Demo](https://youtu.be/m4xFWUKzHic) via YouTube
+- Slides: [__Sprint #2__ Presentation](https://docs.google.com/presentation/d/1Ebnubfd0kk5lv6jsR7JQEH4gkJGwx3JL77UQKyYLi_A/edit?usp=sharing) via Google Slides
+
