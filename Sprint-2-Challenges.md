@@ -4,7 +4,7 @@ TODO:
 
 ## Wio Terminal
 
-__Sprint 2__ provided numerous challenges, primarily stemming from the technical limitations of the Wio Terminal together with the use of external libraries. Together, these factors did not limit our potential to implement our desired features, but did severely impact the complexity of the task.
+[__Sprint 2__](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/milestones/3#tab-issues) provided numerous challenges, primarily stemming from the technical limitations of the Wio Terminal together with the use of external libraries. Together, these factors did not limit our potential to implement our desired features, but did severely impact the complexity of the task.
 
 ### Program responsiveness - overall & especially of the vibration sensor
 Use of the delay() function to control the loop was causing the program overall to be less responsive. Due to the nature of the vibration sensor readings, using delay() was causing many vibration inputs not to be registered. While it didn't impact the rest of the sensors as drastically, it left the vibration sensor (which needed to show whether it is vibrating second-by-second) virtually useless. The first step to fixing this was replacing the uses of delay() with a custom function that would allow the program to run, but would track elapsed milliseconds and restrict certain functions (like printing and publishing sensor data) to running only after a defined interval. Thus, the vibration inputs are now being read at an extremely fast rate, but are only processed at a manageable interval.
