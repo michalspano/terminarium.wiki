@@ -28,8 +28,8 @@ However, the team did not succeed in implementing the following issues: #45, #47
 
 - As a result of working towards the proposed end product, the team has acquired advanced knowledge in utilizing `MQTT` and the `Mosquitto` utility, while simultaneously coping with the limitations of the **WIO terminal**.
 - Regarding the Wio terminal specifically, the team has faced quite a few challenges with:
--- the responsiveness of the program (particularly the vibration sensor)
--- the **memory limits** of the **Wio Terminal** (particularly with drawing the sprites on the LCD screen while utilising the WiFi library)
+  - The responsiveness of the program (particularly the vibration sensor)
+  - The **memory limits** of the **Wio Terminal** (particularly with drawing the sprites on the LCD screen while utilising the WiFi library)
 
 > TODO: add more challenges (back-end)
 
