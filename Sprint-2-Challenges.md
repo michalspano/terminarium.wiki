@@ -13,7 +13,7 @@ The official Seeed temp&humi sensor library, used for parsing the sensor data in
 ### Hardware memory issues: WiFi library & screen buffer
 Prior to the addition of the MQTT connectivity feature to the Wio Terminal, the way we drew to the LCD screen was using a screen buffer, a practical and fast implementation. However, it was soon discovered that the simultaneous use of the screen buffer with the use of the  [__rpcWiFi__](https://github.com/Seeed-Studio/Seeed_Arduino_rpcWiFi) library to establish wifi connection was impossible due to both taking up an enormous part of the Wio Terminal's available memory. After much research, we could not find an alternative wifi library that was both functional and also more memory efficient. Obviously, MQTT was a non-negotiable feature, so compromise had to be struck with the LCD screen display. We were forced to draw our UI features into the Wio Terminal's screen RAM directly, without the use of a buffer. While this worked, it created a new set of challenges:
 
-### Drawing directly on the Wio Terminal screen
+### Drawing directly to the Wio Terminal screen
 Having to draw directly on the LCD screen instead of using a buffer posed an enormous complication when displaying a dynamic UI. This is because unless you clear the entire screen by overwriting, new elements will just be drawn on top of existing ones. Overwriting in turn would lead to a very noticeable screen flicker/stutter.
 
 The solution to the flicker was to write code logic that would overwrite only the specific sections of the UI that had elements that would update (like sensor readings). This, however, brought its own set of problems, including instances where elements should update but didn't.
