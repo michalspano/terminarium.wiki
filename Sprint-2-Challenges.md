@@ -1,1 +1,21 @@
-TODO: write about the challenges for `Sprint #2`.
+## Wio Terminal
+
+__Sprint #2__ provided numerous challenges, primarily stemming from the technical limitations of the Wio Terminal together with the use of external libraries. Together, these factors did not limit our potential to implement our desired features, but did severely impact the complexity of the task.
+
+### Program responsiveness - overall & especially of the vibration sensor
+Use of the delay() function to control the loop was causing the program overall to be less responsive. Due to the nature of the vibration sensor readings, using delay() was causing many vibration inputs not to be registered. While it didn't impact the rest of the sensors as drastically, it left the vibration sensor (which needed to show whether it is vibrating second-by-second) virtually useless. The first step to fixing this was replacing the uses of delay() with a custom function that would allow the program to run, but would track elapsed milliseconds and restrict certain functions (like printing and publishing sensor data) to running only after a defined interval. Thus, the vibration inputs are now being read at an extremely fast rate, but are only processed at a manageable interval.
+
+However, this didn't fully fix the problem, due to:
+
+### Temperature & Humidity sensor library
+The official Seeed temp&humi sensor library, used for parsing the sensor data into readable celcius and relative humidity readings, was causing also causing delays in the program that were severely affecting the responsiveness of the vibration sensor readings. After peering into the library files, we discovered that the library made frequent use of delay() functions. Rather than tinkering with it ourselves, we found a different external library ([__DHT Non Blocking__](https://github.com/toannv17/DHT-Sensors-Non-Blocking)) that offered precisely the solution--the same temp&humi sensor data parsing without the use of program-stopping delays. Using this, we finally improved the responsiveness of the program and made it lightning fast.
+
+### Hardware memory issues: WiFi library & screen buffer
+Prior to the addition of the MQTT connectivity feature to the Wio Terminal, the way we drew to the LCD screen was using a screen buffer, a practical and fast implementation. However, it was soon discovered that the simultaneous use of the screen buffer with the use of the  [__rpcWiFi__](https://github.com/Seeed-Studio/Seeed_Arduino_rpcWiFi) library to establish wifi connection was impossible due to both taking up an enormous part of the Wio Terminal's available memory. After much research, we could not find an alternative wifi library that was both functional and also more memory efficient. Obviously, MQTT was a non-negotiable feature, so compromise had to be struck with the LCD screen display. We were forced to draw our UI features into the Wio Terminal's screen RAM directly, without the use of a buffer. While this worked, it created a new set of challenges:
+
+### Drawing directly on the Wio Terminal screen
+Having to draw directly on the LCD screen instead of using a buffer posed an enormous complication when displaying a dynamic UI. This is because unless you clear the entire screen by overwriting, new elements will just be drawn on top of existing ones. Overwriting in turn would lead to a very noticeable screen flicker/stutter.
+
+The solution to the flicker was to write code logic that would overwrite only the specific sections of the UI that had elements that would update (like sensor readings). This, however, brought its own set of problems, including instances where elements should update but didn't.
+
+The general difficulty of dealing with this method of drawing continued to complicate every aspect of every other feature designed for the LCD screen, so much so that the code eventually became inelegant and hard to read. While functionality is now perfect (through many hardships), the code is difficult to understand and for now there is no time but to move on to other more pressing project issues.
