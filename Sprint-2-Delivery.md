@@ -28,14 +28,16 @@ However, the team did not succeed in implementing the following issues: #45, #47
 - As a result of working towards the proposed end product, the team has acquired advanced knowledge in utilizing the `MQTT` protocol, while simultaneously coping with the limitations of the **WIO terminal**.
 - Regarding the Wio terminal specifically, the team has faced quite a few challenges with:
   - The responsiveness of the program (particularly the vibration sensor)
-  - The **memory limits** of the **Wio Terminal** (particularly with drawing the sprites on the LCD screen while utilising the WiFi library)
+  - The **memory limits** of the **Wio Terminal** (particularly with drawing the sprites on the LCD screen while utilizing the WiFi library)
 - In terms of developing the `JS` modules, the team has managed to overcome all struggles neatly.
+
+__Further description__ of the encountered challenges can be obtained [here](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/wikis/Sprint-2-Challenges).
 
 ## Learning Outcomes
 
 - The team has seen further improvement with applying the `git` **workflow** (merge conflicts, code reviews) in practice as well as designing requirements and/or issues.
 - Designing and implementing a `GUI` for the system has also resulted in a better understanding about the related concepts.
-- The team has implemented `MQTT` related functionality such as th **publishing and subscribing** mechanisms and in the process have gotten a better understanding of these concepts along with working with `Mosquitto`.
+- The team has implemented `MQTT` related functionality such as the **publishing and subscribing** mechanisms and in the process have gotten a better understanding of these concepts along with working with `Mosquitto`.
 - The team has exercised working with a **database** (Firebase Realtime Database) and has gained a better understanding of the concepts related to the topic.
 - Working with web-based technologies and learning basic principles of web development: `HTML`, `CSS`, `JavaScript`.
   - Similarly, working with web-based frameworks such as `Vue.js` and utilities like `Node.js` has resulted in a better understanding of the concepts related to website/web-app development.
