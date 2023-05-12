@@ -1,6 +1,6 @@
 [Home](Home)
 
-### Project Overview
+##### Project Overview
 
 - [System Design Breakdown](System-Design)
 - [Wio Terminal Specifications](Wio-Terminal-Specifications)
@@ -8,7 +8,7 @@
 - [Continuous Integration (CI)](Continuous-Integration)
 - [Codebase Documentation](Codebase-Documentation)
 
-### Sprints and Milestones
+##### Sprints and Milestones
 
 1. [Sprint \#1](Sprint-1)
    - [Delivery](Sprint-1-Delivery)
@@ -23,7 +23,7 @@
    - [Delivery](Stretch-Milestone-Delivery)
    - [Challenges](Stretch-Milestone-Challenges)
 
-### Miscellaneous
+##### Miscellaneous
 
 - [Team Contract](Team-Contract)
 
