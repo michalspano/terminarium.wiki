@@ -53,7 +53,7 @@ The following section lists the __dependencies and requirements__ for the projec
 
 1. [Wio Seeed Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) (or compatible alternative board)
 2. [Arduino IDE](https://www.arduino.cc/en/software) or [Arduino CLI](https://github.com/arduino/arduino-cli) (for `CLI` usage)
-3. Wio Terminal Board __Library__ (parsed from [link](https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json))
+3. Wio Terminal Board __Library__ ver.1.8.3 or earlier (parsed from [link](https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json))
 4. Grove Temperature And Humidity Sensor __Library__ (accessed on [GitHub](https://github.com/toannv17/DHT-Sensors-Non-Blocking))
 5. PubSubClient __Library__ (accessed on [GitHub](https://github.com/knolleary/pubsubclient/releases/tag/v2.8))
 6. Seed Arduino rpcWiFi __Library__ (accessed on [GitHub](https://github.com/Seeed-Studio/Seeed_Arduino_rpcWiFi)) 
