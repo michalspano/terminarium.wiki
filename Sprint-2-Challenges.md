@@ -1,6 +1,25 @@
 ## Web application
 
-TODO:
+### Learning the Required Concepts
+
+TODO: go over the first half of the sprint and challenges in learning a lot of material while under time pressure
+
+- started by grouping up into two sub-teams: Front- and Back-end
+- first step was to discuss and define what steps were necessary in order to execute the task of developing a website (with most of the team having no prior knowledge of web-development). 
+  - Sidenote: group decided on Vue, @spano decided on using Vite whilst making the configs #29
+- issue #35 merge !29 was where we added the `Front-End-dev-roadmap` detailing the steps necessary
+- discuss the concepts: HTML, CSS, JavaScript, Vue-framework
+
+### Putting the Knowledge Into Practice
+
+TODO: discuss the challenges faced during the second half when developing the website 
+
+- conflicting CSS-stylings (main.css)
+- layout of elements; not scaling properly
+- understanding certain aspects of the Vue framework, for example external props
+- more ??
+- finishing on time
+- working with Git to record the product demo (last Sunday before presentatinos)
 
 ## Wio Terminal
 
