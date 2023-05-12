@@ -1,17 +1,30 @@
-0. [Home](Home)
-1. [Wio Terminal Specifications](Wio-Terminal-Specifications)
-2. [Sprint \#1](Sprint-1)
-   1. [Sprint \#1 Delivery](Sprint-1-Delivery)
-   2. [Sprint #1 Challenges](Sprint-1-Challenges)
-3. [Sprint \#2](Sprint-2)
-   1. [Sprint \#2 Delivery](Sprint-2-Delivery)
-   2. [Sprint #2 Challenges](Sprint-2-Challenges)
-4. [Sprint \#3](Sprint-3)
-   1. [Sprint \#3 Delivery](Sprint-3-Delivery)
-   2. [Sprint \#3 Challenges](Sprint-3-Challenges)
-5. [Stretch Milestone](Stretch)
-   1. [Stretch Milestone Delivery](Stretch-Milestone-Delivery)
-   2. [Stretch Milestone Challenges](Stretch-Milestone-Challenges)
-6. [Team Contract](Team-Contract)
+[Home](Home)
+
+### Project Overview
+
+- [System Design Breakdown](System-Design)
+- [Wio Terminal Specifications](Wio-Terminal-Specifications)
+- [Technical Stack and Tools](Technical-Stack-and-Tools)
+- [Continuous Integration (CI)](Continuous-Integration)
+- [Codebase Documentation](Codebase-Documentation)
+
+### Sprints and Milestones
+
+1. [Sprint \#1](Sprint-1)
+   - [Delivery](Sprint-1-Delivery)
+   - [Challenges](Sprint-1-Challenges)
+2. [Sprint \#2](Sprint-2)
+   - [Delivery](Sprint-2-Delivery)
+   - [Challenges](Sprint-2-Challenges)
+3. [Sprint \#3](Sprint-3)
+   - [Delivery](Sprint-3-Delivery)
+   - [Challenges](Sprint-3-Challenges)
+4. [Stretch Milestone](Stretch)
+   - [Delivery](Stretch-Milestone-Delivery)
+   - [Challenges](Stretch-Milestone-Challenges)
+
+### Miscellaneous
+
+- [Team Contract](Team-Contract)
 
 [Edit sidebar](/_sidebar/edit)

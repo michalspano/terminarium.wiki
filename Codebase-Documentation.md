@@ -1,0 +1,1 @@
+> TODO: write about the documentation of the codebase of the proejct. List the structure of the project with the explanations of the sub-folders, files, components, libraries, etc. Provide a justification for the choice of the structure.

@@ -1,0 +1,1 @@
+> TODO: Write about the **pipeline** used as part of the Continuous Integration process. Furthemore, reason about the choice of the pipeline. List the jobs of the pipeline and provide a description of each job and the purpose it serves.

@@ -1,0 +1,1 @@
+> TODO: Write about the __Technical Stack__ and the __Tools__ used for the project. Furthemore, reason about the choice of the tools.
