@@ -110,7 +110,9 @@ The **system's design** is depicted in the following diagram (with an additional
 
 TODO: provide a list of the technical stack and tools used in the project. Moreover, provide a justification for the choice of the tools.
 
-### Tools
+**Vue.js:** primary framework for Terminarium web app development. Preferred for its simplicity, excellent online resources and documentation, and its component-based architecture that allowed us to write modular, reusable code. In addition, Vue.js has good cross-platform integration, in our case enabling easy setup and communication with Firebase Realtime Database.
+
+### Code-Editing Tools
 **VS Code:** primary code editor, preferred for its versatility and extensibility. Using it, we could seamlessly switch between working in the various languages and various file formats involved in the project. We also used it for the Live Share feature for collaborative coding sessions.
 
 **Arduino IDE:** primary code editor for the Wio terminal program, used to write code in C/C++ and create Arduino .ino files as well as source (.cpp) and header (.h) files. Preferred for the plethora of Arduino-specific libraries easily installable from within the IDE platform.
