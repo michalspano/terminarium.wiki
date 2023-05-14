@@ -2,6 +2,8 @@
 
 # Technical Stack and Tools
 
+This wiki page serves as an overview of the technical stack and tools used for the project and also elaborates on why these choices were made.
+
 ## Table of contents
 
 - [Technical Stack and Tools](#technical-stack-and-tools)
