@@ -4,7 +4,6 @@
 
 This subpage of the wiki acts as a centralized page which documents the codebase in its entirity, in order to give contributors and other interested parties an accessible overview of the codebase.
 
-
 ## Table of Contents
 
 - [Codebase Documentation](#codebase-documentation)
@@ -21,17 +20,30 @@ This subpage of the wiki acts as a centralized page which documents the codebase
         - [AccessButton.vue](#accessbuttonvue)
         - [Avatar.vue](#avatarvue)
         - [Background.vue](#backgroundvue)
-        - [ChooseEnviroment.vue](#chooseenviromentvue)
-    - [Back End](#back-end)
+        - [Chart.vue](#chartvue)
+        - [DefaultPageLayout.vue](#defaultpagelayoutvue)
+        - [Footer.vue](#footervue)
+        - [Header.vue](#headervue)
+        - [Homepage.vue](#homepagevue)
+        - [SelectTerrariumPage.vue](#selectterrariumpagevue)
+        - [SetSensorRanges.vue](#setsensorrangesvue)
+        - [UserSettings.vue](#usersettingsvue)
       - [Modules](#modules)
+        - [averageValues.js](#averagevaluesjs)
+        - [chartGenerator.js](#chartgeneratorjs)
+        - [config.js](#configjs)
+        - [fetch.js](#fetchjs)
+        - [utils.js](#utilsjs)
+    - [Back End](#back-end)
+      - [Modules](#modules-1)
         - [dataHandler.js](#datahandlerjs)
         - [database.js](#databasejs)
         - [mqtt.js](#mqttjs)
-        - [utils.js](#utilsjs)
+        - [utils.js](#utilsjs-1)
 
 ## Wio Terminal
 
-This section documents the code developed for the Wio Terminal
+This section documents the **Wio Terminal** codebase
 
 ### mqtt.h
 
@@ -55,15 +67,15 @@ TODO: Document the contents of this file
 
 ## Terminarium Web Application
 
-TODO: Document the contents of this file
+This section documents the **Terminarium Web Application** codebase
 
 ### Front End
 
-This section documents the code developed for the back-end
+This section documents the code developed for the front-end
 
 #### Components
 
-TODO: Document the contents of this file
+This section docuements the `Vue` components
 
 ##### AccessButton.vue
 
@@ -77,7 +89,59 @@ TODO: Document the contents of this file
 
 TODO: Document the contents of this file
 
-##### ChooseEnviroment.vue
+##### Chart.vue
+
+TODO: Document the contents of this file
+
+##### DefaultPageLayout.vue
+
+TODO: Document the contents of this file
+
+##### Footer.vue
+
+TODO: Document the contents of this file
+
+##### Header.vue
+
+TODO: Document the contents of this file
+
+##### Homepage.vue
+
+TODO: Document the contents of this file
+
+##### SelectTerrariumPage.vue
+
+TODO: Document the contents of this file
+
+##### SetSensorRanges.vue
+
+TODO: Document the contents of this file
+
+##### UserSettings.vue
+
+TODO: Document the contents of this file
+
+#### Modules
+
+This section documents the modules that are part of `terminarium-web`
+
+##### averageValues.js
+
+TODO: Document the contents of this file
+
+##### chartGenerator.js
+
+TODO: Document the contents of this file
+
+##### config.js
+
+TODO: Document the contents of this file
+
+##### fetch.js
+
+TODO: Document the contents of this file
+
+##### utils.js
 
 TODO: Document the contents of this file
 
