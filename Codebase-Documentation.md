@@ -127,7 +127,9 @@ This section documents the modules that are part of `terminarium-web`
 
 ##### averageValues.js
 
-TODO: Document the contents of this file
+`averageValues.js` has the single purpose of calculating the average values for all sensors given a specific time range.
+This is accomplished in the `averageSensorValues(hours)` function. The hours parameter defines how far back in hours from the current time data will be fetched.
+The function returns a *promise* which resolves to a map containing all sensor values with the following structure: `Key: Sensor name, Value: Average sensor reading`. This method is *reliant* on the readSensorRange() for getting the actual sensor values from the database. The average value in itself is calculated by summing all the values and dividing by the number of entries.
 
 ##### chartGenerator.js
 
