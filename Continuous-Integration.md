@@ -78,11 +78,14 @@ To further document the process, this excerpt is taken from the `.gitlab-ci.yml`
 > 'Deploy the project with a log' - use the environment variables to authenticate with Netlify and select the site to deploy.
 > Observe: this is different than the deploy script defined in the package.json file; the reason is, that the GitLab platform is given the environment variables via the CI/CD settings. On the other hand, on the local level, the environment variables are given within the shell instance, and hence `npm run deploy` is sufficient (the netlify-cli package is installed locally and has the access to the environment variables via an authentication process).
 
+Ultimately, an **artifact** is provided, namely `deploy.log` which emulates the **deployment** process. The `deploy.log` file can be obtained within the `GitLab` environment, under the **Pipeline** of the project. To do so, it relies on the `tee` `unix` command.
+
 **Resources:**
 
 - [`Netlify`](https://www.netlify.com/)
 - [`netlify-cli`](https://docs.netlify.com/cli/get-started/)
 - [`env` variables](https://en.wikipedia.org/wiki/Environment_variable)
+- [`tee`](https://www.ibm.com/docs/en/aix/7.2?topic=redirection-displaying-program-output-copying-file-tee-command)
 
 ### Closing Remarks
 
