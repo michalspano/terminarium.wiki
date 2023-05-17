@@ -27,5 +27,6 @@
 
 - [Team Contract](Team-Contract)
 - [Contribution Guidelines](Contribution-Guidelines)
+- [SCRUM Standup](SCRUM-stand-up)
 
 [Edit sidebar](/_sidebar/edit)
