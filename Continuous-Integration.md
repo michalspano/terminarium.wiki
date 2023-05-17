@@ -69,10 +69,20 @@ __Note:__ the `deploy-job` does not deploy `build` to the **production** environ
 
 This way, the **website-based application** can be previewed in a website browser, before it is deployed to the **production** environment. The **production** environment is the **live** environment of the project. It is the environment that is accessible to the end-users of the project, and must be thus taken with the **utmost care**.
 
+__Observe:__ the **deployment** process defined via `npm` (through `package.json`'s configuration) is different from the **deployment** process defined via the `deploy-job`. Put simply, if a user (or the develop, or any person interacting with the project) executes `npm run deploy`/`npm run deploy:prod` on a local machine, they will be prompted to enter the `Netlify` credentials and go through the **authentication** process. On the other hand, in terms of the **pipeline**, it is not possible to proceed with such **authentication** process. Instead, the `env` variables are defined in the **settings** of `GitLab` project, and then, in the `script` of the **job**, invoked via the `$SECRET_NAME` notation to get the value of the `env` variable.
+
+> Suppose we included the `.env` file under **VCS** - the `.env` file would contain the `Netlify` credentials. This would be a **security** issue, as the `.env` file would be accessible to anyone with access to the **repository**. Therefore, the `env` variables are defined in the **settings** of `GitLab` project, and then, in the `script` of the **job**, invoked via the `$SECRET_NAME` notation to get the value of the `env` variable, as stated above.
+
+To further document the process, this excerpt is taken from the `.gitlab-ci.yml` file in the **root** of the repository:
+
+> 'Deploy the project with a log' - use the environment variables to authenticate with Netlify and select the site to deploy.
+> Observe: this is different than the deploy script defined in the package.json file; the reason is, that the GitLab platform is given the environment variables via the CI/CD settings. On the other hand, on the local level, the environment variables are given within the shell instance, and hence `npm run deploy` is sufficient (the netlify-cli package is installed locally and has the access to the environment variables via an authentication process).
+
 **Resources:**
 
 - [`Netlify`](https://www.netlify.com/)
 - [`netlify-cli`](https://docs.netlify.com/cli/get-started/)
+- [`env` variables](https://en.wikipedia.org/wiki/Environment_variable)
 
 ### Closing Remarks
 
