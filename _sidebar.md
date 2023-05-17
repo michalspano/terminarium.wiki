@@ -26,5 +26,6 @@
 ##### Miscellaneous
 
 - [Team Contract](Team-Contract)
+- [Contribution Guidelines](Contribution-Guidelines)
 
 [Edit sidebar](/_sidebar/edit)
