@@ -14,6 +14,7 @@ This subpage of the wiki acts as a centralized page which documents the codebase
     - [pins.h](#pinsh)
     - [screen\_control.cpp](#screen_controlcpp)
     - [screen\_draw.cpp](#screen_drawcpp)
+    - [user\_input.cpp](#user_inputcpp)
     - [utils.cpp](#utilscpp)
   - [Terminarium Web Application](#terminarium-web-application)
     - [Front End](#front-end)
@@ -44,7 +45,7 @@ This subpage of the wiki acts as a centralized page which documents the codebase
 
 ## Wio Terminal
 
-This section documents the **Wio Terminal** codebase. Note that all `.cpp` source files have a corresponding `.h` header file.
+This section documents the **Wio Terminal** codebase. Note that all `.cpp` source files have a corresponding `.h` header file. Further comprehensive line-by-line documentation can be viewed in the source code itself.
 
 ### Terminarium.ino
 
@@ -93,7 +94,7 @@ Contains all the functions for drawing onto the **Wio Terminal's** LCD screen, e
 
 Drawing is done directly to the LCD display (not using a buffer), so dynamic screens like dashboard and sensor screens need to clear themselves before new elements can be drawn on top. To prevent this causing a flicker on every interval: 1) the clear is done by drawing smallest possible background-colored rectangle over the changing element, and 2) old sensor values are kept track of so elements are redrawn only when they change, or when screen changes. 
 
-Functions are divided into sections:
+Functions are divided by sections:
 * **GENERAL**: contains the general `drawScreen()` function that calls further subfunctions to draw the screen according to currently defined screen state.
 
 * **HEADER**: contains functions that draw the Terminarium logo header at the top of the screen, present in every single screen, as well as icons denoting whether `WiFi` and `MQTT` connections are currently established.
@@ -108,9 +109,24 @@ Functions are divided into sections:
 
 * **MISC**: Contains miscellaneous functions for clearing the screen (i.e. overwriting the screen with a black rectangle), calculating the starting X position for any given length String so it is drawn in the center of the screen, drawing triangle graphics (denoting screen navigation through directional button presses) and a dot...dot...dot animation (used in the `Wifi` and `MQTT` connection screens).
 
+### user_input.cpp
+
+Contains a multidimensional array containing all the characters that are included in the onscreen keyboard in the user input screen, as well as functions that are called upon button press.
+
+These functions either alter the position of the highlight cursor to navigate through the keyboard (directional buttons), or add to / remove from / submit the currently inputted String.
+
+Also contains 3 variables that store the inputted Strings (corresponding to each modifiable network detail, namely `SSID`, `WiFi` password and `MQTT` broker address) so that they can be passed on to `screen_draw.cpp` to be drawn as they are typed in real-time.
+
 ### utils.cpp
 
-TODO: Document the contents of this file
+Contains utility functions used throughout the program. It is divided into sections:
+* **PROGRAM INTERVAL**: contains the function responsible for calculating whether the defined interval (in ms) has elapsed, returning a boolean accordingly. Various functions throughout the program rely on this return value to execute.
+
+* **SENSOR SUBROUTINES**: parsing functions specific to the functionality of the sensors. These include a read function for the **temperature & humidity** sensor that determines the interval at which readings should be made, parses them and stores them in an array (for which use of the [DHT-Sensors-Non-Blocking](https://github.com/toannv17/DHT-Sensors-Non-Blocking) library is made). It also includes parsing functions for the **vibration** sensor (converts int signal to a String value) and all the rest of the sensors (maps data to a % out of 100).
+
+* **UPDATE SENSOR RANGES**: contains the array that stores the upper and lower acceptable ranges for each sensor type, as well as functions that updates this array by receiving (via `MQTT`), validating and parsing new incoming ranges.
+
+* **FORMAT OUTPUT**: contains functions that format output data, primarily 3 overloaded `toString` methods used throughout the program, but also a separator macro used for formatting output to serial monitor.
 
 ## Terminarium Web Application
 
