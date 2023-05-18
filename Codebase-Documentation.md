@@ -12,9 +12,9 @@ This subpage of the wiki acts as a centralized page which documents the codebase
     - [Terminarium.ino](#Terminariumino)
     - [mqtt.cpp](#mqttcpp)
     - [pins.h](#pinsh)
-    - [screen\_control.h](#screen_controlh)
-    - [screen\_draw.h](#screen_drawh)
-    - [utils.h](#utilsh)
+    - [screen\_control.cpp](#screen_controlcpp)
+    - [screen\_draw.cpp](#screen_drawcpp)
+    - [utils.cpp](#utilscpp)
   - [Terminarium Web Application](#terminarium-web-application)
     - [Front End](#front-end)
       - [Components](#components)
@@ -108,7 +108,7 @@ Functions are divided into sections:
 
 * **MISC**: Contains miscellaneous functions for clearing the screen (i.e. overwriting the screen with a black rectangle), calculating the starting X position for any given length String so it is drawn in the center of the screen, drawing triangle graphics (denoting screen navigation through directional button presses) and a dot...dot...dot animation (used in the `Wifi` and `MQTT` connection screens).
 
-### utils.h
+### utils.cpp
 
 TODO: Document the contents of this file
 
