@@ -90,7 +90,7 @@ Each button function has a debouncing operation that reduces the occurrence of u
 
 ### screen_draw.cpp
 
-Contains all the functions for drawing onto the **Wio Terminal's** LCD screen, enabled by importing the [TFT_eSPI](https://github.com/Bodmer/TFT_eSPI) library. Every interval, general `drawScreen()` function is called from the `Terminarium.ino` main program loop which calls specific subfunction to draw whichever screen corresponds to the currently defined screen state. 
+Contains all the functions for drawing onto the **Wio Terminal's** LCD screen, enabled by importing the [TFT_eSPI](https://github.com/Bodmer/TFT_eSPI) library. Once every interval, general `drawScreen()` function is called from the `Terminarium.ino` main program loop, which calls specific subfunctions to draw whichever screen corresponds to the currently defined screen state. 
 
 Drawing is done directly to the LCD display (not using a buffer), so dynamic screens like dashboard and sensor screens need to clear themselves before new elements can be drawn on top. To prevent this causing a flicker on every interval: 1) the clear is done by drawing smallest possible background-colored rectangle over the changing element, and 2) old sensor values are kept track of so elements are redrawn only when they change, or when screen changes. 
 
