@@ -50,17 +50,17 @@ This section documents the **Wio Terminal** codebase. Note that all `.cpp` sourc
 This contains the main program sketch for the **Wio Terminal**. It imports the code from all of the below files, initializes the peripherals (sensors, LCD screen and navigational buttons) and executes the main program loop.
 
 The program loop is further divided into sections:
-* Reading: contains functions for reading the current sensor values and storing them in variables.
+* **READING**: contains functions for reading the current sensor values and storing them in variables.
 
-* Parsing: contains functions to parse the stored raw data into humanly comprehensible values. For the **temperature & humidity** sensor this involves parsing into Celcius and % Relative Humidity readings. For the **vibration** sensor it involves parsing into an affirmative or negative `String` reading. For the rest of the sensors, the data is mapped to a % out of 100.
+* **PARSING**: contains functions to parse the stored raw data into humanly comprehensible values. For the **temperature & humidity** sensor this involves parsing into Celcius and % Relative Humidity readings. For the **vibration** sensor it involves parsing into an affirmative or negative `String` reading. For the rest of the sensors, the data is mapped to a % out of 100.
 
-* **Printing**: prints the parsed sensor values to the serial monitor.
+* **PRINTING**: prints the parsed sensor values to the serial monitor.
 
-* **Publishing**: publishes the sensor values via the `MQTT` broker using the appropriate topic names (defined via macros, unique to each sensor reading type).
+* **PUBLISHING**: publishes the sensor values via the `MQTT` broker using the appropriate topic names (defined via macros, unique to each sensor reading type).
 
-* **Drawing**: calls the general function to draw directly on the **Wio Terminal's** LCD screen, which itself branches out into modular subfunctions contained in `screen_draw.cpp`.
+* **DRAWING**: calls the general function to draw directly on the **Wio Terminal's** LCD screen, which itself branches out into modular subfunctions contained in `screen_draw.cpp`.
 
-* **Connecting**: calls the functions to connect to `WiFi` and `MQTT` broker, as well as to maintain this connection by conveying a heartbeat. 
+* **CONNECTING**: calls the functions to connect to `WiFi` and `MQTT` broker, as well as to maintain this connection by conveying a heartbeat. 
 
 An important aspect of the program loop is the loop interval. This interval is defined via macro in terms of milliseconds and determines the rate at which certain functions are called. Generally, **Printing** and **Parsing** will occur on every single program loop iteration, while all the rest of the functions will occur once per defined interval. This ensures that the sensors are very responsively gathering readings, but the rest of the program is running at a more humanly perceivable pace.
 
