@@ -32,6 +32,6 @@ If desired, the Wio Terminal can be used as a standalone terrarium monitoring sy
 Connection can still be established at a further time either by clicking the `MID` button from the dashboard / sensor screen, or by restarting the **Wio Terminal** (*see below*). 
 
 ### Restarting the **Wio Terminal**
-Restarting is possible by quickly flicking the power switch on the left side downwards. This will reset the state of the **Wio Terminal**, disconnecting from `WiFi` if currently connected, and run the program from the start (returning to the screen prompting the user to establish `MQTT` connection.
+Restarting is possible by quickly flicking the power switch on the left side downwards. This will reset the state of the **Wio Terminal**, disconnecting from `WiFi` if currently connected, and run the program from the start (returning to the screen prompting the user to establish `MQTT` connection).
 
 
