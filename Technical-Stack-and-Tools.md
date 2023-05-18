@@ -1,4 +1,4 @@
-> TODO: Write about the __Technical Stack__ and the __Tools__ used for the project. Furthemore, reason about the choice of the tools.
+> TODO: Write about the **Technical Stack** and the **Tools** used for the project. Furthemore, reason about the choice of the tools.
 
 # Technical Stack and Tools
 
@@ -24,26 +24,32 @@ This wiki page serves as an overview of the technical stack and tools used for t
 ### `C++`
 
 - Exclusively used in the `Wio Terminal`.
-- `C++` is used in the development of functionalities for the `Wio terminal` because of the abundance of  documentation, learning resources and libraries available, as well as it being supported by `Arduino IDE`.
+- `C++` is used in the development of functionalities for the `Wio terminal` because of the abundance of documentation, learning resources and libraries available, as well as it being supported by `Arduino IDE`.
 
 ### `Arduino IDE`
 
 - Used for working with the wio terminal.
 - `Arduino IDE` is used mainly because of its many essential features for working with microcontrollers such as the `Wio Terminal` being supported by default. The official documentation for getting started with the Wio Terminal also uses `Arduino IDE`.
-
 - TODO: Expand on this section
 
 ## Terminarium web app
 
 ### `JavaScript`
 
-- This project uses `JavaScript` in both the __front-end__ and the __back-end__.
+- This project uses `JavaScript` in both the **front-end** and the **back-end**.
   - TODO: Expand on why.
 
 ### `Vue.js`
 
-- The front-end of the web application is developed using `Vue.js`
-  - TODO: Expand on why this specific framework was chosen over other frontend alternatives.
+`Vue.js` is a JavaScript UI framework. It allows developers to create interactive and dynamic web experiences. `Vue.js` uses a intuitive syntax and has a component-based architecture. 
+The front-end of the web application is developed using `Vue.js`
+
+  #### Why `Vue.js`?
+  - **Documentation and onboarding:** We opted to work with `Vue.js` because it has a relatively short learning curve (compared to React and Angular), making it easier for the team to get up to speed quickly. This quick onboarding was made possible by the `Vue.js` documentation. The comprehensive `Vue.js` documentation, provided by the official team, played a crucial role in our onboarding process. We used their guide which covers all the essential tools to build a `Vue.js` application. That and the abundance of other online material was a large contributor for the team to choose `Vue.js`.
+  
+- **Dynamic content and data:** `Vue.js` is known for its ability to handle dynamic content and data. Its capability to display real-time data updates and dynamically update content based on variable states made it the ideal choice.
+  
+- **Peer recommendations:** `Vue.js` was highly recommended by a team member who had some prior experience working with it. The team member argued for the benefits of the modularity that comes with component based development. That recommendation was re enforced by teaching assistants who also had spent time developing web applications with `Vue.js`. Having someone on the team who was already familiar with Vue.js allowed us to use their expertise to receive guidance and address potential challenges more effectively.
 
 ### `Chart.js`
 
