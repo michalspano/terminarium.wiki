@@ -9,7 +9,8 @@ This subpage of the wiki acts as a centralized page which documents the codebase
 - [Codebase Documentation](#codebase-documentation)
   - [Table of Contents](#table-of-contents)
   - [Wio Terminal](#wio-terminal)
-    - [mqtt.h](#mqtth)
+    - [Terminarium.ino](#Terminarium.ino)
+    - [mqtt.cpp](#mqtt.cpp)
     - [pins.h](#pinsh)
     - [screen\_control.h](#screen_controlh)
     - [screen\_draw.h](#screen_drawh)
@@ -60,7 +61,7 @@ The program loop is further divided into sections:
 
 * **DRAWING**: calls the general function to draw directly on the **Wio Terminal's** LCD screen, which itself branches out into modular subfunctions contained in `screen_draw.cpp`.
 
-* **CONNECTING**: calls the functions to connect to `WiFi` and `MQTT` broker, as well as to maintain this connection by listening. 
+* **CONNECTING**: calls the functions to connect to `WiFi` and `MQTT` broker, as well as to maintain this connection by listening / sending a 'keep-alive' message. 
 
 An important aspect of the program loop is the loop interval. This interval is defined via macro in terms of milliseconds and determines the rate at which certain functions are called. Generally, **Printing** and **Parsing** will occur on every single program loop iteration, while all the rest of the functions will occur once per defined interval. This ensures that the sensors are very responsively gathering readings, but the rest of the program is running at a more humanly perceivable pace.
 
@@ -88,7 +89,7 @@ Each button function has a debouncing operation that reduces the occurrence of u
 
 ### screen_draw.cpp
 
-Contains all the functions for drawing onto the **Wio Terminal's** LCD screen. Every interval, general `drawScreen()` function is called from the `Terminarium.ino` main program loop which calls specific subfunction to draw whichever screen corresponds to the currently defined screen state. 
+Contains all the functions for drawing onto the **Wio Terminal's** LCD screen, enabled by importing the [TFT_eSPI](https://github.com/Bodmer/TFT_eSPI) library. Every interval, general `drawScreen()` function is called from the `Terminarium.ino` main program loop which calls specific subfunction to draw whichever screen corresponds to the currently defined screen state. 
 
 Drawing is done directly to the LCD display (not using a buffer), so dynamic screens like dashboard and sensor screens need to clear themselves before new elements can be drawn on top. To prevent this causing a flicker on every interval: 1) the clear is done by drawing smallest possible background-colored rectangle over the changing element, and 2) old sensor values are kept track of so elements are redrawn only when they change, or when screen changes. 
 
