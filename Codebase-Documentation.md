@@ -103,26 +103,26 @@ Functions are divided by sections:
 
 * **SENSOR SCREENS**: contains functions for drawing the individual sensor screens containing the corresponding reading as well and an indication whether the reading is *OK*, *TOO HIGH* or **TOO LOW**. Displayed readings are color-coded depending on whether they fall in our out of the user-defined ranges.
 
-* **USER INPUT SCREENS**: contains functions for drawing the user input screens, which involve drawing an onscreen keyboard, a highlight cursor that traverses the keyboard and the user inputted String in as it is being written in real-time.
+* **USER INPUT SCREENS**: contains functions for drawing the user input screens, which involve drawing an onscreen keyboard, a highlight cursor that traverses the keyboard and the user inputted string in as it is being written in real-time.
 
 * **CONNECTIVITY SCREENS**: contains functions for drawing all screens relating to establishing `MQTT` connection, including the network info confirmation screen and the pseudo 'loading' screens (`WiFi` and `MQTT` connection screens & update screen) that contain progress bars.
 
-* **MISC**: Contains miscellaneous functions for clearing the screen (i.e. overwriting the screen with a black rectangle), calculating the starting X position for any given length String so it is drawn in the center of the screen, drawing triangle graphics (denoting screen navigation through directional button presses) and a dot...dot...dot animation (used in the `Wifi` and `MQTT` connection screens).
+* **MISC**: Contains miscellaneous functions for clearing the screen (i.e. overwriting the screen with a black rectangle), calculating the starting X position for any given length string so it is drawn in the center of the screen, drawing triangle graphics (denoting screen navigation through directional button presses) and a dot...dot...dot animation (used in the `Wifi` and `MQTT` connection screens).
 
 ### user_input.cpp
 
 Contains a multidimensional array containing all the characters that are included in the onscreen keyboard in the user input screen, as well as functions that are called upon button press.
 
-These functions either alter the position of the highlight cursor to navigate through the keyboard (directional buttons), or add to / remove from / submit the currently inputted String.
+These functions either alter the position of the highlight cursor to navigate through the keyboard (directional buttons), or add to / remove from / submit the currently inputted string.
 
-Also contains 3 variables that store the inputted Strings (corresponding to each modifiable network detail, namely `SSID`, `WiFi` password and `MQTT` broker address) so that they can be passed on to `screen_draw.cpp` to be drawn as they are typed in real-time.
+Also contains 3 variables that store the inputted strings (corresponding to each modifiable network detail, namely `SSID`, `WiFi` password and `MQTT` broker address) so that they can be passed on to `screen_draw.cpp` to be drawn as they are typed in real-time.
 
 ### utils.cpp
 
 Contains utility functions used throughout the program. It is divided into sections:
-* **PROGRAM INTERVAL**: contains the function responsible for calculating whether the defined interval (in ms) has elapsed, returning a boolean accordingly. Various functions throughout the program rely on this return value to execute.
+* **PROGRAM INTERVAL**: contains the function responsible for calculating whether the defined interval (in ms) has elapsed, returning a `boolean` accordingly. Various functions throughout the program rely on this return value to execute.
 
-* **SENSOR SUBROUTINES**: parsing functions specific to the functionality of the sensors. These include a read function for the **temperature & humidity** sensor that determines the interval at which readings should be made, parses them and stores them in an array (for which use of the [DHT-Sensors-Non-Blocking](https://github.com/toannv17/DHT-Sensors-Non-Blocking) library is made). It also includes parsing functions for the **vibration** sensor (converts int signal to a String value) and all the rest of the sensors (maps data to a % out of 100).
+* **SENSOR SUBROUTINES**: parsing functions specific to the functionality of the sensors. These include a read function for the **temperature & humidity** sensor that determines the interval at which readings should be made, parses them and stores them in an array (for which use of the [DHT-Sensors-Non-Blocking](https://github.com/toannv17/DHT-Sensors-Non-Blocking) library is made). It also includes parsing functions for the **vibration** sensor (converts `int` signal to a `String` value) and all the rest of the sensors (maps data to a % out of 100).
 
 * **UPDATE SENSOR RANGES**: contains the array that stores the upper and lower acceptable ranges for each sensor type, as well as functions that updates this array by receiving (via `MQTT`), validating and parsing new incoming ranges.
 
@@ -220,21 +220,25 @@ TODO: Document the contents of this file
 
 ##### dataHandler.js
 
-Contains functions that are passed sensor data as String messages received from the **Wio Terminal** via `MQTT`,. These messages are parsed, processed and stored to the `sensorValues` map together with a formatted timestamp denoting the time that the message was received and saved.
+Contains `saveData()` function that is passed sensor data as `String` messages received from the **Wio Terminal** via `MQTT`. These messages are parsed, processed and stored to the `sensorValues` map together with a formatted timestamp denoting the time that the message was received and saved.
 
 More specifically regarding the way the sensor data is stored:
 * `sensorValues`: sensor data is stored in a map with 6 entries corresponding to 6 sensor types. For each entry, the key is the mqtt topic and the value is an object containing the sensor data and a timestamp of when the data is received. Having the unique sensor topics as keys allows both retrieval of specific sensor data and overwriting it when new incoming data is received.
 
-* `vibrationCount`:  vibration data is a boolean value, useful for real-time monitoring but not for data analysis. Therefore we separately store the number of vibration occurrences (i.e. 'true' values) during each interval and write this number to the database instead of the boolean value stored in the sensorValues map.
+* `vibrationCount`:  vibration data is a `boolean` value, useful for real-time monitoring but not for data analysis. Therefore we separately store the number of vibration occurrences (i.e. 'true' values) during each interval and write this number to the database instead of the `boolean` value stored in the `sensorValues` map.
+
+In addition, at a defined time-interval, the function `writeToDB()` retrieves the current data stored in `sensorValues` and `vibrationCount` (including the timestamps) and passes it to the `write()` function in `database.js` to be written to the **Firebase Realtime Database**.
 
 ##### database.js
 
-TODO: Document the contents of this file
+Contains code that interacts with the **Firebase Realtime Database**. It imports necessary functions from the `Firebase SDK` and initializes the **Firebase** app using the configuration object (*see below*). It sets up a listener to trigger whenever connection status is established or lost.
+
+Most importantly, it defines a function for writing data to the database. When called, the write function is passed a `String` representing the database address where the data should be stored, and the data value itself. The address `String` is exactly the `MQTT` topic name corresponding to the sensor data type, which is formatted in a way that conveniently matches the formatting conventions of the tree-like structure of **Firebase Realtime Database** (e.g. `/terminarium/sensor/<sensor_type>/<timestamp>/<value>`).
 
 ##### mqtt.js
 
-TODO: Document the contents of this file
+Contains config data and function for establishing connection to the `MQTT` broker. Once connected, the function subscribes to the specified topics for receiving sensor data, then passes incoming messages to the `saveData` function under `dataHandler.js`. To do the above, use is made of the `MQTT` client library.
 
 ##### utils.js
 
-TODO: Document the contents of this file
+Contains the **Firebase** configuration object, represented by secrets obtained from the `.env` file in order to maintain the integrity of the database configuration. The configuration values are shared with the team members via a secure channel and/or obtained from the **Google Firebase Console**.
