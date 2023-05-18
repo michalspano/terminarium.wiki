@@ -74,11 +74,13 @@ Other functions called throughout the program, like the listening function to ma
 
 ### pins.h
 
-TODO: Document the contents of this file
+Contains a list of macros denoting the pins for each sensor attached to the **Wio Terminal**, which are reused for readability throughout the main program .ino file.
 
-### screen_control.h
+### screen_control.cpp
 
-TODO: Document the contents of this file
+Defines the possible screen states by declaring representative corresponding enums. These are used throughout the program, and particularly by  `screen_draw.cpp`, to identify or modify the current screen and conditionally trigger events specific to screen context.
+
+Also controls the transfer from screen to screen by containing the functions executed upon physical button press, equal in number to the number of buttons in the **Wio Terminal** thumbstick (`RIGHT`, `LEFT`, `UP`, `DOWN`, `MID`). These functions contain switch cases that determine the event triggered by button press depending on the current screen state. For example, if current screen is a sensor screen, pressing the `DOWN` button will transfer to dashboard screen; however if current screen is the user input screen, the `DOWN` button will just move the highlight cursor down the onscreen keyboard.
 
 ### screen_draw.h
 
