@@ -47,7 +47,7 @@ This section documents the **Wio Terminal** codebase. Note that all `.cpp` sourc
 
 ### Terminarium.ino
 
-This contains the main program sketch for the **Wio Terminal**. It imports the code from all of the below files, initializes the peripherals (sensors, LCD screen and navigational buttons) and executes the main program loop.
+Contains the main program sketch for the **Wio Terminal**. It imports the code from all of the below files, initializes the peripherals (sensors, LCD screen and navigational buttons) and executes the main program loop.
 
 The program loop is further divided into sections:
 * **READING**: contains functions for reading the current sensor values and storing them in variables.
@@ -60,13 +60,17 @@ The program loop is further divided into sections:
 
 * **DRAWING**: calls the general function to draw directly on the **Wio Terminal's** LCD screen, which itself branches out into modular subfunctions contained in `screen_draw.cpp`.
 
-* **CONNECTING**: calls the functions to connect to `WiFi` and `MQTT` broker, as well as to maintain this connection by conveying a heartbeat. 
+* **CONNECTING**: calls the functions to connect to `WiFi` and `MQTT` broker, as well as to maintain this connection by listening. 
 
 An important aspect of the program loop is the loop interval. This interval is defined via macro in terms of milliseconds and determines the rate at which certain functions are called. Generally, **Printing** and **Parsing** will occur on every single program loop iteration, while all the rest of the functions will occur once per defined interval. This ensures that the sensors are very responsively gathering readings, but the rest of the program is running at a more humanly perceivable pace.
 
-### mqtt.h
+### mqtt.cpp
 
-TODO: Document the contents of this file
+Contains variables storing network information necessary for establishing `MQTT` connection, primarily `SSID`, `WiFi Password`, `SERVER` (broker address), as well as topic names for publishing and subscribing.
+
+Also contains functions necessary for connectivity, including a function for connecting to `WiFi` network, connecting to `MQTT` broker, and a callback function that runs every time a message is received (specifically for saving incoming new sensor ranges).
+
+Other functions called throughout the program, like the listening function to maintain `MQTT` connection, are imported from the [rpcWifi](https://github.com/Seeed-Studio/Seeed_Arduino_rpcWiFi) and [PubSubClient](https://pubsubclient.knolleary.net/) external libraries.
 
 ### pins.h
 
