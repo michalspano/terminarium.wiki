@@ -2,7 +2,6 @@
 
 ##### Project Overview
 
-- [System Design Breakdown](System-Design)
 - [Wio Terminal Specifications](Wio-Terminal-Specifications)
 - [Technical Stack and Tools](Technical-Stack-and-Tools)
 - [Continuous Integration (CI)](Continuous-Integration)
