@@ -9,13 +9,13 @@ After having split into two sub-teams, the **Front-End** group started by discus
 - [**Codecademy tutorial**](https://www.codecademy.com/learn/learn-vue-js) for the `Vue-framework`;
 - (a lot of!) reading of the [**official Vue documentation**](https://vuejs.org/guide/introduction.html);
 
-as part of the [Front-End-dev-roadmap](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/blob/main/docs/Front-End-dev-roadmap.md). This document was used to keep track of and communicate the sub-group's plans and any changes made to them - both internally, as well as with the rest of the team's members. 
+as part of the [**Front-End-dev-roadmap**](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/blob/main/docs/Front-End-dev-roadmap.md). This document was used to keep track of and communicate the sub-group's plans and any changes made to them - both internally, as well as with the rest of the team's members. 
 
 **The main challenge** during this first learning period was the amount of information that the team had to process and understand, especially with the knowledge that any delays would result in **less time** dedicated to the actual development - whilst already being pressed for time from the beginning of the sprint. 
 
 ### 2. Putting the Knowledge Into Practice
 
-Coming into the second phase of **Sprint 2**, the team was well-prepared, albeit a little behind schedule - due to the vast amount of learning necessary in the previous phase - but work picked up swiftly once the team got started. The rigorous planning in how to approach the website's design, which meant breaking the website up into stand-alone components ([SFC's](https://vuejs.org/guide/scaling-up/sfc.html)), proved effective. 
+Coming into the second phase of **Sprint 2**, the team was well-prepared, albeit a little behind schedule - due to the vast amount of learning necessary in the previous phase - but work picked up swiftly once the team got started. The rigorous planning in how to approach the website's design, which meant breaking the website up into stand-alone components ([**SFC's**](https://vuejs.org/guide/scaling-up/sfc.html)), proved effective. 
 
 However, the process was not without obstacles:
 
