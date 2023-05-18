@@ -220,7 +220,12 @@ TODO: Document the contents of this file
 
 ##### dataHandler.js
 
-TODO: Document the contents of this file
+Contains functions that are passed sensor data as String messages received from the **Wio Terminal** via `MQTT`,. These messages are parsed, processed and stored to the `sensorValues` map together with a formatted timestamp denoting the time that the message was received and saved.
+
+More specifically regarding the way the sensor data is stored:
+* `sensorValues`: sensor data is stored in a map with 6 entries corresponding to 6 sensor types. For each entry, the key is the mqtt topic and the value is an object containing the sensor data and a timestamp of when the data is received. Having the unique sensor topics as keys allows both retrieval of specific sensor data and overwriting it when new incoming data is received.
+
+* `vibrationCount`:  vibration data is a boolean value, useful for real-time monitoring but not for data analysis. Therefore we separately store the number of vibration occurrences (i.e. 'true' values) during each interval and write this number to the database instead of the boolean value stored in the sensorValues map.
 
 ##### database.js
 
