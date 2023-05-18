@@ -9,7 +9,7 @@ This subpage of the wiki acts as a centralized page which documents the codebase
 - [Codebase Documentation](#codebase-documentation)
   - [Table of Contents](#table-of-contents)
   - [Wio Terminal](#wio-terminal)
-    - [Terminarium.ino](#Terminarium.ino)
+    - [Terminarium.ino](#terminariumino)
     - [mqtt.cpp](#mqttcpp)
     - [pins.h](#pinsh)
     - [screen\_control.cpp](#screen_controlcpp)
