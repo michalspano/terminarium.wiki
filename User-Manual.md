@@ -9,11 +9,11 @@ When powered, on the Wio Terminal will prompt the user with a choice to establis
 
 ## Establishing MQTT connection
 
-If selecting to establish connection, the user will be prompted to confirm their network 
+If selecting to establish connection, the user will be prompted to confirm their network information (`SSID` and `MQTT` broker address). From this screen, if the user desires to modify this information, they can press the `DOWN` button as prompted. This will bring up an onscreen keyboard that can be navigated freely using the directional thumb-stick buttons. 
 
-To ensure that 
+Once user has finished inputting a new **SSID**, **Password** and **MQTT Broker Address*, they will be returned to the network info confirmation screen. When confirmed, the connection process will begin, and if successful will take the user to the dashboard screen.
 
-It at any point the user desires to manually disconnect from the currently established `WiFi/MQTT` connection, they can simply restart the **Wio Terminal** (*see below*).
+It at any point the user wishes to manually interrupt the connection while establishing `Wifi` / `MQTT` connection, or wishes to disconnect from it if already established, they can simply restart the **Wio Terminal** (*see below*).
 
 ## Navigating the Dashboard and Sensor Screens
 
@@ -23,7 +23,7 @@ The dashboard can be returned to from any sensor screen using the `UP` and `DOWN
 
 ## Offline Use
 
-If desired, the Wio Terminal can be used as a standalone terrarium monitoring system solely through the UI on its LCD interface. If the user opts-out of establishing MQTT connection when prompted, they are redirected to the Dashboard and can view displayed readings directly from there. 
+If desired, the Wio Terminal can be used as a standalone terrarium monitoring system solely through the UI on its LCD interface. If the user opts-out of establishing MQTT connection when prompted, they are redirected to the dashboard and can view displayed readings directly from there. 
 
 Connection can still be established at a further time either by clicking the `MID` button from the dashboard / sensor screen, or by restarting the **Wio Terminal** (*see below*). 
 
