@@ -69,7 +69,6 @@ The team has considered the following sensors (as per the initial scope of the p
 |-------------|-----|
 | Grove - Light Sensor v1.2 | [link](https://wiki.seeedstudio.com/Grove-Light_Sensor/) |
 | Grove - Loudness Sensor | [link](https://wiki.seeedstudio.com/Grove-Loudness_Sensor) |
-| Grove - Multi Color Flash LED (5mm) | [link](https://www.seeedstudio.com/Grove-Multi-Color-Flash-LED-5mm.html) |
 | Grove - Temperature & Humidity Sensor | [link](https://wiki.seeedstudio.com/Grove-TemperatureAndHumidity_Sensor) |
 | Grove - Moisture Sensor | [link](https://wiki.seeedstudio.com/Grove-Moisture_Sensor) |
 | Grove - Vibration Sensor (SW-420) | [link](https://wiki.seeedstudio.com/Grove-Vibration_Sensor_SW-420/) |
