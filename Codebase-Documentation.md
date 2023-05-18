@@ -178,7 +178,49 @@ TODO: Document the contents of this file
 
 ##### SetSensorRanges.vue
 
-TODO: Document the contents of this file
+#### Description
+
+The `SetSensorRanges` component is used to set the desired environment ranges for terrarium enclosures via the website. It allows the user to input minimum and maximum values for five different sensors: moisture, light, loudness, temperature, and humidity. The component handles validation of the ranges and publishes them to a mqtt broker. The component also saves and retrieves ranges using local storage to achieve persistent ranges between sessions in the web browser.
+
+#### How to Use
+
+To use the `SetSensorRanges` component in your project, follow these steps:
+
+1. Import the component:
+
+   ```javascript
+   import SetSensorRanges from './components/SetSensorRanges.vue';
+   ```
+2. Register the component within your Vue instance or component:
+
+   ```javascript
+   export default {
+     components: {
+       SetSensorRanges
+     },
+     // ...
+   }
+   ```
+3. Use the component in your template:
+
+   ```html
+   <template>
+     <div>
+       <SetSensorRanges />
+     </div>
+   </template>
+   ```
+4. Customise the component as needed: You can modify the component's appearance and behaviour by adding CSS classes, inline styles, or modifying the component's code.
+5. Interact with the component: The component provides input fields for setting the desired environment ranges for terrarium enclosures. The user can input the minimum and maximum values for five different sensors: moisture, light, loudness, temperature, and humidity. The component handles validation of the ranges and publishes them to an MQTT broker. The ranges are also saved in local storage for persistence.
+
+#### Styling
+
+The `SetSensorRanges` component includes CSS styling, which can be customised by modifying the corresponding CSS classes in the component's <Styled scoped> section. Changes in <Styled scoped> only applies to elements within the component.
+
+#### Troubleshooting
+Problem: The save button does not save my ranges.
+Solution: The most likely cause of this is invalid ranges. If your ranges are invalid a message under the save button appears with information about why the ranges are and a error is logged in the console. Make sure all ranges comply with the rules and try to save again!
+
 
 ##### UserSettings.vue
 
