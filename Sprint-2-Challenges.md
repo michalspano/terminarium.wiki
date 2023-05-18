@@ -1,29 +1,29 @@
 ## Web application
 
-The primary concern at the start of [__Sprint 2__](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/milestones/3#tab-issues), was how the team were to be able to create a website for the project - **without** any significant prior knowledge. In essence, this resulted in the Sprint being divided into two distinct phases, comprised of:
+The primary concern at the start of [__Sprint 2__](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/milestones/3#tab-issues) was: _how would the team be able to create a website for the project_ - **without** any significant prior knowledge. In essence, this resulted in the Sprint being divided into two distinct phases, comprised of:
 
 ### 1. Learning the Required Concepts
 
-After having split into two sub-teams, the **Front-End** group started by discussing and defining what steps were necessary to take to be able to execute the process of developing the `Terminarium` website application. It was quickly realised, that in order to familiarise themselves with the required concepts, they would have to use the first half of the two-week **Sprint** to setup a plan for a _crash-course_ in web-development, which included: 
+After having split into two sub-teams, the **Front-End** group started by discussing and defining what steps were necessary in order to be able to execute the process of developing the Terminarium website application. It was quickly realised, that to sufficiently familiarise themselves with the required concepts, they would have to use the first half of the two-week **Sprint** to setup a plan for a _crash-course_ in web-development, which included: 
 - video tutorials in: `HTML`, `CSS`, `JavaScript`;
-- [**Codecademy tutorial**](https://www.codecademy.com/learn/learn-vue-js) for the `Vue.js`-framework;
+- [**Codecademy tutorial**](https://www.codecademy.com/learn/learn-vue-js) for the `Vue-framework`;
 - (a lot of!) reading of the [**official Vue documentation**](https://vuejs.org/guide/introduction.html);
 
 as part of the [Front-End-dev-roadmap](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/blob/main/docs/Front-End-dev-roadmap.md). This document was used to keep track of and communicate the sub-group's plans and any changes made to them - both internally, as well as with the rest of the team's members. 
 
-**The main challenge during this first learning period** was the amount of information that the team had to process and understand, especially with the knowledge that any delays would result in **less** time dedicated to the actual development - whilst already being pressed for time from the start. 
-
+**The main challenge** during this first learning period was the amount of information that the team had to process and understand, especially with the knowledge that any delays would result in **less time** dedicated to the actual development - whilst already being pressed for time from the beginning of the sprint. 
 
 ### 2. Putting the Knowledge Into Practice
 
-TODO: discuss the challenges faced during the second half when developing the website 
+Coming into the second phase of **Sprint 2**, the team was well-prepared, albeit a little behind schedule - due to the vast amount of learning necessary in the previous phase - but work picked up swiftly once the team got started. The rigorous planning in how to approach the website's design, which meant breaking the website up into stand-alone components ([SFC's](https://vuejs.org/guide/scaling-up/sfc.html)), proved effective. 
 
-- conflicting CSS-stylings (main.css)
-- layout of elements; not scaling properly
-- understanding certain aspects of the Vue framework, for example external props
-- more ??
-- finishing on time
-- working with Git to record the product demo (last Sunday before presentatinos)
+However, the process was not without obstacles:
+
+- `CSS` proved to be a difficult concept to grasp; being a very feature-rich language with the drawback of having a **steep** learning-curve due to its complexity. Understanding the _cascading_ nature was made even more confusing due to styling being applied within the individual Vue-component files as well as in a separate _style-sheet_, which was part of the initial Vue-project setup and interfered with the styling of new components that were being created - until it was deleted. Creating responsive designs that adapt to the screen they are being displayed on was also very challenging for beginners. 
+
+- Certain aspects of the `Vue` framework proved difficult to implement, namely, _external props_. These are properties of a (child) `Vue`-component, that needs to be provided by its parent-component in order for it to function as intended. Debugging syntax-related errors between two different components when working with a new framework, and **only** half-a-week/one-week's worth of experience was hard, but eventually manageable.
+
+- `Time` - again, this was the main challenge during Sprint 2: creating a website using a new framework can be difficult; creating a website for the first time can be even more difficult; creating a website for the first time, **in under two weeks**, **is very difficult**. Although the website was not fully functional by the end of the Sprint, the team had made good progress and were very proud of their results. With the _vertical slicing_ approach most of the necessary components had been created and the team had an _MVP_ for the [Sprint 2 demo & presentation](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/wikis/Sprint-2-Delivery#video-demo). 
 
 ## Wio Terminal
 
