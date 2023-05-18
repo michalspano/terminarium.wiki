@@ -1,4 +1,4 @@
-# Wio Terminal Usage
+## Wio Terminal Usage
 
 The **Wio Terminal** can be powered on using the switch on the left side. 
 **Before** powering on, ensure that the Wio Terminal is connected to a power source (to an external battery / power bank or computer) through a `USB-C` cable.
@@ -7,7 +7,7 @@ Navigation through the **Wio Terminal** screens can be achieved using the thumb-
 
 When powered, on the Wio Terminal will prompt the user with a choice to establish MQTT connection or not. This connection is necessary to transmit recorded sensor data to the Terminarium web application user interface and realize the system's remote monitoring feature. 
 
-## Establishing MQTT connection
+### Establishing MQTT connection
 
 If selecting to establish connection, the user will be prompted to confirm their network information (`SSID` and `MQTT` broker address). From this screen, if the user desires to modify this information, they can press the `DOWN` button as prompted. This will bring up an onscreen keyboard that can be navigated freely using the directional thumb-stick buttons. 
 
@@ -15,13 +15,13 @@ Once user has finished inputting a new **SSID**, **Password** and **MQTT Broker 
 
 It at any point the user wishes to manually interrupt the connection while establishing `Wifi` / `MQTT` connection, or wishes to disconnect from it if already established, they can simply restart the **Wio Terminal** (*see below*).
 
-## Navigating the Dashboard and Sensor Screens
+### Navigating the Dashboard and Sensor Screens
 
 The main screen is the dashboard, in which all current sensor values are displayed. Using the `LEFT` and `RIGHT` buttons, the user can cycle between all the dashboard and the individual sensor screens, which contain additional information on whether the conditions are within, above or below acceptable ranges.
 
 The dashboard can be returned to from any sensor screen using the `UP` and `DOWN` buttons.
 
-## Offline Use
+### Offline Use
 
 If desired, the Wio Terminal can be used as a standalone terrarium monitoring system solely through the UI on its LCD interface. If the user opts-out of establishing MQTT connection when prompted, they are redirected to the dashboard and can view displayed readings directly from there. 
 
