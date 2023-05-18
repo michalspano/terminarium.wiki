@@ -101,7 +101,7 @@ Functions are divided by sections:
 
 * **DASHBOARD**: contains functions for drawing the dashboard and its sub-elements containing readings from all sensors in parallel. Displayed sensor readings are color-coded depending on whether they fall in our out of the user-defined ranges.
 
-* **SENSOR SCREENS**: contains functions for drawing the individual sensor screens containing the corresponding reading as well and an indication whether the reading is *OK*, *TOO HIGH* or **TOO LOW**. Displayed readings are color-coded depending on whether they fall in our out of the user-defined ranges.
+* **SENSOR SCREENS**: contains functions for drawing the individual sensor screens containing the corresponding reading as well and an indication whether the reading is *OK*, *TOO HIGH* or *TOO LOW*. Displayed readings are color-coded depending on whether they fall in our out of the user-defined ranges.
 
 * **USER INPUT SCREENS**: contains functions for drawing the user input screens, which involve drawing an onscreen keyboard, a highlight cursor that traverses the keyboard and the user inputted string in as it is being written in real-time.
 
