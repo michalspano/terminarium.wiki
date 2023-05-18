@@ -1,16 +1,20 @@
 ## Web application
 
-### Learning the Required Concepts
+The primary concern at the start of [__Sprint 2__](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/milestones/3#tab-issues), was how the team were to be able to create a website for the project - **without** any significant prior knowledge. In essence, this resulted in the Sprint being divided into two distinct phases, comprised of:
 
-TODO: go over the first half of the sprint and challenges in learning a lot of material while under time pressure
+### 1. Learning the Required Concepts
 
-- started by grouping up into two sub-teams: Front- and Back-end
-- first step was to discuss and define what steps were necessary in order to execute the task of developing a website (with most of the team having no prior knowledge of web-development). 
-  - Sidenote: group decided on Vue, @spano decided on using Vite whilst making the configs #29
-- issue #35 merge !29 was where we added the `Front-End-dev-roadmap` detailing the steps necessary
-- discuss the concepts: HTML, CSS, JavaScript, Vue-framework
+After having split into two sub-teams, the **Front-End** group started by discussing and defining what steps were necessary to take to be able to execute the process of developing the `Terminarium` website application. It was quickly realised, that in order to familiarise themselves with the required concepts, they would have to use the first half of the two-week **Sprint** to setup a plan for a _crash-course_ in web-development, which included: 
+- video tutorials in: `HTML`, `CSS`, `JavaScript`;
+- [**Codecademy tutorial**](https://www.codecademy.com/learn/learn-vue-js) for the `Vue.js`-framework;
+- (a lot of!) reading of the [**official Vue documentation**](https://vuejs.org/guide/introduction.html);
 
-### Putting the Knowledge Into Practice
+as part of the [Front-End-dev-roadmap](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/blob/main/docs/Front-End-dev-roadmap.md). This document was used to keep track of and communicate the sub-group's plans and any changes made to them - both internally, as well as with the rest of the team's members. 
+
+**The main challenge during this first learning period** was the amount of information that the team had to process and understand, especially with the knowledge that any delays would result in **less** time dedicated to the actual development - whilst already being pressed for time from the start. 
+
+
+### 2. Putting the Knowledge Into Practice
 
 TODO: discuss the challenges faced during the second half when developing the website 
 
