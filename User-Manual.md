@@ -21,6 +21,10 @@ The main screen is the dashboard, in which all current sensor values are display
 
 The dashboard can be returned to from any sensor screen using the `UP` and `DOWN` buttons.
 
+### Updating Sensor Ranges
+
+Acceptable upper and lower sensor ranges can be configured from the Terminarium web application and therefore require an established `MQTT` connection to be received and displayed by the Wio Terminal. When received, there will be visual feedback in the form of an update screen with a progress bar. 
+
 ### Offline Use
 
 If desired, the Wio Terminal can be used as a standalone terrarium monitoring system solely through the UI on its LCD interface. If the user opts-out of establishing MQTT connection when prompted, they are redirected to the dashboard and can view displayed readings directly from there. 
