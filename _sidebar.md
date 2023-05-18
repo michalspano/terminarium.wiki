@@ -7,6 +7,7 @@
 - [Technical Stack and Tools](Technical-Stack-and-Tools)
 - [Continuous Integration (CI)](Continuous-Integration)
 - [Codebase Documentation](Codebase-Documentation)
+- [User Manual](User-Manual)
 
 ##### Sprints and Milestones
 

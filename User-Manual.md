@@ -1,0 +1,1 @@
+> TODO: write the 'User manual' section. Discuss: (i) from the perspective of the Wio Terminal user, (ii) user of the website application.
