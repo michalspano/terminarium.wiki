@@ -11,7 +11,7 @@ When powered, on the Wio Terminal will prompt the user with a choice to establis
 
 If selecting to establish connection, the user will be prompted to confirm their network information (`SSID` and `MQTT` broker address). From this screen, if the user desires to modify this information, they can press the `DOWN` button as prompted. This will bring up an onscreen keyboard that can be navigated freely using the directional thumb-stick buttons. 
 
-Once user has finished inputting a new **SSID**, **Password** and **MQTT Broker Address**, they will be returned to the network info confirmation screen. When confirmed, the connection process will begin, and if successful will take the user to the dashboard screen.
+Once user has finished inputting a new `SSID`, `Password` and `MQTT` **Broker Address**, they will be returned to the network info confirmation screen. When confirmed, the connection process will begin, and if successful will take the user to the dashboard screen.
 
 It at any point the user wishes to manually interrupt the connection while establishing `Wifi` / `MQTT` connection, or wishes to disconnect from it if already established, they can simply restart the **Wio Terminal** (*see below*).
 
