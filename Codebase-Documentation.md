@@ -82,9 +82,30 @@ Defines the possible screen states by declaring representative corresponding enu
 
 Also controls the transfer from screen to screen by containing the functions executed upon physical button press, equal in number to the number of buttons in the **Wio Terminal** thumbstick (`RIGHT`, `LEFT`, `UP`, `DOWN`, `MID`). These functions contain switch cases that determine the event triggered by button press depending on the current screen state. For example, if current screen is a sensor screen, pressing the `DOWN` button will transfer to dashboard screen; however if current screen is the user input screen, the `DOWN` button will just move the highlight cursor down the onscreen keyboard.
 
-### screen_draw.h
+These functions are called instantly upon button press and ignore the ordinary program loop and defined interval. This is because they are set up in `Terminarium.ino` as interrupt functions, which is done to ensure that the program feels smooth and responsive.
 
-TODO: Document the contents of this file
+Each button function has a debouncing operation that reduces the occurrence of unwanted double /triple inputs that arise from the ordinary use of the hardware.
+
+### screen_draw.cpp
+
+Contains all the functions for drawing onto the **Wio Terminal's** LCD screen. Every interval, general `drawScreen()` function is called from the `Terminarium.ino` main program loop which calls specific subfunction to draw whichever screen corresponds to the currently defined screen state. 
+
+Drawing is done directly to the LCD display (not using a buffer), so dynamic screens like dashboard and sensor screens need to clear themselves before new elements can be drawn on top. To prevent this causing a flicker on every interval: 1) the clear is done by drawing smallest possible background-colored rectangle over the changing element, and 2) old sensor values are kept track of so elements are redrawn only when they change, or when screen changes. 
+
+Functions are divided into sections:
+* **GENERAL**: contains the general `drawScreen()` function that calls further subfunctions to draw the screen according to currently defined screen state.
+
+* **HEADER**: contains functions that draw the Terminarium logo header at the top of the screen, present in every single screen, as well as icons denoting whether `WiFi` and `MQTT` connections are currently established.
+
+* **DASHBOARD**: contains functions for drawing the dashboard and its sub-elements containing readings from all sensors in parallel. Displayed sensor readings are color-coded depending on whether they fall in our out of the user-defined ranges.
+
+* **SENSOR SCREENS**: contains functions for drawing the individual sensor screens containing the corresponding reading as well and an indication whether the reading is *OK*, *TOO HIGH* or **TOO LOW**. Displayed readings are color-coded depending on whether they fall in our out of the user-defined ranges.
+
+* **USER INPUT SCREENS**: contains functions for drawing the user input screens, which involve drawing an onscreen keyboard, a highlight cursor that traverses the keyboard and the user inputted String in as it is being written in real-time.
+
+* **CONNECTIVITY SCREENS**: contains functions for drawing all screens relating to establishing `MQTT` connection, including the network info confirmation screen and the pseudo 'loading' screens (`WiFi` and `MQTT` connection screens & update screen) that contain progress bars.
+
+* **MISC**: Contains miscellaneous functions for clearing the screen (i.e. overwriting the screen with a black rectangle), calculating the starting X position for any given length String so it is drawn in the center of the screen, drawing triangle graphics (denoting screen navigation through directional button presses) and a dot...dot...dot animation (used in the `Wifi` and `MQTT` connection screens).
 
 ### utils.h
 
