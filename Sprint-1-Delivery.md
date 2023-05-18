@@ -18,6 +18,7 @@ As part of __Sprint 1__, the team members have majorly applied the knowledge acq
 
 ## Video Demo
 
-- [__Sprint #1__ Video Demo](https://youtu.be/Tl1SKAAZZEI) via YouTube
+[![`Sprint #1` Delivery Video](https://i9.ytimg.com/vi_webp/Tl1SKAAZZEI/mq3.webp?sqp=CJTZl6MG-oaymwEmCMACELQB8quKqQMa8AEB-AH-CYAC0AWKAgwIABABGE0gRyhyMA8=&rs=AOn4CLBzqYmcUX6HKM14tiQpgNy1t8yIWQ)](https://youtu.be/Tl1SKAAZZEI)
+
 - Additional [Terminarium `CLI` Demo](https://youtu.be/Gz2omDNVtLk)
 - Slides: [__Sprint #1__ Presentation](https://docs.google.com/presentation/d/1fSyF8DthaNrn-fpp6jxSoDXgLqFuAjDsFWb1ws3Axhs/edit?usp=sharing)

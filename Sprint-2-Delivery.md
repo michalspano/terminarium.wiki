@@ -45,6 +45,7 @@ __Further description__ of the encountered challenges can be obtained [here](htt
 
 ## Video Demo
 
-- [__Sprint #2__ Video Demo](https://youtu.be/m4xFWUKzHic) via YouTube
+[![`Sprint #1` Delivery Video](https://i9.ytimg.com/vi_webp/m4xFWUKzHic/mqdefault.webp?v=6457fa14&sqp=CMDbl6MG&rs=AOn4CLBG_ax9iBKPOEMTZIdj7mDfk5QvMg)](https://youtu.be/m4xFWUKzHic)
+
 - Slides: [__Sprint #2__ Presentation](https://docs.google.com/presentation/d/1Ebnubfd0kk5lv6jsR7JQEH4gkJGwx3JL77UQKyYLi_A/edit?usp=sharing) via Google Slides
 
