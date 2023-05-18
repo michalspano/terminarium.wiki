@@ -1,1 +1,0 @@
-> TODO: describe the System's Design with the use of the System's Component Diagram. You can use the previous version and the latest version and reason about the changes.
