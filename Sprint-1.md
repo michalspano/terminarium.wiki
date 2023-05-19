@@ -6,9 +6,9 @@ The __milestone__ can be found at the following link: [__Sprint \#1__](https://g
 
 The milestone to aimed to implement the functionality to read and parse raw data from the sensors. This involves retrieving the sensor data in its raw format and processing it to extract **meaningful information**. By employing appropriate parsing techniques, the project will ensure accurate and reliable data interpretation.
 
-Moreover, `Sprint 1` focuses on displaying the sensor data onto the serial monitor in a **human-readable manner**. This entails formatting and presenting the collected data in a clear and understandable format for users and developers monitoring the system. By achieving this objective, the project will enhance the accessibility and usability of the data, enabling **effective monitoring** of enclosure conditions.
+Moreover, `Sprint #1` focuses on displaying the sensor data onto the serial monitor in a **human-readable manner**. This entails formatting and presenting the collected data in a clear and understandable format for users and developers monitoring the system. By achieving this objective, the project will enhance the accessibility and usability of the data, enabling **effective monitoring** of enclosure conditions.
 
-By the end of `Sprint 1`, the project team aims to have established sensor connections, implemented reliable raw data reading and parsing mechanisms, and successfully displayed the sensor data in a human-readable format on the serial monitor.
+By the end of `Sprint #1`, the project team aims to have established sensor connections, implemented reliable raw data reading and parsing mechanisms, and successfully displayed the sensor data in a human-readable format on the serial monitor.
 
 ## List of requirements
 
@@ -58,7 +58,7 @@ There are a total of __14 days__ in the sprint.
 
 ## Risks
 
-A **summary** of risks are challenges is outlined in detail in the `Challenges` subsection of the `Sprint 1` section [here](Sprint-1-Challenges).
+A **summary** of risks are challenges is outlined in detail in the `Challenges` subsection of the `Sprint #1` section [here](Sprint-1-Challenges).
 
 ## Communication plan
 
