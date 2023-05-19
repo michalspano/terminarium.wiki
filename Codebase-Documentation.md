@@ -9,43 +9,43 @@ This subpage of the `Wiki` acts as a **centralized page** which documents the co
 - [Codebase Documentation](#codebase-documentation)
   - [Table of Contents](#table-of-contents)
   - [Wio Terminal](#wio-terminal)
-    - [`terminarium.ino`](#terminariumino)
-    - [`mqtt.cpp`](#mqttcpp)
-    - [`pins.h`](#pinsh)
-    - [`screen_control.cpp`](#screen_controlcpp)
-    - [`screen_draw.cpp`](#screen_drawcpp)
-    - [`user_input.cpp`](#user_inputcpp)
-    - [`utils.cpp`](#utilscpp)
+    - [terminarium.ino](#terminariumino)
+    - [mqtt.cpp](#mqttcpp)
+    - [pins.h](#pinsh)
+    - [screen\_control.cpp](#screen_controlcpp)
+    - [screen\_draw.cpp](#screen_drawcpp)
+    - [user\_input.cpp](#user_inputcpp)
+    - [utils.cpp](#utilscpp)
   - [Terminarium Web Application](#terminarium-web-application)
     - [Front End](#front-end)
       - [Components](#components)
-      - [`App.vue`](#appvue)
-        - [`AccessButton.vue`](#accessbuttonvue)
-        - [`Avatar.vue`](#avatarvue)
-        - [`Background.vue`](#backgroundvue)
-        - [`Chart.vue`](#chartvue)
-        - [`DefaultPageLayout.vue`](#defaultpagelayoutvue)
-        - [`Footer.vue`](#footervue)
-        - [`Header.vue`](#headervue)
-        - [`Homepage.vue`](#homepagevue)
-        - [`SelectTerrariumPage.vue`](#selectterrariumpagevue)
-        - [`SetSensorRanges.vue`](#setsensorrangesvue)
-        - [`UserSettings.vue`](#usersettingsvue)
-        - [`Register.vue`](#registervue)
+      - [App.vue](#appvue)
+        - [AccessButton.vue](#accessbuttonvue)
+        - [Avatar.vue](#avatarvue)
+        - [Background.vue](#backgroundvue)
+        - [Chart.vue](#chartvue)
+        - [DefaultPageLayout.vue](#defaultpagelayoutvue)
+        - [Footer.vue](#footervue)
+        - [Header.vue](#headervue)
+        - [Homepage.vue](#homepagevue)
+        - [SelectTerrariumPage.vue](#selectterrariumpagevue)
+        - [SetSensorRanges.vue](#setsensorrangesvue)
+        - [UserSettings.vue](#usersettingsvue)
+        - [Register.vue](#registervue)
       - [Modules - Backend](#modules---backend)
-        - [`averageValues.js`](#averagevaluesjs)
-        - [`chartGenerator.js`](#chartgeneratorjs)
-        - [`config.js`](#configjs)
-        - [`database.js`](#databasejs)
-        - [`fetch.js`](#fetchjs)
-        - [`mqtt_config.js`](#mqtt_configjs)
-        - [`utils.js`](#utilsjs)
+        - [averageValues.js](#averagevaluesjs)
+        - [chartGenerator.js](#chartgeneratorjs)
+        - [config.js](#configjs)
+        - [database.js](#databasejs)
+        - [fetch.js](#fetchjs)
+        - [mqtt\_config.js](#mqtt_configjs)
+        - [utils.js](#utilsjs)
 
 ## Wio Terminal
 
 This section documents the **Wio Terminal** codebase. Note that all `.cpp` source files have a corresponding `.h` header file. Further comprehensive line-by-line documentation can be viewed in the source code itself.
 
-### `terminarium.ino`
+### terminarium.ino
 
 Contains the main program sketch for the **Wio Terminal**. It imports the code from all of the below files, initializes the peripherals (sensors, LCD screen and navigational buttons) and executes the main program loop.
 
@@ -64,7 +64,7 @@ The program loop is further divided into sections:
 
 An important aspect of the program loop is the loop interval. This interval is defined via macro in terms of milliseconds and determines the rate at which certain functions are called. Generally, **Printing** and **Parsing** will occur on every single program loop iteration, while all the rest of the functions will occur once per defined interval. This ensures that the sensors are very responsively gathering readings, but the rest of the program is running at a more humanly perceivable pace.
 
-### `mqtt.cpp`
+### mqtt.cpp
 
 Contains variables storing network information necessary for establishing `MQTT` connection, primarily `SSID`, `WiFi Password`, `SERVER` (broker address), as well as topic names for publishing and subscribing.
 
@@ -72,11 +72,11 @@ Also contains functions necessary for connectivity, including a function for con
 
 Other functions called throughout the program, like the listening function to maintain `MQTT` connection, are imported from the [rpcWifi](https://github.com/Seeed-Studio/Seeed_Arduino_rpcWiFi) and [PubSubClient](https://pubsubclient.knolleary.net/) external libraries.
 
-### `pins.h`
+### pins.h
 
 Contains a list of macros denoting the pins for each sensor attached to the **Wio Terminal**, which are reused for readability throughout the main program .ino file.
 
-### `screen_control.cpp`
+### screen_control.cpp
 
 Defines the possible screen states by declaring representative corresponding enums. These are used throughout the program, and particularly by  `screen_draw.cpp`, to identify or modify the current screen and conditionally trigger events specific to screen context.
 
@@ -86,7 +86,7 @@ These functions are called instantly upon button press and ignore the ordinary p
 
 Each button function has a debouncing operation that reduces the occurrence of unwanted double /triple inputs that arise from the ordinary use of the hardware.
 
-### `screen_draw.cpp`
+### screen_draw.cpp
 
 Contains all the functions for drawing onto the **Wio Terminal's** LCD screen, enabled by importing the [TFT_eSPI](https://github.com/Bodmer/TFT_eSPI) library. Once every interval, general `drawScreen()` function is called from the `Terminarium.ino` main program loop, which calls specific subfunctions to draw whichever screen corresponds to the currently defined screen state. 
 
@@ -107,7 +107,7 @@ Functions are divided by sections:
 
 * **MISC**: Contains miscellaneous functions for clearing the screen (i.e. overwriting the screen with a black rectangle), calculating the starting X position for any given length string so it is drawn in the center of the screen, drawing triangle graphics (denoting screen navigation through directional button presses) and a dot...dot...dot animation (used in the `Wifi` and `MQTT` connection screens).
 
-### `user_input.cpp`
+### user_input.cpp
 
 Contains a multidimensional array containing all the characters that are included in the onscreen keyboard in the user input screen, as well as functions that are called upon button press.
 
@@ -115,7 +115,7 @@ These functions either alter the position of the highlight cursor to navigate th
 
 Also contains 3 variables that store the inputted strings (corresponding to each modifiable network detail, namely `SSID`, `WiFi` password and `MQTT` broker address) so that they can be passed on to `screen_draw.cpp` to be drawn as they are typed in real-time.
 
-### `utils.cpp`
+### utils.cpp
 
 Contains utility functions used throughout the program. It is divided into sections:
 * **PROGRAM INTERVAL**: contains the function responsible for calculating whether the defined interval (in ms) has elapsed, returning a `boolean` accordingly. Various functions throughout the program rely on this return value to execute.
@@ -138,7 +138,7 @@ This section documents the code developed for the Front-End with additional **fu
 
 This section docuements the `Vue` components
 
-#### `App.vue`
+#### App.vue
 
 Contains `saveData()` function that is passed sensor data as `String` messages received from the **Wio Terminal** via `MQTT`. These messages are parsed, processed and stored to the `sensorValues` map together with a formatted timestamp denoting the time that the message was received and saved.
 
@@ -149,19 +149,19 @@ More specifically regarding the way the sensor data is stored:
 
 In addition, at a defined time-interval, the function `writeToDB()` retrieves the current data stored in `sensorValues` and `vibrationCount` (including the timestamps) and passes it to the `write()` function in `database.js` to be written to the **Firebase Realtime Database**.
 
-##### `AccessButton.vue`
+##### AccessButton.vue
 
 TODO: Document the contents of this file
 
-##### `Avatar.vue`
+##### Avatar.vue
 
 TODO: Document the contents of this file
 
-##### `Background.vue`
+##### Background.vue
 
 TODO: Document the contents of this file
 
-##### `Chart.vue`
+##### Chart.vue
 
 The purpose of this `Vue` component is to render a **line graph** based on sensor data fetched from a database. It provides a customizable and reusable **chart visualization** for displaying sensor readings.
 
@@ -175,27 +175,27 @@ Before the component is **created**, it determines the canvas `ID`. If an `ID` i
 
 Overall, this `Vue` component encapsulates the **functionality** to render a customizable **line graph** based on **sensor data**. It **dynamically** fetches the data from the database, generates the graph, and displays it within the **component's template**.
 
-##### `DefaultPageLayout.vue`
+##### DefaultPageLayout.vue
 
 TODO: Document the contents of this file
 
-##### `Footer.vue`
+##### Footer.vue
 
 TODO: Document the contents of this file
 
-##### `Header.vue`
+##### Header.vue
 
 TODO: Document the contents of this file
 
-##### `Homepage.vue`
+##### Homepage.vue
 
 TODO: Document the contents of this file
 
-##### `SelectTerrariumPage.vue`
+##### SelectTerrariumPage.vue
 
 TODO: Document the contents of this file
 
-##### `SetSensorRanges.vue`
+##### SetSensorRanges.vue
 
 The `SetSensorRanges` component is used to set the desired environment ranges for terrarium enclosures via the website. It allows the user to input minimum and maximum values for five different sensors: moisture, light, loudness, temperature, and humidity. The component handles validation of the ranges and publishes them to a mqtt broker. The component also saves and retrieves ranges using local storage to achieve persistent ranges between sessions in the web browser.
 
@@ -239,11 +239,11 @@ The `SetSensorRanges` component includes CSS styling, which can be customised by
 Problem: The save button does not save my ranges.
 Solution: The most likely cause of this is invalid ranges. If your ranges are invalid a message under the save button appears with information about why the ranges are and a error is logged in the console. Make sure all ranges comply with the rules and try to save again!
 
-##### `UserSettings.vue`
+##### UserSettings.vue
 
 TODO: Document the contents of this file
 
-##### `Register.vue`
+##### Register.vue
 
 TODO: Document the contents of this file
 
@@ -251,13 +251,13 @@ TODO: Document the contents of this file
 
 This section documents the modules that are part of `terminarium-web`
 
-##### `averageValues.js`
+##### averageValues.js
 
 `averageValues.js` has the single purpose of calculating the average values for all sensors given a specific time range.
 This is accomplished in the `averageSensorValues(hours)` function. The hours parameter defines how far back in hours from the current time data will be fetched.
 The function returns a *promise* which resolves to a map containing all sensor values with the following structure: `Key: Sensor name, Value: Average sensor reading`. This method is *reliant* on the readSensorRange() for getting the actual sensor values from the database. The average value in itself is calculated by summing all the values and dividing by the number of entries.
 
-##### `chartGenerator.js`
+##### chartGenerator.js
 
 This `JavaScript` file serves as a **chart generator module**. It exports a function called `generateLineGraph` that utilizes the `Chart.js` library to generate **line graphs**.
 
@@ -269,17 +269,17 @@ A **configuration** `object` is created, specifying the type of graph (line), th
 
 Finally, a new instance of the `Chart` clas is created using the canvas context and the **configuration** `object`, and it is *returned*.
 
-##### `config.js`
+##### config.js
 
 This `JavaScript` file defines the **Firebase configuration** `object` using `Vite` **environment variables**. It securely stores the configuration values for connecting to the **Firebase Realtime Database**. The firebaseConfig `object` exports the configuration values obtained from the **environment variables** defined in the `.env` file. By separating the configuration into environment variables, it ensures **security** and **flexibility** in different environments.
 
-##### `database.js`
+##### database.js
 
 Contains code that interacts with the **Firebase Realtime Database**. It imports necessary functions from the `Firebase SDK` and initializes the **Firebase** app using the configuration object (*see below*). It sets up a listener to trigger whenever connection status is established or lost.
 
 Most importantly, it defines a function for writing data to the database. When called, the write function is passed a `String` representing the database address where the data should be stored, and the data value itself. The address `String` is exactly the `MQTT` topic name corresponding to the sensor data type, which is formatted in a way that conveniently matches the formatting conventions of the tree-like structure of **Firebase Realtime Database** (e.g. `/terminarium/sensor/<sensor_type>/<timestamp>/<value>`).
 
-##### `fetch.js`
+##### fetch.js
 
 The purpose of this `JavaScript` file is to provide functionality for **fetching (reading)** data from a **Firebase database**. It exports a function called `readSensorRange` that retrieves data entries from the database for a specified number of hours.
 
@@ -297,7 +297,7 @@ Finally, the promise is resolved with the populated result `Object`.
 
 Overall, this `JavaScript` file provides a **convenient function** to retrieve data entries from a **Firebase database** within a specified time range and format them for further processing or visualization, such as populating a **chart**.
 
-##### `mqtt_config.js`
+##### mqtt_config.js
 
 This `JavaScript` file is responsible for **configuring** the `MQTT` client for the **web client's sensor readings**. It establishes a connection to the `MQTT` broke` and defines callbacks for connection events.
 
@@ -307,7 +307,7 @@ The `onConnectionLost` function is invoked when the connection is **lost**. It l
 
 Overall, this `JavaScript` file sets up the `MQTT` **client** for the web client's sensor readings. It establishes the connection to the `MQTT` broker, handles **connection events**, and ensures the client is subscribed to the appropriate **topic** for receiving sensor data.
 
-##### `utils.js`
+##### utils.js
 
 This `Utils` `JavaScript` file contains utility functions for various purposes:
 
