@@ -19,9 +19,6 @@
 3. [Sprint \#3](Sprint-3)
    - [Delivery](Sprint-3-Delivery)
    - [Challenges](Sprint-3-Challenges)
-4. [Stretch Milestone](Stretch)
-   - [Delivery](Stretch-Milestone-Delivery)
-   - [Challenges](Stretch-Milestone-Challenges)
 
 ##### Miscellaneous
 
