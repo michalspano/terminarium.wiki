@@ -2,52 +2,50 @@
 
 # Codebase Documentation
 
-This subpage of the wiki acts as a centralized page which documents the codebase in its entirity, in order to give contributors and other interested parties an accessible overview of the codebase.
+This subpage of the `Wiki` acts as a **centralized page** which documents the codebase in its entirety, in order to give contributors and other interested parties an accessible overview of the codebase.
 
 ## Table of Contents
 
 - [Codebase Documentation](#codebase-documentation)
   - [Table of Contents](#table-of-contents)
   - [Wio Terminal](#wio-terminal)
-    - [Terminarium.ino](#terminariumino)
-    - [mqtt.cpp](#mqttcpp)
-    - [pins.h](#pinsh)
-    - [screen\_control.cpp](#screen_controlcpp)
-    - [screen\_draw.cpp](#screen_drawcpp)
-    - [user\_input.cpp](#user_inputcpp)
-    - [utils.cpp](#utilscpp)
+    - [`terminarium.ino`](#terminariumino)
+    - [`mqtt.cpp`](#mqttcpp)
+    - [`pins.h`](#pinsh)
+    - [`screen_control.cpp`](#screen_controlcpp)
+    - [`screen_draw.cpp`](#screen_drawcpp)
+    - [`user_input.cpp`](#user_inputcpp)
+    - [`utils.cpp`](#utilscpp)
   - [Terminarium Web Application](#terminarium-web-application)
     - [Front End](#front-end)
       - [Components](#components)
-        - [AccessButton.vue](#accessbuttonvue)
-        - [Avatar.vue](#avatarvue)
-        - [Background.vue](#backgroundvue)
-        - [Chart.vue](#chartvue)
-        - [DefaultPageLayout.vue](#defaultpagelayoutvue)
-        - [Footer.vue](#footervue)
-        - [Header.vue](#headervue)
-        - [Homepage.vue](#homepagevue)
-        - [SelectTerrariumPage.vue](#selectterrariumpagevue)
-        - [SetSensorRanges.vue](#setsensorrangesvue)
-        - [UserSettings.vue](#usersettingsvue)
-      - [Modules](#modules)
-        - [averageValues.js](#averagevaluesjs)
-        - [chartGenerator.js](#chartgeneratorjs)
-        - [config.js](#configjs)
-        - [fetch.js](#fetchjs)
-        - [utils.js](#utilsjs)
-    - [Back End](#back-end)
-      - [Modules](#modules-1)
-        - [dataHandler.js](#datahandlerjs)
-        - [database.js](#databasejs)
-        - [mqtt.js](#mqttjs)
-        - [utils.js](#utilsjs-1)
+      - [`App.vue`](#appvue)
+        - [`AccessButton.vue`](#accessbuttonvue)
+        - [`Avatar.vue`](#avatarvue)
+        - [`Background.vue`](#backgroundvue)
+        - [`Chart.vue`](#chartvue)
+        - [`DefaultPageLayout.vue`](#defaultpagelayoutvue)
+        - [`Footer.vue`](#footervue)
+        - [`Header.vue`](#headervue)
+        - [`Homepage.vue`](#homepagevue)
+        - [`SelectTerrariumPage.vue`](#selectterrariumpagevue)
+        - [`SetSensorRanges.vue`](#setsensorrangesvue)
+        - [`UserSettings.vue`](#usersettingsvue)
+        - [`Register.vue`](#registervue)
+      - [Modules - Backend](#modules---backend)
+        - [`averageValues.js`](#averagevaluesjs)
+        - [`chartGenerator.js`](#chartgeneratorjs)
+        - [`config.js`](#configjs)
+        - [`database.js`](#databasejs)
+        - [`fetch.js`](#fetchjs)
+        - [`mqtt_config.js`](#mqtt_configjs)
+        - [`utils.js`](#utilsjs)
 
 ## Wio Terminal
 
 This section documents the **Wio Terminal** codebase. Note that all `.cpp` source files have a corresponding `.h` header file. Further comprehensive line-by-line documentation can be viewed in the source code itself.
 
-### Terminarium.ino
+### `terminarium.ino`
 
 Contains the main program sketch for the **Wio Terminal**. It imports the code from all of the below files, initializes the peripherals (sensors, LCD screen and navigational buttons) and executes the main program loop.
 
@@ -66,7 +64,7 @@ The program loop is further divided into sections:
 
 An important aspect of the program loop is the loop interval. This interval is defined via macro in terms of milliseconds and determines the rate at which certain functions are called. Generally, **Printing** and **Parsing** will occur on every single program loop iteration, while all the rest of the functions will occur once per defined interval. This ensures that the sensors are very responsively gathering readings, but the rest of the program is running at a more humanly perceivable pace.
 
-### mqtt.cpp
+### `mqtt.cpp`
 
 Contains variables storing network information necessary for establishing `MQTT` connection, primarily `SSID`, `WiFi Password`, `SERVER` (broker address), as well as topic names for publishing and subscribing.
 
@@ -74,11 +72,11 @@ Also contains functions necessary for connectivity, including a function for con
 
 Other functions called throughout the program, like the listening function to maintain `MQTT` connection, are imported from the [rpcWifi](https://github.com/Seeed-Studio/Seeed_Arduino_rpcWiFi) and [PubSubClient](https://pubsubclient.knolleary.net/) external libraries.
 
-### pins.h
+### `pins.h`
 
 Contains a list of macros denoting the pins for each sensor attached to the **Wio Terminal**, which are reused for readability throughout the main program .ino file.
 
-### screen_control.cpp
+### `screen_control.cpp`
 
 Defines the possible screen states by declaring representative corresponding enums. These are used throughout the program, and particularly by  `screen_draw.cpp`, to identify or modify the current screen and conditionally trigger events specific to screen context.
 
@@ -88,7 +86,7 @@ These functions are called instantly upon button press and ignore the ordinary p
 
 Each button function has a debouncing operation that reduces the occurrence of unwanted double /triple inputs that arise from the ordinary use of the hardware.
 
-### screen_draw.cpp
+### `screen_draw.cpp`
 
 Contains all the functions for drawing onto the **Wio Terminal's** LCD screen, enabled by importing the [TFT_eSPI](https://github.com/Bodmer/TFT_eSPI) library. Once every interval, general `drawScreen()` function is called from the `Terminarium.ino` main program loop, which calls specific subfunctions to draw whichever screen corresponds to the currently defined screen state. 
 
@@ -109,7 +107,7 @@ Functions are divided by sections:
 
 * **MISC**: Contains miscellaneous functions for clearing the screen (i.e. overwriting the screen with a black rectangle), calculating the starting X position for any given length string so it is drawn in the center of the screen, drawing triangle graphics (denoting screen navigation through directional button presses) and a dot...dot...dot animation (used in the `Wifi` and `MQTT` connection screens).
 
-### user_input.cpp
+### `user_input.cpp`
 
 Contains a multidimensional array containing all the characters that are included in the onscreen keyboard in the user input screen, as well as functions that are called upon button press.
 
@@ -117,7 +115,7 @@ These functions either alter the position of the highlight cursor to navigate th
 
 Also contains 3 variables that store the inputted strings (corresponding to each modifiable network detail, namely `SSID`, `WiFi` password and `MQTT` broker address) so that they can be passed on to `screen_draw.cpp` to be drawn as they are typed in real-time.
 
-### utils.cpp
+### `utils.cpp`
 
 Contains utility functions used throughout the program. It is divided into sections:
 * **PROGRAM INTERVAL**: contains the function responsible for calculating whether the defined interval (in ms) has elapsed, returning a `boolean` accordingly. Various functions throughout the program rely on this return value to execute.
@@ -134,55 +132,74 @@ This section documents the **Terminarium Web Application** codebase
 
 ### Front End
 
-This section documents the code developed for the front-end
+This section documents the code developed for the Front-End with additional **functionalities** as part of the `Vue` component.
 
 #### Components
 
 This section docuements the `Vue` components
 
-##### AccessButton.vue
+#### `App.vue`
+
+Contains `saveData()` function that is passed sensor data as `String` messages received from the **Wio Terminal** via `MQTT`. These messages are parsed, processed and stored to the `sensorValues` map together with a formatted timestamp denoting the time that the message was received and saved.
+
+More specifically regarding the way the sensor data is stored:
+* `sensorValues`: sensor data is stored in a map with 6 entries corresponding to 6 sensor types. For each entry, the key is the mqtt topic and the value is an object containing the sensor data and a timestamp of when the data is received. Having the unique sensor topics as keys allows both retrieval of specific sensor data and overwriting it when new incoming data is received.
+
+* `vibrationCount`:  vibration data is a `boolean` value, useful for real-time monitoring but not for data analysis. Therefore we separately store the number of vibration occurrences (i.e. 'true' values) during each interval and write this number to the database instead of the `boolean` value stored in the `sensorValues` map.
+
+In addition, at a defined time-interval, the function `writeToDB()` retrieves the current data stored in `sensorValues` and `vibrationCount` (including the timestamps) and passes it to the `write()` function in `database.js` to be written to the **Firebase Realtime Database**.
+
+##### `AccessButton.vue`
 
 TODO: Document the contents of this file
 
-##### Avatar.vue
+##### `Avatar.vue`
 
 TODO: Document the contents of this file
 
-##### Background.vue
+##### `Background.vue`
 
 TODO: Document the contents of this file
 
-##### Chart.vue
+##### `Chart.vue`
+
+The purpose of this `Vue` component is to render a **line graph** based on sensor data fetched from a database. It provides a customizable and reusable **chart visualization** for displaying sensor readings.
+
+The component consists of an `HTML` template that includes a `canvas` element with a unique ID, width, and height. The `ID` can be **automatically generated** or provided by the user.
+
+The component imports two `JavaScript` modules: `chartGenerator.js` and `fetch.js`. The `chartGenerator.js` module provides the functionality to generate a **line graph** using the `Chart.js` library, while the `fetch.js` module handles the fetching of sensor data from the database.
+
+Upon `mounting`, the component fetches sensor data within the specified **time range** using the `readSensorRange` function from the `fetch.js` module. It checks if the fetched data contains entries for the specified sensor type. If the data is available, it extracts the values from the data object and generates a line graph using the `generateLineGraph` function from the `chartGenerator.js` module. The generated graph is rendered within the `canvas` element.
+
+Before the component is **created**, it determines the canvas `ID`. If an `ID` is provided as a prop, it is used directly. Otherwise, a **unique** `ID` is generated and assigned to the `canvasID` property of the component.
+
+Overall, this `Vue` component encapsulates the **functionality** to render a customizable **line graph** based on **sensor data**. It **dynamically** fetches the data from the database, generates the graph, and displays it within the **component's template**.
+
+##### `DefaultPageLayout.vue`
 
 TODO: Document the contents of this file
 
-##### DefaultPageLayout.vue
+##### `Footer.vue`
 
 TODO: Document the contents of this file
 
-##### Footer.vue
+##### `Header.vue`
 
 TODO: Document the contents of this file
 
-##### Header.vue
+##### `Homepage.vue`
 
 TODO: Document the contents of this file
 
-##### Homepage.vue
+##### `SelectTerrariumPage.vue`
 
 TODO: Document the contents of this file
 
-##### SelectTerrariumPage.vue
-
-TODO: Document the contents of this file
-
-##### SetSensorRanges.vue
-
-#### Description
+##### `SetSensorRanges.vue`
 
 The `SetSensorRanges` component is used to set the desired environment ranges for terrarium enclosures via the website. It allows the user to input minimum and maximum values for five different sensors: moisture, light, loudness, temperature, and humidity. The component handles validation of the ranges and publishes them to a mqtt broker. The component also saves and retrieves ranges using local storage to achieve persistent ranges between sessions in the web browser.
 
-#### How to Use
+**How to Use**
 
 To use the `SetSensorRanges` component in your project, follow these steps:
 
@@ -213,74 +230,91 @@ To use the `SetSensorRanges` component in your project, follow these steps:
 4. Customise the component as needed: You can modify the component's appearance and behaviour by adding CSS classes, inline styles, or modifying the component's code.
 5. Interact with the component: The component provides input fields for setting the desired environment ranges for terrarium enclosures. The user can input the minimum and maximum values for five different sensors: moisture, light, loudness, temperature, and humidity. The component handles validation of the ranges and publishes them to an MQTT broker. The ranges are also saved in local storage for persistence.
 
-#### Styling
+**Styling**
 
 The `SetSensorRanges` component includes CSS styling, which can be customised by modifying the corresponding CSS classes in the component's <Styled scoped> section. Changes in <Styled scoped> only applies to elements within the component.
 
-#### Troubleshooting
+**Troubleshooting**
+
 Problem: The save button does not save my ranges.
 Solution: The most likely cause of this is invalid ranges. If your ranges are invalid a message under the save button appears with information about why the ranges are and a error is logged in the console. Make sure all ranges comply with the rules and try to save again!
 
-
-##### UserSettings.vue
+##### `UserSettings.vue`
 
 TODO: Document the contents of this file
 
-#### Modules
+##### `Register.vue`
+
+TODO: Document the contents of this file
+
+#### Modules - Backend
 
 This section documents the modules that are part of `terminarium-web`
 
-##### averageValues.js
+##### `averageValues.js`
 
 `averageValues.js` has the single purpose of calculating the average values for all sensors given a specific time range.
 This is accomplished in the `averageSensorValues(hours)` function. The hours parameter defines how far back in hours from the current time data will be fetched.
 The function returns a *promise* which resolves to a map containing all sensor values with the following structure: `Key: Sensor name, Value: Average sensor reading`. This method is *reliant* on the readSensorRange() for getting the actual sensor values from the database. The average value in itself is calculated by summing all the values and dividing by the number of entries.
 
-##### chartGenerator.js
+##### `chartGenerator.js`
 
-TODO: Document the contents of this file
+This `JavaScript` file serves as a **chart generator module**. It exports a function called `generateLineGraph` that utilizes the `Chart.js` library to generate **line graphs**.
 
-##### config.js
+A **constant** `graphColors` is defined, which is an **immutable object** mapping sensor types to colors. Each sensor type is associated with a specific color in `RGBA` format.
 
-TODO: Document the contents of this file
+The `generateLineGraph` function takes three parameters: `chartData` (an `array` of values to be displayed on the chart), `elementID` (the `ID` of the `HTML` element that will contain the chart), and `sensorType` (the type of sensor that the chart will display).
 
-##### fetch.js
+A **configuration** `object` is created, specifying the type of graph (line), the chart data, line and area colors, and various **options** for customizing the appearance of the chart. The options include hiding the legend, disabling animation, preventing resizing of the chart canvas, hiding the x and y axes, and hiding the points on the line. This way, we're able to achieve a **minimalistic**, clean look for the chart, just like the one in the `Figma` design.
 
-TODO: Document the contents of this file
+Finally, a new instance of the `Chart` clas is created using the canvas context and the **configuration** `object`, and it is *returned*.
 
-##### utils.js
+##### `config.js`
 
-TODO: Document the contents of this file
+This `JavaScript` file defines the **Firebase configuration** `object` using `Vite` **environment variables**. It securely stores the configuration values for connecting to the **Firebase Realtime Database**. The firebaseConfig `object` exports the configuration values obtained from the **environment variables** defined in the `.env` file. By separating the configuration into environment variables, it ensures **security** and **flexibility** in different environments.
 
-### Back End
-
-This section documents the code developed for use in the back-end
-
-#### Modules
-
-TODO: Document the contents of this file
-
-##### dataHandler.js
-
-Contains `saveData()` function that is passed sensor data as `String` messages received from the **Wio Terminal** via `MQTT`. These messages are parsed, processed and stored to the `sensorValues` map together with a formatted timestamp denoting the time that the message was received and saved.
-
-More specifically regarding the way the sensor data is stored:
-* `sensorValues`: sensor data is stored in a map with 6 entries corresponding to 6 sensor types. For each entry, the key is the mqtt topic and the value is an object containing the sensor data and a timestamp of when the data is received. Having the unique sensor topics as keys allows both retrieval of specific sensor data and overwriting it when new incoming data is received.
-
-* `vibrationCount`:  vibration data is a `boolean` value, useful for real-time monitoring but not for data analysis. Therefore we separately store the number of vibration occurrences (i.e. 'true' values) during each interval and write this number to the database instead of the `boolean` value stored in the `sensorValues` map.
-
-In addition, at a defined time-interval, the function `writeToDB()` retrieves the current data stored in `sensorValues` and `vibrationCount` (including the timestamps) and passes it to the `write()` function in `database.js` to be written to the **Firebase Realtime Database**.
-
-##### database.js
+##### `database.js`
 
 Contains code that interacts with the **Firebase Realtime Database**. It imports necessary functions from the `Firebase SDK` and initializes the **Firebase** app using the configuration object (*see below*). It sets up a listener to trigger whenever connection status is established or lost.
 
 Most importantly, it defines a function for writing data to the database. When called, the write function is passed a `String` representing the database address where the data should be stored, and the data value itself. The address `String` is exactly the `MQTT` topic name corresponding to the sensor data type, which is formatted in a way that conveniently matches the formatting conventions of the tree-like structure of **Firebase Realtime Database** (e.g. `/terminarium/sensor/<sensor_type>/<timestamp>/<value>`).
 
-##### mqtt.js
+##### `fetch.js`
 
-Contains config data and function for establishing connection to the `MQTT` broker. Once connected, the function subscribes to the specified topics for receiving sensor data, then passes incoming messages to the `saveData` function under `dataHandler.js`. To do the above, use is made of the `MQTT` client library.
+The purpose of this `JavaScript` file is to provide functionality for **fetching (reading)** data from a **Firebase database**. It exports a function called `readSensorRange` that retrieves data entries from the database for a specified number of hours.
 
-##### utils.js
+The code begins by importing necessary Firebase modules and a configuration file. It initializes the Firebase application and obtains a reference to the database.
 
-Contains the **Firebase** configuration object, represented by secrets obtained from the `.env` file in order to maintain the integrity of the database configuration. The configuration values are shared with the team members via a secure channel and/or obtained from the **Google Firebase Console**.
+The `readSensorRange` function takes a parameter `hours`, which represents the number of hours to go back in time when fetching the data. It returns a `promise` that resolves to a `Map` containing the data entries in an `object` format. Each sensor type is represented as a key in the `Map`, and the corresponding value is an object that contains **timestamps** and their corresponding **values**.
+
+The function utilizes Firebase's `onValue` **listener** to listen for changes in the specified database reference. It iterates through all the sensors and their timestamps in the database. For each timestamp, it formats the timestamp using the `formatDateTime` function from the `utils.js` module. It then calculates the time **difference** between the formatted timestamp and the current time.
+
+If the time difference is less than the specified number of hours, the entry is added to the `result` `Object`. The result `Object` is organized based on sensor types, where a sensor type is given a `Object` of the timestamp and the recorded value.
+
+> Example: { 'temperature': { timestamp: \<timestamp\>, value: \<value\> }, 'humidity': { timestamp: \<timestamp\>, value: \<value\> }, ... }
+
+Finally, the promise is resolved with the populated result `Object`.
+
+Overall, this `JavaScript` file provides a **convenient function** to retrieve data entries from a **Firebase database** within a specified time range and format them for further processing or visualization, such as populating a **chart**.
+
+##### `mqtt_config.js`
+
+This `JavaScript` file is responsible for **configuring** the `MQTT` client for the **web client's sensor readings**. It establishes a connection to the `MQTT` broke` and defines callbacks for connection events.
+
+The `onConnect` function is called when the connection to the `MQTT` broke is successfully made. It logs the connection details and subscribes to the `"/terminarium/sensor/#"` topic to receive sensor readings. That is, all live **sensor readings**.
+
+The `onConnectionLost` function is invoked when the connection is **lost**. It logs an error message if the loss of connection is accompanied by an error.
+
+Overall, this `JavaScript` file sets up the `MQTT` **client** for the web client's sensor readings. It establishes the connection to the `MQTT` broker, handles **connection events**, and ensures the client is subscribed to the appropriate **topic** for receiving sensor data.
+
+##### `utils.js`
+
+This `Utils` `JavaScript` file contains utility functions for various purposes:
+
+- `formatDateTime()`: Formats a date and time string from a database convention (dd-mm-yyyy;hh:mm) to the default format (yyyy-mm-ddThh:mm).
+- `threeDigitFormat()`: Ensures that a number is always three digits long by padding it with leading zeros if necessary.
+- `MQTTClientInit()`: Initializes an `MQTT` client using the `HiveMQ` **public broker** and the `Paho` library. Returns a new MQTT client.
+- `generateUniqueID()`: Generates a pseudo-unique number to be used as a client ID for the `MQTT` client.
+- `createTimestamp()`: Formats the current time to a string in the format yyyy-mm-ddThh:mm, which is a convention used in the database to name nodes.
+
+These utility functions provide **convenient methods** for formatting dates, generating unique IDs, and working with MQTT clients.
