@@ -1,6 +1,8 @@
 > TODO: write about significant aspects (in terms of both hardware and software) relevant to the __Wio Terminal__.
 
-The **Wio Terminal** developed by **Seeed Studioi** is a microcontroller powered by a **ATSAMD51P19** microchip (SAMD-51 series) with a core running at **120MHZ**. In addition
+The **Wio Terminal** developed by **Seeed Studio** is a microcontroller powered by a **ATSAMD51P19** microchip (SAMD-51 series) with a core running at **120MHZ**. Relevant further specifications will be outlined below, and a comprehensive list can be found by [Seeed Studio](https://wiki.seeedstudio.com/Wio-Terminal-Getting-Started/#:~:text=The%20Wio%20Terminal%20is%20a,External%20Flash%20and%20192KB%20RAM.)
+
+## Main Chip
 
 ### Memory
 The **Wio Terminal's** main chip has a **Program Memory** size of **512KB**, of which the program sketch occupies roughly **202KB** (39%).
@@ -13,6 +15,39 @@ It also has a **Flash Memory** size of **4MB**, which the program can optionally
 
 ### Display
 The **Wio Terminal** has a **2.4 inch**, `320 x 240` LCD display with a backlight. The display is made use of by the **Terminarium** program user interface. The program draws directly to the screen RAM using functions from the [TFT_esPI](https://github.com/Bodmer/TFT_eSPI) library. It does not make use of the library's sprite and screen buffer features due to the technical memory limitations of the hardware (*see* [Sprint #2 Challenges](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/wikis/Sprint-2-Challenges)). 
- 
+
+## I/O Interface
+
+### Operation Interface
 
 
+
+**5-way thumbstick switch**: 
+
+### Grove ports
+The board has 2 multifunction grove connectors that allow simple connection of peripheral modules without the use of pins. One is a default `I2C` port and a **configurable Digital/Analog** pin. Since our sensors are not `I2C`-compatible, only the D/A port is used by our system.
+
+### General Purpose Input/Output (`GPIO`)
+The board has a 40-pin GPIO. Due to the limited amount of available grove ports (only 1), our system makes use of these connectors for 4 sensors. These sensors do not make use of See the list of sensors below for the pin layout.
+
+## Sensors
+
+The system makes use of the following grove sensors. Grove connectors have four colour-coded pins:
+* BLACK for Ground (`GND`)
+* RED for Power, 5V/3.3V (`VCC`)
+* YELLOW for primary digital input/output (`Dn`)
+* W HITE for secondary digital input/output (`Dn+1`)
+
+Note that the grove sensors in our system only make use of 3 pins, therefore the white cable is unconnected.
+
+### Grove - Temperature&Humidity Sensor (DHT11) ([link](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/wikis/home))
+* Output signal: digital
+* Connected to Digital/Analog grove port
+* Defined as pin `D0`
+Measures temperature using a negative temperature coefficient (NTC) thermistor and relative humidity using a capacitive sensor element. The output provided is pre-calibrated, and use is made of the [DHT-Sensor-Non-Blocking](https://github.com/toannv17/DHT-Sensors-Non-Blocking) external library to parse the raw data. The sensor is limited in that it does not work for temperatures below 0 degrees Celcius.
+
+### Grove - Vibration Sensor(SW-420) ([link](https://wiki.seeedstudio.com/Grove-Vibration_Sensor_SW-420/))
+* Output signal: digital 
+* Pin layout: BLACK: 14 / RED: 2 (5V) / YELLOW: 16
+* Defined as pin `D2`
+Measures vibration occurrences through a circuit interruption system. When not vibrating, the circuit is turned on and output `HIGH`; when vibration occurs, the circuit will disconnect and output `LOW` briefly for the duration of the vibration. Sensitivity of the sensor can be adjusted manually by screwing/unscrewing the potentiometer element on the physical sensor. The sensor is limited in that it is non-directional, but that is unnecessary for its intended function.
