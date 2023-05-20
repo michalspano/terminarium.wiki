@@ -165,7 +165,7 @@ TODO: Document the contents of this file
 
 ##### Background.vue
 
-This component contains the background image that is present throughout all component pages and is therefore present in the <template> section of DefaultPagePaylout.vue. The background makes use of a jpg that is styled to cover the entire page and repeat on the y-axis.
+This component contains the background image that is present throughout all component pages and is therefore present in the `<template>` section of `DefaultPageLayout.vue`. The background makes use of a jpg that is styled to cover the entire page and repeat on the y-axis.
 
 ##### Chart.vue
 
