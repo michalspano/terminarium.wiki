@@ -187,7 +187,7 @@ TODO: Document the contents of this file
 
 ##### Footer.vue
 
-TODO: Document the contents of this file
+This component represents the footer element that is present throughout all component pages and is therefore present in the `<template>` section of `DefaultPageLayout.vue`.
 
 ##### Header.vue
 
