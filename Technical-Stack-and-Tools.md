@@ -10,6 +10,7 @@ This wiki page serves as an overview of the technical stack and tools used for t
   - [Table of contents](#table-of-contents)
   - [Wio Terminal](#wio-terminal)
     - [C++](#c)
+      - [Why C++?](#why-c)
     - [Arduino IDE](#arduino-ide)
   - [Terminarium web app](#terminarium-web-app)
     - [JavaScript](#javascript)
@@ -26,13 +27,21 @@ This wiki page serves as an overview of the technical stack and tools used for t
 
 ### `C++`
 
-- Exclusively used in the `Wio Terminal`.
-- `C++` is used in the development of functionalities for the `Wio terminal` because of the abundance of documentation, learning resources and libraries available, as well as it being supported by `Arduino IDE`.
+`C++` is a *high-level* crossplatform programming language. For the purpose of this project it is *exclusively* used in the `Wio Terminal`.
+
+#### Why `C++`?
+
+The team has opted to use `C++` in the development for the **Wio Terminal** over other alternatives for a number of reasons:
+
+- `C++` comes with a lot of advantages in terms of performance compared with other alternatives. Due to the hardware constraints imposed on development by the **Wio Terminal** using a programming language that facilitates performance was decided to be of value for the project.
+
+- The abundance of documentation, learning resources and libraries available weighs heavily in the favor of `C++`. Since most of the team have little experience in working with micro-controllers this was deemed to be an important factor by the team, as it would help us get started on development faster.
+
 
 ### `Arduino IDE`
 
-- Used for working with the wio terminal.
-- `Arduino IDE` is used mainly because of its many essential features for working with microcontrollers such as the `Wio Terminal` being supported by default. The official documentation for getting started with the Wio Terminal also uses `Arduino IDE`.
+- Used for working with the **Wio terminal.**
+- `Arduino IDE` is used mainly because of its many essential features for working with micro-controllers such as the **Wio Terminal** being supported by default. The official documentation for getting started with the **Wio Terminal** also uses `Arduino IDE`.
 - TODO: Expand on this section
 
 ## Terminarium web app
