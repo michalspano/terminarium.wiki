@@ -162,8 +162,6 @@ This component provides a **dynamic button** that displays either "Log in" or "L
 
 The <button> element inside the component will emit an event `accessButtonEvent` when clicked. Due to the nature of emitted events in `Vue`, the event needs to be _re-emitted_ in each subsequent parent component until it reaches its intended destination: [`App.vue`](#appvue) - otherwise the event will not propagate up the component tree. Here is where the event is finally handled and processed.
 
-This is the point where App.vue receives the event and executes its final handling and processing.
-
 **Options:**
 
 ###### Inject
