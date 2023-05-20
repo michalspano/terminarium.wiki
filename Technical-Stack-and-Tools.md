@@ -1,25 +1,22 @@
-# Technical Stack and Tools
-
 This `wiki` page serves as an overview of the technical stack and tools used for the project and also elaborates on why these choices were made.
 
 ## Table of contents
 
-- [Technical Stack and Tools](#technical-stack-and-tools)
-  - [Table of contents](#table-of-contents)
-  - [Wio Terminal](#wio-terminal)
-    - [`C++` - The programming language](#c---the-programming-language)
-      - [Why `C++`?](#why-c)
-    - [`Arduino IDE`](#arduino-ide)
-  - [Terminarium web app](#terminarium-web-app)
-    - [`JavaScript` - The programming language](#javascript---the-programming-language)
-      - [Why `JavaScript`?](#why-javascript)
-    - [`Vue.js` - A Dynamic UI framework](#vuejs---a-dynamic-ui-framework)
-      - [Why `Vue.js`?](#why-vuejs)
-    - [`Chart.js` - A JavaScript library for generating graphs](#chartjs---a-javascript-library-for-generating-graphs)
-    - [`Firebase Realtime Database` - A Database Solution](#firebase-realtime-database---a-database-solution)
-      - [Why `Firebase Realtime Database`](#why-firebase-realtime-database)
-  - [Miscellaneous tools](#miscellaneous-tools)
-    - [`MQTT` - A messaging protocol](#mqtt---a-messaging-protocol)
+- [Table of contents](#table-of-contents)
+- [Wio Terminal](#wio-terminal)
+  - [`C++` - The programming language](#c---the-programming-language)
+    - [Why `C++`?](#why-c)
+  - [`Arduino IDE`](#arduino-ide)
+- [Terminarium web app](#terminarium-web-app)
+  - [`JavaScript` - The programming language](#javascript---the-programming-language)
+    - [Why `JavaScript`?](#why-javascript)
+  - [`Vue.js` - A Dynamic UI framework](#vuejs---a-dynamic-ui-framework)
+    - [Why `Vue.js`?](#why-vuejs)
+  - [`Chart.js` - A JavaScript library for generating graphs](#chartjs---a-javascript-library-for-generating-graphs)
+  - [`Firebase Realtime Database` - A Database Solution](#firebase-realtime-database---a-database-solution)
+    - [Why `Firebase Realtime Database`](#why-firebase-realtime-database)
+- [Miscellaneous tools](#miscellaneous-tools)
+  - [`MQTT` - A messaging protocol](#mqtt---a-messaging-protocol)
 
 ## Wio Terminal
 
