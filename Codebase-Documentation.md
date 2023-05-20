@@ -12,10 +12,10 @@ This subpage of the `Wiki` acts as a **centralized page** which documents the co
     - [terminarium.ino](#terminariumino)
     - [mqtt.cpp](#mqttcpp)
     - [pins.h](#pinsh)
-    - [screen\_control.cpp](#screen_controlcpp)
-    - [screen\_draw.cpp](#screen_drawcpp)
-    - [user\_input.cpp](#user_inputcpp)
-    - [save\_data.cpp](#save_datacpp)
+    - [screen_control.cpp](#screen_controlcpp)
+    - [screen_draw.cpp](#screen_drawcpp)
+    - [user_input.cpp](#user_inputcpp)
+    - [save_data.cpp](#save_datacpp)
     - [utils.cpp](#utilscpp)
   - [Terminarium Web Application](#terminarium-web-application)
     - [Front End](#front-end)
@@ -40,7 +40,7 @@ This subpage of the `Wiki` acts as a **centralized page** which documents the co
         - [config.js](#configjs)
         - [database.js](#databasejs)
         - [fetch.js](#fetchjs)
-        - [mqtt\_config.js](#mqtt_configjs)
+        - [mqtt_config.js](#mqtt_configjs)
         - [utils.js](#utilsjs)
 
 ## Wio Terminal
@@ -52,17 +52,13 @@ This section documents the **Wio Terminal** codebase. Note that all `.cpp` sourc
 Contains the main program sketch for the **Wio Terminal**. It imports the code from all of the below files, initializes the peripherals (sensors, LCD screen and navigational buttons) and executes the main program loop. If network data is stored in flash storage, it also loads this data.
 
 The program loop is further divided into sections:
+
 * **READING**: contains functions for reading the current sensor values and storing them in variables.
-
 * **PARSING**: contains functions to parse the stored raw data into humanly comprehensible values. For the **temperature & humidity** sensor this involves parsing into Celsius and % Relative Humidity readings. For the **vibration** sensor it involves parsing into an affirmative or negative `String` reading. For the rest of the sensors, the data is mapped to a % out of 100.
-
 * **PRINTING**: prints the parsed sensor values to the serial monitor.
-
 * **PUBLISHING**: publishes the sensor values via the `MQTT` broker using the appropriate topic names (defined via macros, unique to each sensor reading type).
-
 * **DRAWING**: calls the general function to draw directly on the **Wio Terminal's** LCD screen, which itself branches out into modular subfunctions contained in `screen_draw.cpp`.
-
-* **CONNECTING**: calls the functions to connect to `WiFi` and `MQTT` broker, as well as to maintain this connection by listening / sending a 'keep-alive' message. 
+* **CONNECTING**: calls the functions to connect to `WiFi` and `MQTT` broker, as well as to maintain this connection by listening / sending a 'keep-alive' message.
 
 An important aspect of the program loop is the loop interval. This interval is defined via macro in terms of milliseconds and determines the rate at which certain functions are called. Generally, **Printing** and **Parsing** will occur on every single program loop iteration, while all the rest of the functions will occur once per defined interval. This ensures that the sensors are very responsively gathering readings, but the rest of the program is running at a more humanly perceivable pace.
 
@@ -80,7 +76,7 @@ Contains a list of macros denoting the pins for each sensor attached to the **Wi
 
 ### screen_control.cpp
 
-Defines the possible screen states by declaring representative corresponding enums. These are used throughout the program, and particularly by  `screen_draw.cpp`, to identify or modify the current screen and conditionally trigger events specific to screen context.
+Defines the possible screen states by declaring representative corresponding enums. These are used throughout the program, and particularly by `screen_draw.cpp`, to identify or modify the current screen and conditionally trigger events specific to screen context.
 
 Also controls the transfer from screen to screen by containing the functions executed upon physical button press, equal in number to the number of buttons in the **Wio Terminal** thumbstick (`RIGHT`, `LEFT`, `UP`, `DOWN`, `MID`). These functions contain switch cases that determine the event triggered by button press depending on the current screen state. For example, if current screen is a sensor screen, pressing the `DOWN` button will transfer to dashboard screen; however if current screen is the user input screen, the `DOWN` button will just move the highlight cursor down the onscreen keyboard.
 
@@ -90,23 +86,18 @@ Each button function has a debouncing operation that reduces the occurrence of u
 
 ### screen_draw.cpp
 
-Contains all the functions for drawing onto the **Wio Terminal's** LCD screen, enabled by importing the [TFT_eSPI](https://github.com/Bodmer/TFT_eSPI) library. Once every interval, general `drawScreen()` function is called from the `Terminarium.ino` main program loop, which calls specific subfunctions to draw whichever screen corresponds to the currently defined screen state. 
+Contains all the functions for drawing onto the **Wio Terminal's** LCD screen, enabled by importing the [TFT_eSPI](https://github.com/Bodmer/TFT_eSPI) library. Once every interval, general `drawScreen()` function is called from the `Terminarium.ino` main program loop, which calls specific subfunctions to draw whichever screen corresponds to the currently defined screen state.
 
-Drawing is done directly to the LCD display (not using a buffer), so dynamic screens like dashboard and sensor screens need to clear themselves before new elements can be drawn on top. To prevent this causing a flicker on every interval: 1) the clear is done by drawing smallest possible background-colored rectangle over the changing element, and 2) old sensor values are kept track of so elements are redrawn only when they change, or when screen changes. 
+Drawing is done directly to the LCD display (not using a buffer), so dynamic screens like dashboard and sensor screens need to clear themselves before new elements can be drawn on top. To prevent this causing a flicker on every interval: 1) the clear is done by drawing smallest possible background-colored rectangle over the changing element, and 2) old sensor values are kept track of so elements are redrawn only when they change, or when screen changes.
 
 Functions are divided by sections:
+
 * **GENERAL**: contains the general `drawScreen()` function that calls further subfunctions to draw the screen according to currently defined screen state.
-
 * **HEADER**: contains functions that draw the Terminarium logo header at the top of the screen, present in every single screen, as well as icons denoting whether `WiFi` and `MQTT` connections are currently established.
-
 * **DASHBOARD**: contains functions for drawing the dashboard and its sub-elements containing readings from all sensors in parallel. Displayed sensor readings are color-coded depending on whether they fall in our out of the user-defined ranges.
-
-* **SENSOR SCREENS**: contains functions for drawing the individual sensor screens containing the corresponding reading as well and an indication whether the reading is *OK*, *TOO HIGH* or *TOO LOW*. Displayed readings are color-coded depending on whether they fall in our out of the user-defined ranges.
-
+* **SENSOR SCREENS**: contains functions for drawing the individual sensor screens containing the corresponding reading as well and an indication whether the reading is _OK_, _TOO HIGH_ or _TOO LOW_. Displayed readings are color-coded depending on whether they fall in our out of the user-defined ranges.
 * **USER INPUT SCREENS**: contains functions for drawing the user input screens, which involve drawing an onscreen keyboard, a highlight cursor that traverses the keyboard and the user inputted string in as it is being written in real-time.
-
 * **CONNECTIVITY SCREENS**: contains functions for drawing all screens relating to establishing `MQTT` connection, including the network info confirmation screen and the pseudo 'loading' screens (`WiFi` and `MQTT` connection screens & update screen) that contain progress bars.
-
 * **MISC**: Contains miscellaneous functions for clearing the screen (i.e. overwriting the screen with a black rectangle), calculating the starting X position for any given length string so it is drawn in the center of the screen, drawing triangle graphics (denoting screen navigation through directional button presses) and a dot...dot...dot animation (used in the `Wifi` and `MQTT` connection screens).
 
 ### user_input.cpp
@@ -115,8 +106,7 @@ Contains a multidimensional array containing all the characters that are include
 
 These functions either alter the position of the highlight cursor to navigate through the keyboard (directional buttons), or add to / remove from / submit the currently inputted string.
 
-Also contains 3 variables that store the inputted strings (corresponding to each modifiable network detail, namely `SSID`, `WiFi` password and `MQTT` broker address) so that they can be passed on to `screen_draw.cpp` to be drawn as they are typed in real-time. When these modified strings have been saved, function `saveData()` from `save_data.cpp` is called to save their values in flash storage (or can be commented out to opt-out of this functionality, *see below*).
-
+Also contains 3 variables that store the inputted strings (corresponding to each modifiable network detail, namely `SSID`, `WiFi` password and `MQTT` broker address) so that they can be passed on to `screen_draw.cpp` to be drawn as they are typed in real-time. When these modified strings have been saved, function `saveData()` from `save_data.cpp` is called to save their values in flash storage (or can be commented out to opt-out of this functionality, _see below_).
 
 ### save_data.cpp
 
@@ -125,12 +115,10 @@ Contains functions for loading and saving network data (`SSID`, `PASSWORD` and `
 ### utils.cpp
 
 Contains utility functions used throughout the program. It is divided into sections:
+
 * **PROGRAM INTERVAL**: contains the function responsible for calculating whether the defined interval (in ms) has elapsed, returning a `boolean` accordingly. Various functions throughout the program rely on this return value to execute.
-
 * **SENSOR SUBROUTINES**: parsing functions specific to the functionality of the sensors. These include a read function for the **temperature & humidity** sensor that determines the interval at which readings should be made, parses them and stores them in an array (for which use of the [DHT-Sensors-Non-Blocking](https://github.com/toannv17/DHT-Sensors-Non-Blocking) library is made). It also includes parsing functions for the **vibration** sensor (converts `int` signal to a `String` value) and all the rest of the sensors (maps data to a % out of 100).
-
 * **UPDATE SENSOR RANGES**: contains the array that stores the upper and lower acceptable ranges for each sensor type, as well as functions that updates this array by receiving (via `MQTT`), validating and parsing new incoming ranges.
-
 * **FORMAT OUTPUT**: contains functions that format output data, primarily 3 overloaded `toString` methods used throughout the program, but also a separator macro used for formatting output to serial monitor.
 
 ## Terminarium Web Application
@@ -143,16 +131,24 @@ This section documents the code developed for the Front-End with additional **fu
 
 #### Components
 
-This section documents the `Vue` components
+This section documents the `Vue` components.
+
+##### Component Description
+
+`Vue` components are classes that define a self-contained part of the website. Components can specify how it is structured, behaves and looks. Components are self-contained and can be re-used in multiple places of a website. This modular approach leads to easy to understand and well organised directory structure and code.
+
+##### Component Benefits
+
+Building a the UI in a component based matter is very beneficial for feature slicing as one component in many cases make up one feature. Features can be developed and tested without the need for dependencies on other components or developers, eliminating many potential bottlenecks during development.
 
 #### App.vue
 
 Contains `saveData()` function that is passed sensor data as `String` messages received from the **Wio Terminal** via `MQTT`. These messages are parsed, processed and stored to the `sensorValues` map together with a formatted timestamp denoting the time that the message was received and saved.
 
 More specifically regarding the way the sensor data is stored:
-* `sensorValues`: sensor data is stored in a map with 6 entries corresponding to 6 sensor types. For each entry, the key is the mqtt topic and the value is an object containing the sensor data and a timestamp of when the data is received. Having the unique sensor topics as keys allows both retrieval of specific sensor data and overwriting it when new incoming data is received.
 
-* `vibrationCount`:  vibration data is a `boolean` value, useful for real-time monitoring but not for data analysis. Therefore we separately store the number of vibration occurrences (i.e. 'true' values) during each interval and write this number to the database instead of the `boolean` value stored in the `sensorValues` map.
+* `sensorValues`: sensor data is stored in a map with 6 entries corresponding to 6 sensor types. For each entry, the key is the mqtt topic and the value is an object containing the sensor data and a timestamp of when the data is received. Having the unique sensor topics as keys allows both retrieval of specific sensor data and overwriting it when new incoming data is received.
+* `vibrationCount`: vibration data is a `boolean` value, useful for real-time monitoring but not for data analysis. Therefore we separately store the number of vibration occurrences (i.e. 'true' values) during each interval and write this number to the database instead of the `boolean` value stored in the `sensorValues` map.
 
 In addition, at a defined time-interval, the function `writeToDB()` retrieves the current data stored in `sensorValues` and `vibrationCount` (including the timestamps) and passes it to the `write()` function in `database.js` to be written to the **Firebase Realtime Database**.
 
@@ -198,7 +194,7 @@ The Header component contains a slot for a logo, a navigation bar, and a Log In 
 
 **Technical description**
 
-The Header component contains a `HTML` `nav` element that checks the value of the prop `boolean IsLoggedIn` that is injected from the vue app instance. A `v-if` checks weather the `IsLoggedIn` is false, if it is links for non logged in users are the displayed. If it is true a `v-else` triggers and full access to all page links is granted. 
+The Header component contains a `HTML` `nav` element that checks the value of the prop `boolean IsLoggedIn` that is injected from the vue app instance. A `v-if` checks weather the `IsLoggedIn` is false, if it is links for non logged in users are the displayed. If it is true a `v-else` triggers and full access to all page links is granted.
 
 **How to Use**
 
@@ -220,6 +216,7 @@ export default {
   // ...
 }
 ```
+
 3. Use the component in your template:
 
 ```html
@@ -229,6 +226,7 @@ export default {
   </div>
 </template>
 ```
+
 4. Customize the component as needed: You can modify the component's appearance and behavior by adding CSS classes, inline styles, or modifying the component's code.
 5. Interact with the component: The component holds a logo image that can be clicked to go back to the home screen from any other page in the application. The navbar links can also be clicked to from all screens and re routes you to the specific page that was clicked. The header contains a log in button which is a child component, the behavior of the log in button can be found at link.
 
@@ -249,9 +247,9 @@ TODO: Document the contents of this file
 
 ##### Homepage.vue
 
-This component represents the home page/landing page of the website. It presents two primary element types each contained in their own wrapper: text to the left side (that includes a heading and welcome text) and an embedded YouTube video to the right side. 
+This component represents the home page/landing page of the website. It presents two primary element types each contained in their own wrapper: text to the left side (that includes a heading and welcome text) and an embedded YouTube video to the right side.
 
-The YouTube video is embedded using functionality provided by the external  (Vue-Plyr)[https://github.com/redxtech/vue-plyr] component.
+The YouTube video is embedded using functionality provided by the external (Vue-Plyr)\[https://github.com/redxtech/vue-plyr\] component.
 
 ##### MonitorTerrarium.vue
 
@@ -304,16 +302,15 @@ To use the `SetSensorRanges` component in your project, follow these steps:
 
 **Styling**
 
-The `SetSensorRanges` component includes CSS styling, which can be customized by modifying the corresponding CSS classes in the component's <Styled scoped> section. Changes in <Styled scoped> only applies to elements within the component.
+The `SetSensorRanges` component includes CSS styling, which can be customized by modifying the corresponding CSS classes in the component's section. Changes in only applies to elements within the component.
 
 **Troubleshooting**
 
-Problem: The save button does not save my ranges.
-Solution: The most likely cause of this is invalid ranges. If your ranges are invalid a message under the save button appears with information about why the ranges are and a error is logged in the console. Make sure all ranges comply with the rules and try to save again!
+Problem: The save button does not save my ranges. Solution: The most likely cause of this is invalid ranges. If your ranges are invalid a message under the save button appears with information about why the ranges are and a error is logged in the console. Make sure all ranges comply with the rules and try to save again!
 
 ##### UserSettings.vue
 
-This component represents a user settings page which allows the user to modify their `Name`, `Username` and `Password` and store the new values in local storage. To achieve this, the component includes a form with corresponding input fields and a save/submission button. 
+This component represents a user settings page which allows the user to modify their `Name`, `Username` and `Password` and store the new values in local storage. To achieve this, the component includes a form with corresponding input fields and a save/submission button.
 
 In the `created()` field of `script`, the component loads the existing user credentials from local storage so that they appear already in the input fields.
 
@@ -327,9 +324,9 @@ This section documents the modules that are part of `terminarium-web`
 
 The `averageValues.js` has the single purpose of calculating the average values for all sensors given a specific time range. It exports a function called `averageSensorValues`.
 
-This is accomplished in the `averageSensorValues(hours)` function. The hours parameter defines how far back *in hours* from the current time data will be fetched. The function makes use of the `readSensorRange()` function in `fetch.js` to fetch the actual data from the **Database** in order to then calculate the average values.
+This is accomplished in the `averageSensorValues(hours)` function. The hours parameter defines how far back _in hours_ from the current time data will be fetched. The function makes use of the `readSensorRange()` function in `fetch.js` to fetch the actual data from the **Database** in order to then calculate the average values.
 
-The function returns a *promise* which resolves to a map containing all sensor values with the following structure: `Key: Sensor name, Value: Average sensor reading`. The average value in itself is calculated by summing all the values and dividing by the number of entries.
+The function returns a _promise_ which resolves to a map containing all sensor values with the following structure: `Key: Sensor name, Value: Average sensor reading`. The average value in itself is calculated by summing all the values and dividing by the number of entries.
 
 ##### chartGenerator.js
 
@@ -341,7 +338,7 @@ The `generateLineGraph` function takes three parameters: `chartData` (an `array`
 
 A **configuration** `object` is created, specifying the type of graph (line), the chart data, line and area colors, and various **options** for customizing the appearance of the chart. The options include hiding the legend, disabling animation, preventing resizing of the chart canvas, hiding the x and y axes, and hiding the points on the line. This way, we're able to achieve a **minimalistic**, clean look for the chart, just like the one in the `Figma` design.
 
-Finally, a new instance of the `Chart` class is created using the canvas context and the **configuration** `object`, and it is *returned*.
+Finally, a new instance of the `Chart` class is created using the canvas context and the **configuration** `object`, and it is _returned_.
 
 ##### config.js
 
@@ -349,7 +346,7 @@ This `JavaScript` file defines the **Firebase configuration** `object` using `Vi
 
 ##### database.js
 
-Contains code that interacts with the **Firebase Realtime Database**. It imports necessary functions from the `Firebase SDK` and initializes the **Firebase** app using the configuration object (*see below*). It sets up a listener to trigger whenever connection status is established or lost.
+Contains code that interacts with the **Firebase Realtime Database**. It imports necessary functions from the `Firebase SDK` and initializes the **Firebase** app using the configuration object (_see below_). It sets up a listener to trigger whenever connection status is established or lost.
 
 Most importantly, it defines a function for writing data to the database. When called, the write function is passed a `String` representing the database address where the data should be stored, and the data value itself. The address `String` is exactly the `MQTT` topic name corresponding to the sensor data type, which is formatted in a way that conveniently matches the formatting conventions of the tree-like structure of **Firebase Realtime Database** (e.g. `/terminarium/sensor/<sensor_type>/<timestamp>/<value>`).
 
@@ -365,7 +362,7 @@ The function utilizes Firebase's `onValue` **listener** to listen for changes in
 
 If the time difference is less than the specified number of hours, the entry is added to the `result` `Object`. The result `Object` is organized based on sensor types, where a sensor type is given a `Object` of the timestamp and the recorded value.
 
-> Example: { 'temperature': { timestamp: \<timestamp\>, value: \<value\> }, 'humidity': { timestamp: \<timestamp\>, value: \<value\> }, ... }
+> Example: { 'temperature': { timestamp: <timestamp>, value: <value> }, 'humidity': { timestamp: <timestamp>, value: <value> }, ... }
 
 Finally, the promise is resolved with the populated result `Object`.
 
@@ -373,7 +370,7 @@ Overall, this `JavaScript` file provides a **convenient function** to retrieve d
 
 ##### mqtt_config.js
 
-This `JavaScript` file is responsible for **configuring** the `MQTT` client for the **web client's sensor readings**. It establishes a connection to the `MQTT` broke` and defines callbacks for connection events.
+This `JavaScript` file is responsible for **configuring** the `MQTT` client for the **web client's sensor readings**. It establishes a connection to the `MQTT` broke\` and defines callbacks for connection events.
 
 The `onConnect` function is called when the connection to the `MQTT` broke is successfully made. It logs the connection details and subscribes to the `"/terminarium/sensor/#"` topic to receive sensor readings. That is, all live **sensor readings**.
 
