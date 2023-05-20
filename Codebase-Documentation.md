@@ -248,7 +248,9 @@ TODO: Document the contents of this file
 
 ##### Homepage.vue
 
-TODO: Document the contents of this file
+This component represents the home page/landing page of the website. It presents two primary element types each contained in their own wrapper: text to the left side (that includes a heading and welcome text) and an embedded YouTube video to the right side. 
+
+The YouTube video is embedded using functionality provided by the external  (Vue-Plyr)[https://github.com/redxtech/vue-plyr] component.
 
 ##### SelectTerrariumPage.vue
 
