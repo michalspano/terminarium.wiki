@@ -17,16 +17,13 @@ The **Wio Terminal** has a **2.4 inch**, `320 x 240` LCD display with a backligh
 ## Connectivity
 The **Wio Terminal** supports WiFi connectivity, including dual band `2.4Ghz` and `5Ghz` networking. Using the [rpcWifi](https://github.com/Seeed-Studio/Seeed_Arduino_rpcWiFi) external library in conjunction with the [PubSubClient](https://pubsubclient.knolleary.net/), the program utilises this `WiFi` support to establish connection with the `MQTT` broker and transmit sensor data to the system's web-application software component. As stated before, utilising a `WiFi` library adds considerable load on the **Wio Terminal's** memory, as is outlined in the [Sprint #2 Challenges](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/wikis/Sprint-2-Challenges).
 
-Powerful Wireless Connectivity (supported only by Arduino)
-Powered by Realtek RTL8720DN
-Dual Band 2.4Ghz / 5Ghz Wi-Fi (802.11 a/b/g/n)
-BLE / BLE 5.0
-
 ## Operation Interface
 
 ### Power / Reset Switch
+The power switch is located on the left side of the **Wio Terminal**. At top position, the terminal is powered off, and in the middle position it is powered on. When powered on, it can be briefly flicked downwards once to the bottom position to reboot the system. Flicking twice in succession enters the bootloader, which then requires the program sketch to be reuploaded.
 
-### 5-way Thumbstick Switch
+### 5-Way Thumbstick Switch
+Used by the program to navigate the user interface. The 5-way switch corresponds to directions `RIGHT`, `LEFT`, `UP`, `DOWN` and `MID` (pressing down down the button). It is located on the front side, bottom right of the **Wio Terminal**.
 
 ## I/O Interface
 
