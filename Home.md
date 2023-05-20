@@ -58,7 +58,9 @@ The following is a **pitch** video of the project, which summarizes the project'
 <details>
 <summary>Click to expand</summary>
 
-[![Terminarium Pitch Video](https://i9.ytimg.com/vi_webp/a_XenRF_u9Y/mq1.webp?sqp=CLj5maMG-oaymwEmCMACELQB8quKqQMa8AEB-AH-CYAC0AWKAgwIABABGF8gXyhfMA8=&rs=AOn4CLDqQ0r14l5xI0Urecz5KmXiISVPMA)](https://youtu.be/a_XenRF_u9Y)
+<a href="https://youtu.be/a_XenRF_u9Y">
+    <img src="https://www.iconpacks.net/icons/2/free-youtube-logo-icon-2431-thumb.png" width="100" height="100" />
+</a>
 
 </details>
 
