@@ -73,6 +73,7 @@ The following section lists the __dependencies and requirements__ for the projec
    - [TFT_eSPI](https://github.com/Bodmer/TFT_eSPI), Bodmer
    - [rpcWifi](https://github.com/Seeed-Studio/Seeed_Arduino_rpcWiFi), Hontai Liu / Seeed
    - [PubSbClient](https://pubsubclient.knolleary.net/), Nick O'Leary
+   - [FlashStorage_SAMD](https://github.com/khoih-prog/FlashStorage_SAMD), Khoih Prog & Cristian Maglie
 5. Wio Terminal **Grove Sensors**:
    - the list of the required sensors can be obtained from [link](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/wikis/home#System%20Sensors).
 6. [`Node.js`](https://nodejs.org/en) and `npm` (the `Node` Package Manager) for the web-based application (it is required to go with the latest stable version of `Node.js`)
@@ -105,6 +106,10 @@ As indicated previously, the required libraries are to be installed manually via
 1. Open the `Arduino IDE` and navigate to `Tools > Manage Libraries...`
 2. Install the required libraries by searching for the library name (from the list [Dependencies & Requirements](#dependencies--requirements) point 4) in the search bar and clicking on the `Install` button.
    - It is recommended to download the latest version of the library.
+
+**NOTE**: Ensure that your Seeed SAMD Board installation is **_version 1.8.3 or below_**. The rpcWifi library is currently not compatible with SAMD Board version 1.8.4.
+
+**NOTE**: If writing to flash storage is undesired, it is possible to remove this functionality by commenting out line `212` of `user_input.cpp`. Note that data is written when and only when default network data is modified from the **Wio Terminal**, while flash memory is limited to an estimated 10,000 write cycles.
 
 ### Web-based Application - Local Installation
 
