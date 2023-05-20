@@ -185,6 +185,59 @@ TODO: Document the contents of this file
 
 ##### Header.vue
 
+#### Description
+
+The Header component contains a slot for a logo, a navigation bar, and a Log In button. It serves as the header section of a web page. The navigation bar differs based on if the user is logged in or not. Non logged in users can access Home, About, Help and contact. When the user is logged in additional access to Your Terrariums and settings is granted.
+
+#### Technical description
+
+The Header component contains a `HTML` `nav` element that checks the value of the prop `boolean IsLoggedIn` that is injected from the vue app instance. A `v-if` checks weather the `IsLoggedIn` is false, if it is links for non logged in users are the displayed. If it is true a `v-else` triggers and full access to all page links is granted. 
+
+#### How to Use
+
+To use the Header component in your project, follow these steps:
+
+1. Import the component:
+
+```javascript
+import Header from './components/Header.vue';
+```
+
+2. Register the component within your Vue instance or component:
+
+   ```javascript
+   export default {
+     components: {
+       Header
+     },
+     // ...
+   }
+   ```
+3. Use the component in your template:
+
+   ```html
+   <template>
+     <div>
+       <Header />
+     </div>
+   </template>
+   ```
+4. Customise the component as needed: You can modify the component's appearance and behaviour by adding CSS classes, inline styles, or modifying the component's code.
+5. Interact with the component: The component holds a logo image that can be clicked to go back to the home screen from any other page in the application. The navbar links can also be clicked to from all screens and re routes you to the specific page that was clicked. The header contains a log in button which is a child component, the behaviour of the log in button can be found at link.
+
+#### Child components
+
+`AccessButton` : Communication between the parant an child components happens through `@accessButtonEvent` which is `emitted` by `AccessButton`.
+
+#### Styling
+
+The Header component includes CSS styling, which can be customised by modifying the corresponding CSS classes within the component's section. The styles being scoped means they are only applied to the elements within the component itself. Styles for link color and font is set by the <code>global.css</code> stylesheet found under Assets in the directory but can be overridden in the <style scoped> section of the component.
+
+**Troubleshooting**
+
+Problem: I can not access the Your Terrariums page.
+Solution: The most likely cause of this is that you are not logged in to your account. Click the log in button in the top right corner of the page. This will redirect you to the logg in page where you can fill in your account credentials. When logged in the Your Terrariums page should appear as an option in the navbar. If you need further support contact the Terminarium Support Team.   
+
 TODO: Document the contents of this file
 
 ##### Homepage.vue
