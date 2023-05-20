@@ -152,9 +152,27 @@ More specifically regarding the way the sensor data is stored:
 
 In addition, at a defined time-interval, the function `writeToDB()` retrieves the current data stored in `sensorValues` and `vibrationCount` (including the timestamps) and passes it to the `write()` function in `database.js` to be written to the **Firebase Realtime Database**.
 
-##### AccessButton.vue
+#### AccessButton.vue
 
-TODO: Document the contents of this file
+This component provides a **dynamic button** that displays either "Log in" or "Log out" based on the user's login status.
+
+##### **Technical description**
+
+The <button> element inside the component will emit an event `accessButtonEvent` when clicked. Due to the nature of emitted events in `Vue`, the event needs to be _re-emitted_ in each sub-sequent parent component until it reaches its intended destination: `App.vue` - otherwise the event will not propagate up the component tree. Here is where the event is finally handled and processed.
+
+**Options:**
+
+###### Inject
+
+In order for this component to determine the current login status it injects a boolean property `isLoggedIn`, provided by the `App.vue` component.
+
+###### Computed
+
+The login status is checked inside a computed value `accessButtonDescription`, which dynamically returns the appropriate String label for the button. 
+
+##### **Related Components**
+
+The main purpose of this component is its integration into the `Header.vue`-component, where it serves as quick access for the user to log in or out.
 
 ##### Avatar.vue
 
