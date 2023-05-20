@@ -8,6 +8,16 @@ The **objective** of the sprint, as stated in [Sprint 3](Sprint-3#objective), _"
 
 > TODO: Short description of the main challenges found and what you learned from them. ASSIGNED TO: _Everyone_!!!
 
+Broadly speaking this sprint the team has mainly been focused on wrapping up the project and applying the last finishing touches. As a result of this goal a lot of time has been spent on finishing up all defined issues as well as defining new ones necessary for the completion of the project. This has been an important learning opportunity in regards to reinforcing the value of having a well defined plan as to what needs to be done in order to reach the stated end product.
+
+**In addition to this some further challenges the team has faced:**
+
+- Making sure all the different parts of the project work as intended when packaged into a cohesive product proved to be somewhat of a challenge. In the process of doing so, the importance of having well documented code has been proven crucial when integrating all different parts of the project. We were already aware of the importance of this, however, it has been further accentuated during **Sprint 3**
+
+- In order to reach the stated goals of **Sprint 3** the team members have all had to utilize what they learnt in previous sprints as well as having to further expand their technical knowledge in order complete all the defined issues.
+
+- Some members of the team who in previous sprints had mostly worked on their respective parts of the project have had to familiarize themselves on a deeper level with what their team-members have built in order to connect the different parts of the project. This has resulted in a _wider_ knowledge of the technical foundation that the project as a whole is built on.
+
 ## Learning Outcomes
 
 - Utilized `GitLab` **pipeline** for efficient unit testing and deployment processes, improving software **reliability** and **streamlining** the development workflow.
