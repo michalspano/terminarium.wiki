@@ -1,33 +1,31 @@
-> TODO: Write about the **Technical Stack** and the **Tools** used for the project. Furthemore, reason about the choice of the tools.
-
 # Technical Stack and Tools
 
-This wiki page serves as an overview of the technical stack and tools used for the project and also elaborates on why these choices were made.
+This `wiki` page serves as an overview of the technical stack and tools used for the project and also elaborates on why these choices were made.
 
 ## Table of contents
 
 - [Technical Stack and Tools](#technical-stack-and-tools)
   - [Table of contents](#table-of-contents)
   - [Wio Terminal](#wio-terminal)
-    - [C++](#c)
-      - [Why C++?](#why-c)
-    - [Arduino IDE](#arduino-ide)
+    - [`C++` - The programming language](#c---the-programming-language)
+      - [Why `C++`?](#why-c)
+    - [`Arduino IDE`](#arduino-ide)
   - [Terminarium web app](#terminarium-web-app)
-    - [JavaScript](#javascript)
-      - [Why JavaScript?](#why-javascript)
-    - [Vue.js](#vuejs)
-      - [Why Vue.js?](#why-vuejs)
-    - [Chart.js](#chartjs)
-    - [Firebase Realtime Database](#firebase-realtime-database)
-      - [Why Firebase Realtime Database](#why-firebase-realtime-database)
-  - [Other tools](#other-tools)
-    - [MQTT](#mqtt)
+    - [`JavaScript` - The programming language](#javascript---the-programming-language)
+      - [Why `JavaScript`?](#why-javascript)
+    - [`Vue.js` - A Dynamic UI framework](#vuejs---a-dynamic-ui-framework)
+      - [Why `Vue.js`?](#why-vuejs)
+    - [`Chart.js` - A JavaScript library for generating graphs](#chartjs---a-javascript-library-for-generating-graphs)
+    - [`Firebase Realtime Database` - A Database Solution](#firebase-realtime-database---a-database-solution)
+      - [Why `Firebase Realtime Database`](#why-firebase-realtime-database)
+  - [Miscellaneous tools](#miscellaneous-tools)
+    - [`MQTT` - A messaging protocol](#mqtt---a-messaging-protocol)
 
 ## Wio Terminal
 
-### `C++`
+### `C++` - The programming language
 
-`C++` is a *high-level* crossplatform programming language. For the purpose of this project it is *exclusively* used in the `Wio Terminal`.
+`C++` is a *high-level* cross-platform programming language. For the purpose of this project it is *exclusively* used in the `Wio Terminal`.
 
 #### Why `C++`?
 
@@ -46,38 +44,39 @@ The team has opted to use `C++` in the development for the **Wio Terminal** over
 
 ## Terminarium web app
 
-### `JavaScript`
+### `JavaScript` - The programming language
 
 `JavaScript` is a *high level* programming language used mainly for web development. The **Terminarium** project makes use of `JavaScript` in both the development of the **front-end** and the **back-end** sides of the application.
 
 #### Why `JavaScript`?
 
-- `JavaScript`is a very well established programming language used for developing web applications - thereby making it a prominent contender when deciding on the tech stack for the **Terminarium web app**. One major factor in the decision to use `JavaScript` was that we were interested in working with `Vue.js` which necessitates the use of `JavaScript`   - for further elaboration on this choice refer to the `Vue.js`section of this wikipage.
+- `JavaScript`is a well established programming language used for developing web applications - thereby making it a prominent contender when deciding on the tech stack for the **Terminarium web app**. One major factor in the decision to use `JavaScript` was that we were interested in working with `Vue.js` which necessitates the use of `JavaScript` - for further elaboration on this choice refer to the [`Vue.js`](#vuejs---a-dynamic-ui-framework) section of this page.
 
-- As a product of its wide adaption `JavaScript`is very well documented and many learning resources for it exists. This was also taken into account when deciding on the tech stack.
+- As a product of its wide adaption `JavaScript` is extensively documented and many learning resources for it exists. This was also taken into account when deciding on the tech stack.
 
 - `Javascript` is well suited for working with `Firebase` which also ended up being a factor in our decision to make use of it in the development of the **web application**.
 
 - There exists an abundance of libraries available for `JavaScript`, `Chart.js` being one example. Which the team took into account when discussing our choice of tech stack.
 
-### `Vue.js`
+### `Vue.js` - A Dynamic UI framework
 
 `Vue.js` is a JavaScript UI framework. It allows developers to create interactive and dynamic web experiences. `Vue.js` uses a intuitive syntax and has a component-based architecture. 
 The front-end of the web application is developed using `Vue.js`
 
-  #### Why `Vue.js`?
-  - **Documentation and onboarding:** We opted to work with `Vue.js` because it has a relatively short learning curve (compared to React and Angular), making it easier for the team to get up to speed quickly. This quick onboarding was made possible by the `Vue.js` documentation. The comprehensive `Vue.js` documentation, provided by the official team, played a crucial role in our onboarding process. We used their guide which covers all the essential tools to build a `Vue.js` application. That and the abundance of other online material was a large contributor for the team to choose `Vue.js`.
+#### Why `Vue.js`?
+
+- **Documentation and onboarding:** We opted to work with `Vue.js` because it has a relatively short learning curve (compared to React and Angular), making it easier for the team to get up to speed quickly. This quick onboarding was made possible by the `Vue.js` documentation. The comprehensive `Vue.js` documentation, provided by the official team, played a crucial role in our onboarding process. We used their guide which covers all the essential tools to build a `Vue.js` application. That and the abundance of other online material was a large contributor for the team to choose `Vue.js`.
   
 - **Dynamic content and data:** `Vue.js` is known for its ability to handle dynamic content and data. Its capability to display real-time data updates and dynamically update content based on variable states made it the ideal choice.
   
 - **Peer recommendations:** `Vue.js` was highly recommended by a team member who had some prior experience working with it. The team member argued for the benefits of the modularity that comes with component based development. That recommendation was re enforced by teaching assistants who also had spent time developing web applications with `Vue.js`. Having someone on the team who was already familiar with Vue.js allowed us to use their expertise to receive guidance and address potential challenges more effectively.
 
-### `Chart.js`
+### `Chart.js` - A JavaScript library for generating graphs
 
 - `Chart.js` is a `JavaScript` library used in the Terminarium web app for generating graphs for the purpose of displaying sensor readings.
 - This framework is deemed to be suitable for our purposes because of it being easy to integrate with the web application as well as having all necessary features, and because of how widely used and well documented it is.
 
-### `Firebase Realtime Database`
+### `Firebase Realtime Database` - A Database Solution
 
 `Firebase realtime database` is used in the backend for storing sensor data read from the **Wio Terminal**. The `Firebase realtime database` is a *non-relational* database which stores data as `JSON`.
 
@@ -87,13 +86,13 @@ After the team had decided to make use of a database solution for storing and fe
 
 - `Firebase Realtime Database` is straightforward to set up due to the thorough documentation provided on the official website. - The database is cloud-hosted which negates the need for setting up the database on a server. In addition to this the spark billing plan allows us to use the `Firebase` database solution for no cost.
 - `Firebase Realtime Database` is suited for our current scope however it is also scalable in the case of the scope of the system expanding.
-- Furthermore `Firebase Realtime Database` supports real-time updates which we reasoned would be a useful trait for an IoT project such as the **Terminarium** system.
+- Furthermore `Firebase Realtime Database` supports real-time updates which we reasoned would be a useful trait for an `IoT` project such as the **Terminarium** system.
 
 - **Peer recommendation:** In addition to the previously mentioned benefits one team-member had previous experience with using the `Firebase Realtime Database` which also was a factor in our decision to use this specific platform.
 
-## Other tools
+## Miscellaneous tools
 
-### `MQTT`
+### `MQTT` - A messaging protocol
 
 `MQTT` Is a lightweight and efficient network messaging protocol widely used for IoT applications.
 
