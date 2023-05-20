@@ -20,6 +20,7 @@
       - [1. `Arduino IDE` - Usage](#1-arduino-ide---usage)
       - [2. Automated `Shell` Script - Usage](#2-automated-shell-script---usage)
     - [Web-based Application - Local Usage](#web-based-application---local-usage)
+    - [Web-based Application - Deployment](#web-based-application---deployment)
     - [Demo and Examples](#demo-and-examples)
   - [System design](#system-design)
   - [Technical Stack and Tools](#technical-stack-and-tools)
@@ -142,7 +143,7 @@ VITE_APP_ID="<APP_ID>"
 VITE_MEASUREMENT_ID="<MEASUREMENT_ID>"
 ```
 
-These credentials can be obtained from the [Firebase Console](https://console.firebase.google.com).
+These credentials can be obtained from the [Firebase Console](https://console.firebase.google.com), under _'Project settings'_ \> _'Your apps'_ \> _'SDK setup and configuration'_ \> _'Config'_.
 
 By having the `.env` file in place, the web-based application will be able to connect to the **Firebase Realtime Database**, and thus, the user will be able to view the data that is being collected from the sensors, and so on.
 
@@ -202,7 +203,7 @@ Furthermore, this `script` emulates the **Serial monitor** right in your termina
 
 ### Web-based Application - Local Usage
 
-Even though our platform is deployed to `Netlify`, there's still an opportunity to run the web-based application locally. The following steps are required to engage with the application locally:
+There's an opportunity to run the web-based application locally. The following steps are required to engage with the application locally:
 
 ```sh
 # Assuming that the user is terminarium-web directory
@@ -223,6 +224,10 @@ npm run build
 
 All the additional commands, such as for **testing**, **linting**, etc. can be found in the [`package.json`](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/blob/main/src/web/terminarium-web/package.json) file.
 
+### Web-based Application - Deployment
+
+Even though it was not a requirement for the project, as part of the initial scope, since the **deployment** job was later added to the pipeline, the web-based application was attempted to be deployed to `Netlify`. However, the deployment was partially successful, since some of the **back-end** functionalities are not transpiled correctly in the `build` (static files) folder. A further investigation is required to resolve this issue and a **report** can be found [here](Sprint-3-Challenges.md#Deployment--Hosting-theWeb-Application-via-Netlify). 
+
 ### Demo and Examples
 
 As part of the project's delivery, the following **video** was created to demonstrate the core functionality of the system:
@@ -233,15 +238,11 @@ As part of the project's delivery, the following **video** was created to demons
 
 The **system's design** is depicted in the following diagram (with an additional legend). The diagram mainly depicts the `MQTT` related components of the system. The primary use case of the `MQTT` protocol is to ensure data flow between the sensors and the terminal. The terminal is responsible for the data processing and the web-based user interface is responsible for the data visualization.
 
-![Initial System Design](images/system-design-new.jpg)
+![Initial System Design](images/system-design-final.jpg)
 
-<!-- Fix the link -->
-
-\*view the **diagram** in an **uncompressed** form (full quality): [link](https://tinyurl.com/dit113-init-system-design)
+\*view the **diagram** in an **uncompressed** form (full quality): [link](https://tinyurl.com/dit113-final-system-design)
 
 ## Technical Stack and Tools
-
-> TODO: provide a list of the technical stack and tools used in the project. Moreover, provide a justification for the choice of the tools.
 
 **Vue.js:** primary framework for Terminarium web app development. Preferred for its simplicity, excellent online resources and documentation, and its component-based architecture that allowed us to write modular, reusable code. In addition, Vue.js has good cross-platform integration, in our case enabling easy setup and communication with Firebase Realtime Database.
 
@@ -250,6 +251,8 @@ The **system's design** is depicted in the following diagram (with an additional
 **VS Code:** primary code editor, preferred for its versatility and extensibility. Using it, we could seamlessly switch between working in the various languages and various file formats involved in the project. We also used it for the Live Share feature for collaborative coding sessions.
 
 **Arduino IDE:** primary code editor for the Wio terminal program, used to write code in C/C++ and create Arduino .ino files as well as source (.cpp) and header (.h) files. Preferred for the plethora of Arduino-specific libraries easily installable from within the IDE platform.
+
+Further description of the technical stack and tools can be found in the [Technical Stack and Tools](Technical-Stack-and-Tools).
 
 ## Acknowledgements
 

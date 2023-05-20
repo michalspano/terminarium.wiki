@@ -1,3 +1,30 @@
+### Deployment - Hosting the Web-Application via `Netlify`
+
+In the [Continuous Integration](Continuous-Integration) section we state that we've made use of 5 jobs, the last being the **deployment** job via `Netlify`. At first, we've faced the issue over **deploying** the **web-application** due to using the _"non-secure"_ variant of the broker. However, having switched to the _"secure"_ variant, namely by enforcing `SSL` in the `Client`'s instantiation, as well as select port as `8884` for the `HiveMQ` **broker**, we've managed to overcome this issue.
+
+However, we've still not been able to deploy the **web-application** via `Netlify` (in fact, this would apply to any such service). Despite our best efforts, we continuously received the following error message (in the development tools opened in the browser of the deployed **web-application**):
+
+```text
+this is undefined
+index-7896a516.js:1 TypeError: Cannot read properties of undefined (reading 'isManaging')
+    at index-7896a516.js:1611:43125
+    at wC (index-7896a516.js:1:25984)
+    at Proxy.<anonymous> (index-7896a516.js:1611:43005)
+    at xu (index-7896a516.js:1:15746)
+    at Ef.W [as fn] (index-7896a516.js:1:40924)
+    at Ef.run (index-7896a516.js:1:4878)
+    at P.S.update (index-7896a516.js:1:41205)
+    at P (index-7896a516.js:1:41231)
+    at b (index-7896a516.js:1:40022)
+    at y (index-7896a516.js:1:39819)
+```
+
+Interestingly enough, the **source** was `built` and `deployed` without any errors, therefore, the issue must be related to **static** transpilation of the web-application, namely, how the **subroutines** for the **database operations** and `MQTT` are handled.
+
+We've tried to **debug** the issue, however, we've not been able to find the **root cause** of the issue. Put simply, we'd need a **server** with background jobs to run the **web-application** properly and eliminate such issues, we believe. Unfortunately, at the time of writing this report, we've not been able to find a **free** service that would provide us with such a **server**, and henceforth the website-application is not **fully functional** on the **production** environment at [https://terminarium.netlify.app](https://terminarium.netlify.app).
+
+> Note: The website can be still **accessed** and some of its features can be used, however, upon accessing the _'Your Terrariums'_ page, the functionality does not work as intended, in fact, no data is being displayed in the table, and so on. Still, the **web-application** can be **tested** locally, as described in the [README.md](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/blob/main/README.md) file.
+
 ### Producing a Practical System - Tedium regarding Wio Terminal Connectivity 
 
 A core focus of the team was to deliver a product that is above all useful by virtue of its practicality. It became apparent throughout development that the **Wio Terminal** was a very limited device that hindered this quality goal. Specifically, it was realized that to modify any aspect of the network credentials used for establishing an MQTT connection, the user would have to modify the program sketch's source code, recompile and reupload it to the terminal. This severely impacted the portability of the product, making changing WiFi networks exceedingly tedious. Given the hardware limitations, the only possible solution was to allow users to modify these values using the interface of the **Wio Terminal** itself. Consequently, a deeper challenge arose: *how?*
