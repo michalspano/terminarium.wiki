@@ -15,6 +15,7 @@ This subpage of the `Wiki` acts as a **centralized page** which documents the co
     - [screen\_control.cpp](#screen_controlcpp)
     - [screen\_draw.cpp](#screen_drawcpp)
     - [user\_input.cpp](#user_inputcpp)
+    - [save\_data.cpp](#save_datacpp)
     - [utils.cpp](#utilscpp)
   - [Terminarium Web Application](#terminarium-web-application)
     - [Front End](#front-end)
@@ -47,7 +48,7 @@ This section documents the **Wio Terminal** codebase. Note that all `.cpp` sourc
 
 ### terminarium.ino
 
-Contains the main program sketch for the **Wio Terminal**. It imports the code from all of the below files, initializes the peripherals (sensors, LCD screen and navigational buttons) and executes the main program loop.
+Contains the main program sketch for the **Wio Terminal**. It imports the code from all of the below files, initializes the peripherals (sensors, LCD screen and navigational buttons) and executes the main program loop. If network data is stored in flash storage, it also loads this data.
 
 The program loop is further divided into sections:
 * **READING**: contains functions for reading the current sensor values and storing them in variables.
@@ -113,7 +114,12 @@ Contains a multidimensional array containing all the characters that are include
 
 These functions either alter the position of the highlight cursor to navigate through the keyboard (directional buttons), or add to / remove from / submit the currently inputted string.
 
-Also contains 3 variables that store the inputted strings (corresponding to each modifiable network detail, namely `SSID`, `WiFi` password and `MQTT` broker address) so that they can be passed on to `screen_draw.cpp` to be drawn as they are typed in real-time.
+Also contains 3 variables that store the inputted strings (corresponding to each modifiable network detail, namely `SSID`, `WiFi` password and `MQTT` broker address) so that they can be passed on to `screen_draw.cpp` to be drawn as they are typed in real-time. When these modified strings have been saved, function `saveData()` from `save_data.cpp` is called to save their values in flash storage (or can be commented out to opt-out of this functionality, *see below*).
+
+
+### save_data.cpp
+
+Contains functions for loading and saving network data (`SSID`, `PASSWORD` and `SERVER`) from the **Wio Terminal's** flash storage using emulated EEPROM, courtesy of the [FlashStorage_SAMD](https://github.com/khoih-prog/FlashStorage_SAMD) external library. The data is stored in and retrieved from a `struct` that is written to memory at a defined address and contains each data in the form of a `char[]` array. The `saveData()` function specifically is called from `saveUserInput()` function in `user_input.cpp` once the user has finished inputting their custom network info from the user input screen in order for this info to be retained when the **Wio Terminal** is powered off. If the user desires to opt-out of saving to flash storage to avoid expending the limited amount of writes, they can comment out line `212` of `user_input.cpp`.
 
 ### utils.cpp
 
