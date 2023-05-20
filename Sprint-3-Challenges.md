@@ -1,4 +1,4 @@
-### Producing a practical system - Wio Terminal
+### Producing a Practical System - Tedium regarding Wio Terminal Connectivity 
 
 A core focus of the team was to deliver a product that is above all useful by virtue of its practicality. It became apparent throughout development that the **Wio Terminal** was a very limited device that hindered this quality goal. Specifically, it was realized that to modify any aspect of the network credentials used for establishing an MQTT connection, the user would have to modify the program sketch's source code, recompile and reupload it to the terminal. This severely impacted the portability of the product, making changing WiFi networks exceedingly tedious. Given the hardware limitations, the only possible solution was to allow users to modify these values using the interface of the **Wio Terminal** itself. Consequently, a deeper challenge arose: *how?*
 
