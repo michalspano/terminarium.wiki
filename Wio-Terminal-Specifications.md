@@ -11,7 +11,8 @@ It also has a **Flash Memory** size of **4MB**, which the program can optionally
 
 **NOTE:** flash memory has a limited amount of write cycles (estimated at around 10,000 writes) before "wearing out" and beginning to lose the ability to retain data. However, the **Terminarium** program sketch only writes when the user inputs their own custom network information from the **Wio Terminal** itself, so expending the available write cycles occurs at a negligible rate. Users can opt out of flash storage saving functionality by modifying the program sketch, either by commenting out line `212` of `user_input.cpp` or by manually changing network info under `mqtt.cpp` when desired.
 
-
+### Display
+The **Wio Terminal** has a **2.4 inch**, `320 x 240` LCD display with a backlight. The display is made use of by the **Terminarium** program user interface. The program draws directly to the screen RAM using functions from the [TFT_esPI](https://github.com/Bodmer/TFT_eSPI) library. It does not make use of the library's sprite and screen buffer features due to the technical memory limitations of the hardware (*see* [Sprint #2 Challenges](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/wikis/Sprint-2-Challenges)). 
  
 
 
