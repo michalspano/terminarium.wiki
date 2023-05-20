@@ -27,11 +27,14 @@ Used by the program to navigate the user interface. The 5-way switch corresponds
 
 ## I/O Interface
 
-### Grove ports
+### Grove Ports
 The board has 2 multifunction grove connectors that allow simple connection of peripheral modules without the use of pins. One is a default `I2C` port and a **configurable Digital/Analog** pin. Since our sensors are not `I2C`-compatible, only the D/A port is used by our system.
 
 ### General Purpose Input/Output (`GPIO`)
 The board has a 40-pin GPIO. Due to the limited amount of available grove ports (only 1), our system makes use of these connectors for 4 sensors. These sensors do not make use of See the list of sensors below for the pin layout.
+
+### USB Type-C Port
+The **Wio Terminal** has a USB Type-C port for attaching it to a power source and for installing the program sketch.
 
 ## System Sensors
 
