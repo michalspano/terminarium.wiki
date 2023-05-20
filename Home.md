@@ -226,7 +226,7 @@ All the additional commands, such as for **testing**, **linting**, etc. can be f
 
 ### Web-based Application - Deployment
 
-Even though it was not a requirement for the project, as part of the initial scope, since the **deployment** job was later added to the pipeline, the web-based application was attempted to be deployed to `Netlify`. However, the deployment was partially successful, since some of the **back-end** functionalities are not transpiled correctly in the `build` (static files) folder. A further investigation is required to resolve this issue and a **report** can be found [here](Sprint-3-Challenges.md#Deployment--Hosting-theWeb-Application-via-Netlify). 
+Even though it was not a requirement for the project, as part of the initial scope, since the **deployment** job was later added to the pipeline, the web-based application was attempted to be deployed to `Netlify`. However, the deployment was partially successful, since some of the **back-end** functionalities are not transpiled correctly in the `build` (static files) folder. A further investigation is required to resolve this issue and a **report** can be found [here](Sprint-3-Challenges). 
 
 ### Demo and Examples
 
