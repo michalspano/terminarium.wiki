@@ -63,7 +63,10 @@ The front-end of the web application is developed using `Vue.js`
 
 ## Other tools
 
-### `Mosquitto`
+### `MQTT`
 
-- We use the `MQTT` messaging protocol for sending and receiving data from/to the `Wio Terminal`
-  - TODO: Expand on why this specific messaging protocol was chosen above possible alternatives.
+`MQTT` Is a lightweight and efficient network messaging protocol widely used for IoT applications.
+
+- The team is using `MQTT`for sending and receiving messages between the Wio terminal and the web application. This protocol is deemed suitable for our purposes due to it's lightweight nature being of importance due to the hardware constraints imposed on the project by the Wio Terminal. Furthermore the publish subscribe architecture used by the `MQTT` makes it very suitable for our purposes due to it allowing us to separate the different sensor readings and other messages by topics in a straightforward manner.
+
+- Since it is very well documented and we all attended a workshop and a lecture pertaining to `MQTT` the team-members were able to get up to speed on using `MQTT`.
