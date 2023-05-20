@@ -300,7 +300,7 @@ Solution: The most likely cause of this is invalid ranges. If your ranges are in
 
 ##### UserSettings.vue
 
-TODO: Document the contents of this file
+This component represents a user settings page which allows the user to modify their Name, Username and Password and store the new values in local storage. To achieve this, the component includes a form with corresponding input fields and a save/submission button. 
 
 ##### Register.vue
 
