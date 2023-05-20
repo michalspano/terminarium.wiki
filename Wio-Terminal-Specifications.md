@@ -40,14 +40,35 @@ Note that the grove sensors in our system only make use of 3 pins, therefore the
 
 ### Grove - Temperature&Humidity Sensor (DHT11) ([link](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/wikis/home))
 * Output signal: Digital
-* Connected to Digital/Analog grove port
+* Pin layout: connected to Digital grove port
 * Defined as pin `D0`
 
 Measures temperature using a negative temperature coefficient (NTC) thermistor and relative humidity using a capacitive sensor element. The output provided is pre-calibrated, and use is made of the [DHT-Sensor-Non-Blocking](https://github.com/toannv17/DHT-Sensors-Non-Blocking) external library to parse the raw data. The sensor is limited in that it does not work for temperatures below 0 degrees Celcius.
 
 ### Grove - Vibration Sensor(SW-420) ([link](https://wiki.seeedstudio.com/Grove-Vibration_Sensor_SW-420/))
 * Output signal: Digital 
-* Pin layout: BLACK: 14 / RED: 2 (5V) / YELLOW: 16
+* Pin layout: BLACK - 14 / RED - 2 (5V) / YELLOW - 16
 * Defined as pin `D2`
 
 Measures vibration occurrences through a circuit interruption system. When not vibrating, the circuit is turned on and output `HIGH`; when vibration occurs, the circuit will disconnect and output `LOW` briefly for the duration of the vibration. Sensitivity of the sensor can be adjusted manually by screwing/unscrewing the potentiometer element on the physical sensor. The sensor is limited in that it is non-directional, but that is unnecessary for its intended function.
+
+### Grove - Moisture Sensor ([link](https://wiki.seeedstudio.com/Grove-Moisture_Sensor/))
+* Output signal: Analog
+* Pin layout: BLACK - 6 / RED - 4 (5V) / YELLOW - 18
+* Defined as pin `A3`
+
+Measures moisture of soil substrate and the general presence of water around the sensor. Raw data output can range from 0 to 950, but the program parses the raw data by mapping it to a % value out of 100.
+
+### Grove - Light Sensor v1.2 ([link](https://wiki.seeedstudio.com/Grove-Light_Sensor/))
+* Output signal: Analog
+* Pin layout: BLACK - 9 / RED - 1 (3V3) / YELLOW - 22
+* Defined as pin `A4`
+
+Measures light intensity levels using a photo-resistor. As light level increases, the resistance of the photo-resistor decreases, and a corresponding voltage is produced. The output signal is an analog value that increases and decreases in direct relationship with light intensity. The program parses the raw data by mapping it to a % value out of 100.
+
+### Grove - Loudness Sensor ([link](https://wiki.seeedstudio.com/Grove-Loudness_Sensor/))
+* Output signal: Analog
+* Pin layout: BLACK 25 / RED - 17 (3V3) / YELLOW - 32
+* Defined as pin `A5`
+
+Measures sound levels of the environment using an amplifier and a microphone. The microphone records noise as a high frequency signal that is received by the amplifier and filtered (to avoid unnecessary signal disturbances). The output value increases and decreases in direct relationship with sound levels. The program parses the raw data by mapping it to a % value out of 100.
