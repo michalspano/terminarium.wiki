@@ -28,9 +28,9 @@ The board has 2 multifunction grove connectors that allow simple connection of p
 ### General Purpose Input/Output (`GPIO`)
 The board has a 40-pin GPIO. Due to the limited amount of available grove ports (only 1), our system makes use of these connectors for 4 sensors. These sensors do not make use of See the list of sensors below for the pin layout.
 
-## Sensors
+## System Sensors
 
-The system makes use of the following grove sensors. Grove connectors have four colour-coded pins:
+The system makes use of the following grove sensors connected to the **Wio Terminal**. Grove connectors have four colour-coded pins:
 * BLACK for Ground (`GND`)
 * RED for Power, 5V/3.3V (`VCC`)
 * YELLOW for primary digital input/output (`Dn`)
