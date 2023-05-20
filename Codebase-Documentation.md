@@ -125,6 +125,8 @@ Contains utility functions used throughout the program. It is divided into secti
 
 This section documents the **Terminarium Web Application** codebase
 
+TODO: fix the size of the sub-headings (amount of #'s).
+
 ### Front End
 
 This section documents the code developed for the Front-End with additional **functionalities** as part of the `Vue` component.
@@ -156,25 +158,27 @@ In addition, at a defined time-interval, the function `writeToDB()` retrieves th
 
 This component provides a **dynamic button** that displays either "Log in" or "Log out" based on the user's login status.
 
-##### **Technical description**
+##### **Technical Description**
 
-The <button> element inside the component will emit an event `accessButtonEvent` when clicked. Due to the nature of emitted events in `Vue`, the event needs to be _re-emitted_ in each sub-sequent parent component until it reaches its intended destination: `App.vue` - otherwise the event will not propagate up the component tree. Here is where the event is finally handled and processed.
+The <button> element inside the component will emit an event `accessButtonEvent` when clicked. Due to the nature of emitted events in `Vue`, the event needs to be _re-emitted_ in each subsequent parent component until it reaches its intended destination: [`App.vue`](#appvue) - otherwise the event will not propagate up the component tree. Here is where the event is finally handled and processed.
+
+This is the point where App.vue receives the event and executes its final handling and processing.
 
 **Options:**
 
 ###### Inject
 
-In order for this component to determine the current login status it injects a boolean property `isLoggedIn`, provided by the `App.vue` component.
+In order for this component to determine the current login status it injects a `boolean` property `isLoggedIn`, provided by the `App.vue` component.
 
 ###### Computed
 
-The login status is checked inside a computed value `accessButtonDescription`, which dynamically returns the appropriate String label for the button. 
+The login status is checked inside a computed value `accessButtonDescription`, which dynamically returns the appropriate `String` label for the button. 
 
 ##### **Related Components**
 
-The main purpose of this component is its integration into the `Header.vue`-component, where it serves as quick access for the user to log in or out.
+The main purpose of this component is its integration into the [`Header.vue`](#headervue) component, where it serves as quick access for the user to log in or out.
 
-##### Avatar.vue
+#### Avatar.vue
 
 TODO: Document the contents of this file
 
@@ -196,9 +200,20 @@ Before the component is **created**, it determines the canvas `ID`. If an `ID` i
 
 Overall, this `Vue` component encapsulates the **functionality** to render a customizable **line graph** based on **sensor data**. It **dynamically** fetches the data from the database, generates the graph, and displays it within the **component's template**.
 
-##### DefaultPageLayout.vue
+#### DefaultPageLayout.vue
 
-TODO: Document the contents of this file
+The purpose of this component is to  is to consolidate essential website elements into a unified container to consistently display them throughout the website. This consists of: the **SiteHeader**, the **SiteFooter**, and the **Background**. 
+
+##### Technical description
+
+An event listener is attached to the `Header.vue` component that is embedded in the `<template>`, which when triggered will _re-emit_ the same event as mentioned in the documentation for the [**AccessButton**](#accessbuttonvue) component.
+
+##### Related Components
+
+Imports and uses:
+- [`Header.vue`](#headervue)
+- [`Footer.vue`](#footervue)
+- [`Background.vue`](#backgroundvue)
 
 ##### Footer.vue
 
@@ -267,7 +282,7 @@ TODO: Document the contents of this file
 
 This component represents the home page/landing page of the website. It presents two primary element types each contained in their own wrapper: text to the left side (that includes a heading and welcome text) and an embedded YouTube video to the right side.
 
-The YouTube video is embedded using functionality provided by the external (Vue-Plyr)\[https://github.com/redxtech/vue-plyr\] component.
+The YouTube video is embedded using functionality provided by the external [Vue-Plyr](https://github.com/redxtech/vue-plyr/) component.
 
 ##### MonitorTerrarium.vue
 
