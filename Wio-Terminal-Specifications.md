@@ -16,13 +16,13 @@ It also has a **Flash Memory** size of **4MB**, which the program can optionally
 ### Display
 The **Wio Terminal** has a **2.4 inch**, `320 x 240` LCD display with a backlight. The display is made use of by the **Terminarium** program user interface. The program draws directly to the screen RAM using functions from the [TFT_esPI](https://github.com/Bodmer/TFT_eSPI) library. It does not make use of the library's sprite and screen buffer features due to the technical memory limitations of the hardware (*see* [Sprint #2 Challenges](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/wikis/Sprint-2-Challenges)). 
 
+## Operation Interface
+
+## Power / Reset Switch
+
+## 5-way Thumbstick Switch
+
 ## I/O Interface
-
-### Operation Interface
-
-
-
-**5-way thumbstick switch**: 
 
 ### Grove ports
 The board has 2 multifunction grove connectors that allow simple connection of peripheral modules without the use of pins. One is a default `I2C` port and a **configurable Digital/Analog** pin. Since our sensors are not `I2C`-compatible, only the D/A port is used by our system.
