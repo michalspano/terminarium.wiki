@@ -65,10 +65,19 @@ The front-end of the web application is developed using `Vue.js`
 - `Chart.js` is a `JavaScript` library used in the Terminarium web app for generating graphs for the purpose of displaying sensor readings.
 - This framework is deemed to be suitable for our purposes because of it being easy to integrate with the web application as well as having all necessary features, and because of how widely used and well documented it is.
 
-### `Firebase realtime database`
+### `Firebase Realtime Database`
 
-- `Firebase realtime database` is being used for storing sensor readings from the `Wio terminal`.
-- TODO: Expand on why this specific database solution was chosen over other alternatives.
+`Firebase realtime database` is used in the backend for storing sensor data read from the **Wio Terminal**. The `Firebase realtime database` is a *non-relational* database which stores data as `JSON`.
+
+#### Why `Firebase Realtime Database`
+
+After the team had decided to make use of a database solution for storing and fetching sensor readings, we did research on suitable options and were presented with a plethora of available database solutions. The rationale for deciding to use the `Firebase Realtime Database` over other alternatives are outlined below:
+
+- `Firebase Realtime Database` is straightforward to set up due to the thorough documentation provided on the official website. - The database is cloud-hosted which negates the need for setting up the database on a server. In addition to this the spark billing plan allows us to use the `Firebase` database solution for no cost.
+- `Firebase Realtime Database` is suited for our current scope however it is also scalable in the case of the scope of the system expanding.
+- Furthermore `Firebase Realtime Database` supports real-time updates which we reasoned would be a useful trait for an IoT project such as the **Terminarium** system.
+
+- **Peer recommendation:** In addition to the previously mentioned benefits one team-member had previous experience with using the `Firebase Realtime Database` which also was a factor in our decision to use this specific platform.
 
 ## Other tools
 
