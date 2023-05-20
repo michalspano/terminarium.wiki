@@ -302,13 +302,15 @@ Solution: The most likely cause of this is invalid ranges. If your ranges are in
 
 This component represents a user settings page which allows the user to modify their `Name`, `Username` and `Password` and store the new values in local storage. To achieve this, the component includes a form with corresponding input fields and a save/submission button. 
 
-In the `created()` field of script, the component loads the existing user credentials from local storage so that they appear already in the input fields.
+In the `created()` field of `script`, the component loads the existing user credentials from local storage so that they appear already in the input fields.
 
 When user data is inputted successfully, a confirmation message appears. If no changes are detected, a negative message appears. To detect this difference, the component uses the boolean variables `isEmpty` (checks that at least 1 input field is not empty, so that something can be saved) and isSaved (checks if a save was successful, so that the corresponding message appears).
 
 ##### Register.vue
 
-TODO: Document the contents of this file
+This component represents a user account registration page that allows the user to input a `Name`, `Username` and `Password` for the first time and store the values to local storage. The component includes a form with corresponding input fields, a register/submission button, and two prominent text elements that serve as page headings.
+
+In the `computed()` field of `script`, the `isEmpty()` function pays attention to whether the user has filled out all 3 forms and returns a corresponding boolean. Depending on its value, the registration button element is styled to either be grayed out and unclickable, or colored green and clickable. Clicking it when enabled saves the user input to local storage.
 
 #### Modules - Backend
 
