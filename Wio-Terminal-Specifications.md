@@ -1,5 +1,3 @@
-> TODO: write about significant aspects (in terms of both hardware and software) relevant to the __Wio Terminal__.
-
 The **Wio Terminal** developed by **Seeed Studio** is a microcontroller powered by a **ATSAMD51P19** microchip (SAMD-51 series) with a core running at **120MHZ**. Relevant further specifications will be outlined below, and a comprehensive list can be found by [Seeed Studio](https://wiki.seeedstudio.com/Wio-Terminal-Getting-Started/#:~:text=The%20Wio%20Terminal%20is%20a,External%20Flash%20and%20192KB%20RAM.)
 
 ## Main Chip
@@ -18,9 +16,9 @@ The **Wio Terminal** has a **2.4 inch**, `320 x 240` LCD display with a backligh
 
 ## Operation Interface
 
-## Power / Reset Switch
+### Power / Reset Switch
 
-## 5-way Thumbstick Switch
+### 5-way Thumbstick Switch
 
 ## I/O Interface
 
