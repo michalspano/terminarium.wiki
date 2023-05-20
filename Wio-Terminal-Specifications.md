@@ -41,13 +41,15 @@ The system makes use of the following grove sensors. Grove connectors have four 
 Note that the grove sensors in our system only make use of 3 pins, therefore the white cable is unconnected.
 
 ### Grove - Temperature&Humidity Sensor (DHT11) ([link](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/wikis/home))
-* Output signal: digital
+* Output signal: Digital
 * Connected to Digital/Analog grove port
 * Defined as pin `D0`
+
 Measures temperature using a negative temperature coefficient (NTC) thermistor and relative humidity using a capacitive sensor element. The output provided is pre-calibrated, and use is made of the [DHT-Sensor-Non-Blocking](https://github.com/toannv17/DHT-Sensors-Non-Blocking) external library to parse the raw data. The sensor is limited in that it does not work for temperatures below 0 degrees Celcius.
 
 ### Grove - Vibration Sensor(SW-420) ([link](https://wiki.seeedstudio.com/Grove-Vibration_Sensor_SW-420/))
-* Output signal: digital 
+* Output signal: Digital 
 * Pin layout: BLACK: 14 / RED: 2 (5V) / YELLOW: 16
 * Defined as pin `D2`
+
 Measures vibration occurrences through a circuit interruption system. When not vibrating, the circuit is turned on and output `HIGH`; when vibration occurs, the circuit will disconnect and output `LOW` briefly for the duration of the vibration. Sensitivity of the sensor can be adjusted manually by screwing/unscrewing the potentiometer element on the physical sensor. The sensor is limited in that it is non-directional, but that is unnecessary for its intended function.
