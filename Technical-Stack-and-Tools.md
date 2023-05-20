@@ -36,8 +36,17 @@ This wiki page serves as an overview of the technical stack and tools used for t
 
 ### `JavaScript`
 
-- This project uses `JavaScript` in both the **front-end** and the **back-end**.
-  - TODO: Expand on why.
+`JavaScript` is a *high level* programming language used mainly for web development. The **Terminarium** project makes use of `JavaScript` in both the development of the **front-end** and the **back-end** sides of the application.
+
+#### Why `JavaScript`?
+
+- `JavaScript`is a very well established programming language used for developing web applications - thereby making it a prominent contender when deciding on the tech stack for the **Terminarium web app**. One major factor in the decision to use `JavaScript` was that we were interested in working with `Vue.js` which necessitates the use of `JavaScript`   - for further elaboration on this choice refer to the `Vue.js`section of this wikipage.
+
+- As a product of its wide adaption `JavaScript`is very well documented and many learning resources for it exists. This was also taken into account when deciding on the tech stack.
+
+- `Javascript` is well suited for working with `Firebase` which also ended up being a factor in our decision to make use of it in the development of the **web application**.
+
+- There exists an abundance of libraries available for `JavaScript`, `Chart.js` being one example. Which the team took into account when discussing our choice of tech stack.
 
 ### `Vue.js`
 
