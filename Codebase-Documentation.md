@@ -1,4 +1,4 @@
-> TODO: write about the documentation of the codebase of the proejct. List the structure of the project with the explanations of the sub-folders, files, components, libraries, etc. Provide a justification for the choice of the structure.
+> TODO: write about the documentation of the codebase of the project. List the structure of the project with the explanations of the sub-folders, files, components, libraries, etc. Provide a justification for the choice of the structure.
 
 # Codebase Documentation
 
@@ -53,7 +53,7 @@ Contains the main program sketch for the **Wio Terminal**. It imports the code f
 The program loop is further divided into sections:
 * **READING**: contains functions for reading the current sensor values and storing them in variables.
 
-* **PARSING**: contains functions to parse the stored raw data into humanly comprehensible values. For the **temperature & humidity** sensor this involves parsing into Celcius and % Relative Humidity readings. For the **vibration** sensor it involves parsing into an affirmative or negative `String` reading. For the rest of the sensors, the data is mapped to a % out of 100.
+* **PARSING**: contains functions to parse the stored raw data into humanly comprehensible values. For the **temperature & humidity** sensor this involves parsing into Celsius and % Relative Humidity readings. For the **vibration** sensor it involves parsing into an affirmative or negative `String` reading. For the rest of the sensors, the data is mapped to a % out of 100.
 
 * **PRINTING**: prints the parsed sensor values to the serial monitor.
 
@@ -142,7 +142,7 @@ This section documents the code developed for the Front-End with additional **fu
 
 #### Components
 
-This section docuements the `Vue` components
+This section documents the `Vue` components
 
 #### App.vue
 
@@ -191,15 +191,15 @@ TODO: Document the contents of this file
 
 ##### Header.vue
 
-#### Description
+**Description**
 
 The Header component contains a slot for a logo, a navigation bar, and a Log In button. It serves as the header section of a web page. The navigation bar differs based on if the user is logged in or not. Non logged in users can access Home, About, Help and contact. When the user is logged in additional access to Your Terrariums and settings is granted.
 
-#### Technical description
+**Technical description**
 
 The Header component contains a `HTML` `nav` element that checks the value of the prop `boolean IsLoggedIn` that is injected from the vue app instance. A `v-if` checks weather the `IsLoggedIn` is false, if it is links for non logged in users are the displayed. If it is true a `v-else` triggers and full access to all page links is granted. 
 
-#### How to Use
+**How to Use**
 
 To use the Header component in your project, follow these steps:
 
@@ -211,38 +211,38 @@ import Header from './components/Header.vue';
 
 2. Register the component within your Vue instance or component:
 
-   ```javascript
-   export default {
-     components: {
-       Header
-     },
-     // ...
-   }
-   ```
+```javascript
+export default {
+  components: {
+    Header
+  },
+  // ...
+}
+```
 3. Use the component in your template:
 
-   ```html
-   <template>
-     <div>
-       <Header />
-     </div>
-   </template>
-   ```
-4. Customise the component as needed: You can modify the component's appearance and behaviour by adding CSS classes, inline styles, or modifying the component's code.
-5. Interact with the component: The component holds a logo image that can be clicked to go back to the home screen from any other page in the application. The navbar links can also be clicked to from all screens and re routes you to the specific page that was clicked. The header contains a log in button which is a child component, the behaviour of the log in button can be found at link.
+```html
+<template>
+  <div>
+    <Header />
+  </div>
+</template>
+```
+4. Customize the component as needed: You can modify the component's appearance and behavior by adding CSS classes, inline styles, or modifying the component's code.
+5. Interact with the component: The component holds a logo image that can be clicked to go back to the home screen from any other page in the application. The navbar links can also be clicked to from all screens and re routes you to the specific page that was clicked. The header contains a log in button which is a child component, the behavior of the log in button can be found at link.
 
-#### Child components
+**Child components**
 
-`AccessButton` : Communication between the parant an child components happens through `@accessButtonEvent` which is `emitted` by `AccessButton`.
+`AccessButton` : Communication between the parent an child components happens through `@accessButtonEvent` which is `emitted` by `AccessButton`.
 
-#### Styling
+**Styling**
 
-The Header component includes CSS styling, which can be customised by modifying the corresponding CSS classes within the component's section. The styles being scoped means they are only applied to the elements within the component itself. Styles for link color and font is set by the <code>global.css</code> stylesheet found under Assets in the directory but can be overridden in the <style scoped> section of the component.
+The Header component includes CSS styling, which can be customized by modifying the corresponding CSS classes within the component's section. The styles being scoped means they are only applied to the elements within the component itself. Styles for link color and font is set by the `global.css` stylesheet found under Assets in the directory but can be overridden in the `<style scoped>` section of the component.
 
 **Troubleshooting**
 
-Problem: I can not access the Your Terrariums page.
-Solution: The most likely cause of this is that you are not logged in to your account. Click the log in button in the top right corner of the page. This will redirect you to the logg in page where you can fill in your account credentials. When logged in the Your Terrariums page should appear as an option in the navbar. If you need further support contact the Terminarium Support Team.   
+- **Problem:** I can not access the Your Terrariums page.
+- **Solution:** The most likely cause of this is that you are not logged in to your account. Click the log in button in the top right corner of the page. This will redirect you to the log in page where you can fill in your account credentials. When logged in the Your Terrariums page should appear as an option in the navbar. If you need further support contact the Terminarium Support Team.
 
 TODO: Document the contents of this file
 
@@ -286,12 +286,12 @@ To use the `SetSensorRanges` component in your project, follow these steps:
      </div>
    </template>
    ```
-4. Customise the component as needed: You can modify the component's appearance and behaviour by adding CSS classes, inline styles, or modifying the component's code.
+4. Customize the component as needed: You can modify the component's appearance and behavior by adding CSS classes, inline styles, or modifying the component's code.
 5. Interact with the component: The component provides input fields for setting the desired environment ranges for terrarium enclosures. The user can input the minimum and maximum values for five different sensors: moisture, light, loudness, temperature, and humidity. The component handles validation of the ranges and publishes them to an MQTT broker. The ranges are also saved in local storage for persistence.
 
 **Styling**
 
-The `SetSensorRanges` component includes CSS styling, which can be customised by modifying the corresponding CSS classes in the component's <Styled scoped> section. Changes in <Styled scoped> only applies to elements within the component.
+The `SetSensorRanges` component includes CSS styling, which can be customized by modifying the corresponding CSS classes in the component's <Styled scoped> section. Changes in <Styled scoped> only applies to elements within the component.
 
 **Troubleshooting**
 
@@ -326,7 +326,7 @@ The `generateLineGraph` function takes three parameters: `chartData` (an `array`
 
 A **configuration** `object` is created, specifying the type of graph (line), the chart data, line and area colors, and various **options** for customizing the appearance of the chart. The options include hiding the legend, disabling animation, preventing resizing of the chart canvas, hiding the x and y axes, and hiding the points on the line. This way, we're able to achieve a **minimalistic**, clean look for the chart, just like the one in the `Figma` design.
 
-Finally, a new instance of the `Chart` clas is created using the canvas context and the **configuration** `object`, and it is *returned*.
+Finally, a new instance of the `Chart` class is created using the canvas context and the **configuration** `object`, and it is *returned*.
 
 ##### config.js
 
