@@ -143,6 +143,36 @@ This section documents the `Vue` components.
 
 Building a the UI in a component based matter is very beneficial for feature slicing as one component in many cases make up one feature. Features can be developed and tested without the need for dependencies on other components or developers, eliminating many potential bottlenecks during development.
 
+**How to Use**
+
+To use any of the vue components in the project, follow these steps:
+Note: Components can be modified or require props to function. If that is the case further steps are defined in the components specific documentation.
+
+
+1. Import the component:
+
+   ```javascript
+   import SetSensorRanges from './components/Componant_Name';
+   ```
+2. Register the component within your Vue instance or other component:
+
+   ```javascript
+   export default {
+     components: {
+       Componant_Name
+     },
+     // ...
+   }
+   ```
+3. Use the component in your template:
+
+   ```html
+   <template>
+     <div>
+       <Componant_Name />
+     </div>
+   </template>
+
 #### App.vue
 
 Contains `saveData()` function that is passed sensor data as `String` messages received from the **Wio Terminal** via `MQTT`. These messages are parsed, processed and stored to the `sensorValues` map together with a formatted timestamp denoting the time that the message was received and saved.
@@ -227,39 +257,13 @@ The Header component contains a slot for a logo, a navigation bar, and a Log In 
 
 The Header component contains a `HTML` `nav` element that checks the value of the prop `boolean IsLoggedIn` that is injected from the vue app instance. A `v-if` checks weather the `IsLoggedIn` is false, if it is links for non logged in users are the displayed. If it is true a `v-else` triggers and full access to all page links is granted.
 
-**How to Use**
+**How to use:**
 
-To use the Header component in your project, follow these steps:
+In addition two the 3 general steps defined for all components.
 
-1. Import the component:
+4. Customise the component as needed: You can modify the component's appearance and behaviour by adding CSS classes, inline styles, or modifying the component's code.
 
-```javascript
-import Header from './components/Header.vue';
-```
-
-2. Register the component within your Vue instance or component:
-
-```javascript
-export default {
-  components: {
-    Header
-  },
-  // ...
-}
-```
-
-3. Use the component in your template:
-
-```html
-<template>
-  <div>
-    <Header />
-  </div>
-</template>
-```
-
-4. Customize the component as needed: You can modify the component's appearance and behavior by adding CSS classes, inline styles, or modifying the component's code.
-5. Interact with the component: The component holds a logo image that can be clicked to go back to the home screen from any other page in the application. The navbar links can also be clicked to from all screens and re routes you to the specific page that was clicked. The header contains a log in button which is a child component, the behavior of the log in button can be found at link.
+5. Interact with the component: The component holds a logo image that can be clicked to go back to the home screen from any other page in the application. The navbar links can also be clicked to from all screens and re routes you to the specific page that was clicked. The header contains a log in button which is a child component, the behaviour of the log in button can be found under `AccessButton`.
 
 **Child components**
 
@@ -300,40 +304,17 @@ TODO: Document the contents of this file
 
 The `SetSensorRanges` component is used to set the desired environment ranges for terrarium enclosures via the website. It allows the user to input minimum and maximum values for five different sensors: moisture, light, loudness, temperature, and humidity. The component handles validation of the ranges and publishes them to a mqtt broker. The component also saves and retrieves ranges using local storage to achieve persistent ranges between sessions in the web browser.
 
-**How to Use**
+**How to use:**
 
-To use the `SetSensorRanges` component in your project, follow these steps:
+In addition two the 3 general steps defined for all components.
 
-1. Import the component:
+4. Customise the component as needed: You can modify the component's appearance and behaviour by adding CSS classes, inline styles, or modifying the component's code.
 
-   ```javascript
-   import SetSensorRanges from './components/SetSensorRanges.vue';
-   ```
-2. Register the component within your Vue instance or component:
-
-   ```javascript
-   export default {
-     components: {
-       SetSensorRanges
-     },
-     // ...
-   }
-   ```
-3. Use the component in your template:
-
-   ```html
-   <template>
-     <div>
-       <SetSensorRanges />
-     </div>
-   </template>
-   ```
-4. Customize the component as needed: You can modify the component's appearance and behavior by adding CSS classes, inline styles, or modifying the component's code.
 5. Interact with the component: The component provides input fields for setting the desired environment ranges for terrarium enclosures. The user can input the minimum and maximum values for five different sensors: moisture, light, loudness, temperature, and humidity. The component handles validation of the ranges and publishes them to an MQTT broker. The ranges are also saved in local storage for persistence.
 
 **Styling**
 
-The `SetSensorRanges` component includes CSS styling, which can be customized by modifying the corresponding CSS classes in the component's section. Changes in only applies to elements within the component.
+The `SetSensorRanges` component includes CSS styling, which can be customised by modifying the corresponding CSS classes in the component's **style scoped** section. Changes in **style scoped** only applies to elements within the component.
 
 **Troubleshooting**
 
