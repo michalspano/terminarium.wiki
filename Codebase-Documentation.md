@@ -145,8 +145,9 @@ Building a the UI in a component based matter is very beneficial for feature sli
 
 **How to Use**
 
+**Note:** Components can be modified or require props to function. If that is the case further steps are defined in the components specific documentation.<br>
+
 To use any of the vue components in the project, follow these steps:
-Note: Components can be modified or require props to function. If that is the case further steps are defined in the components specific documentation.
 
 
 1. Import the component:
