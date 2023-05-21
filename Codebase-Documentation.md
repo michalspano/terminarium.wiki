@@ -123,8 +123,6 @@ Contains utility functions used throughout the program. It is divided into secti
 
 This section documents the **Terminarium Web Application** codebase
 
-TODO: fix the size of the sub-headings (amount of #'s).
-
 ### Front End
 
 This section documents the code developed for the Front-End with additional **functionalities** as part of the `Vue` components. We urge the readers to make them self familiar with vue concepts and component based architecture. The official vue team provides great documentation and tutorials [Vue documentation](https://vuejs.org/guide/introduction.html#what-is-vue). 
