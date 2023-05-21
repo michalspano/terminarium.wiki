@@ -376,7 +376,36 @@ In the `computed()` field of `script`, the `isEmpty()` function pays attention t
 
 ##### SelectTerrariumPage.vue
 
-TODO: Document the contents of this file
+`SelectTerrariumPage` serves as the entry point for the user to access and manage their terrariums, displayed as a list of [`Avatars`](#avatarvue), alongside the connected [Wio Terminal](#wio-terminal), and provides detailed information for a specific enclosure through the [monitoring board](#monitorterrarium).
+
+##### **Technical Description**
+
+This component renders a list of `Avatar` components in a horisontal row using a `v-for` loop, with the necessary data that needs to be passed on as external props stored inside a local array. Each unique `Avatar` instance will automatically be assigned a unique **key** using the `index` of its position in the array, which is needed for each element to be rendered properly. Thus an instance of the child component can emit an event which includes its _identity_ for which the `SelectTerrariumPage` component has declared a listener. Consistency is assured by the nature of how `v-for` will automatically update the assigned keys whenever the internal ordering in the local array changes. 
+
+Underneath the list of terrariums, a `manage terrariums` button lets the user toggle the `isManaging` boolean value to be able to set a new image and name for the `Avatars` - or delete them.
+
+An `Add Terrarium` button is rendered to the right of the `Avatars` (or as the only element in case there are none) which let's the user add a new Terrarium, displayed as an additional `Avatar` in the list. When such an event occurs, this component will change `isManaging` to `true`, which is also tied with the `Avatar` components `isEditable` prop using `v-bind` in the component declaration - equivalent to the user manually clicking the `manage terrariums` button, while also focusing the name input field for the newly added `Avatar`. A maximum of **5 terrariums** are allowed at once, and when the list is full, the last `Avatar` added will be displayed in place of the `Add Terrarium` button. 
+
+Perhaps the most important feature of this page, is the `MonitorTerrarium` child component. It lets the user monitor their enclosures by displaying the current readings, statistical averages, and graphs - all fetched live from the **Firebase Realtime Database**. 
+
+**Noteworthy Options:**
+
+###### deactivated()
+Since this component's instance is cached when this component is removed from the `DOM`, due to it being wrapped in the `<KeepAlive>` tags - where it is declared in [`App.vue`](#appvue), this option is added to ensure that the `isManaging` value is set to `false`. Otherwise it will interfere with code executed inside the `mounted()` option of the [`Avatar`](#avatarvue) component.
+
+###### data()
+
+This field stores the local array `terrariumList`, holding necessary data for the `Avatar` component(s), as well as an `imageAssetsList` which is iterated through when the user cycles through the available images for the `Avatars`.
+
+**Implementation Notes**
+
+For optimal user experience, this component should be wrapped within `KeepAlive` tags in order to cache its instance when removed from the `DOM`.
+
+##### **Related Components**
+
+This component implements the following two child components:
+- [`Avatar.vue`](#avatarvue)
+- [`MonitorTerrarium`](#monitorterrariumvue)
 
 ##### SetSensorRanges.vue
 
