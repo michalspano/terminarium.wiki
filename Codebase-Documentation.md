@@ -239,7 +239,7 @@ The main purpose of this component is its integration into the [`Header.vue`](#h
 
 ##### **Technical Description**
 
-This component's `\<template>` section defines **4 distinct elements**:
+This component's `<template>` section defines **4 distinct elements**:
 
 - the Avatar's image itself;
 
@@ -250,13 +250,13 @@ and conditionally displayed:
   **OR**
 - a name input field (occupies same space as the name).
 
-By _default_ the Avatar (specifically the image) will be interactable, and upon clicking will invoke a method call (`handleAvatarClicked()`, which emits an event). Normally, the name will be displayed underneath, however, when the user has clicked the `manage terrarium` button - part of the [`SelectTerrariumPage`](#selectterrariumvue) component - instead, the name input field will be displayed in its place. This also triggers the delete button to be rendered over each Avatar-image allowing the user to delete a specific component instance (emits an event). Furthermore, when the user has input a new name to the input field and _blurs_ it (either by clicking elsewhere on the page or by pressing the `enter` key) the `handleNameChange()` method will be invoked, and the new value will be assigned.
+By _default_, the Avatar (specifically the image) will be interactable and upon clicking will invoke a method call (`handleAvatarClicked()`, which emits an event). Normally, the name will be displayed underneath, however, when the user has clicked the `manage terrarium` button - part of the [`SelectTerrariumPage`](#selectterrariumvue) component - instead, the name input field will be displayed in its place. This also triggers the delete button to be rendered over each Avatar-image allowing the user to delete a specific component instance (emits an event). Furthermore, when the user has input a new name to the input field and _blurs_ it (either by clicking elsewhere on the page or by pressing the `enter` key) the `handleNameChange()` method will be invoked, and the new value will be assigned.
 
 ###### Mounted()
 
-This lifecycle hook serves as a function that is executed after the component has been inserted into the [`DOM`](https://www.w3schools.com/js/js_htmldom.asp). In this instance it will first evaluate if the external property `isManageable` equates to `true`. Inside the if-statement's body; `Vue API`'s [`nextTick()`](https://vuejs.org/api/general.html#nexttick) schedules a callback function after the next `DOM` update cycle, ensuring that the component is fully rendered before invoking the `highlightSelectTextbox()` (which otherwise will throw an error).
+This lifecycle hook serves as a function that is executed after the component has been inserted into the [`DOM`](https://www.w3schools.com/js/js_htmldom.asp). In this instance it will first evaluate if the external property `isManageable` equates to `true`. Inside the if-statement's body, `Vue API`'s [`nextTick()`](https://vuejs.org/api/general.html#nexttick) schedules a callback function after the next `DOM` update cycle, ensuring that the component is fully rendered before invoking the `highlightSelectTextbox()` (which otherwise will throw an error).
 
-Because the `isManageable` boolean value is always `false` when the parent component is [**activated**](https://vuejs.org/api/options-lifecycle.html#activated), it ensure that the callback function is **only** ever executed when a new `Avatar` component is added using the `Add Terrarium` button - **never** when they are rendered as part of their parent component.
+Because the `isManageable` boolean value is always `false` when the parent component is [**activated**](https://vuejs.org/api/options-lifecycle.html#activated), it ensure that the callback function is **only** ever executed when a **new** `Avatar` component is added using the `Add Terrarium` button - **never** when they are rendered as part of their parent component.
 
 ###### data()
 
@@ -354,7 +354,6 @@ In addition 3 general steps defined for all components you can also modify the c
 - **Problem:** I can not access the Your Terrariums page.
 - **Solution:** The most likely cause of this is that you are not logged in to your account. Click the log in button in the top right corner of the page. This will redirect you to the log in page where you can fill in your account credentials. When logged in the Your Terrariums page should appear as an option in the navbar. If you need further support contact the Terminarium Support Team.
 
-TODO: Document the contents of this file
 
 ##### Homepage.vue
 
@@ -396,11 +395,11 @@ In the `computed()` field of `script`, the `isEmpty()` function pays attention t
 
 ##### **Technical Description**
 
-This component renders a list of `Avatar` components in a horisontal row using a `v-for` loop, with the necessary data that needs to be passed on as external props stored inside a local array. Each unique `Avatar` instance will automatically be assigned a unique **key** using the `index` of its position in the array, which is needed for each element to be rendered properly. Thus an instance of the child component can emit an event which includes its _identity_ for which the `SelectTerrariumPage` component has declared a listener. Consistency is assured by the nature of how `v-for` will automatically update the assigned keys whenever the internal ordering in the local array changes. 
+This component renders a list of `Avatar` components in a horisontal row using a `v-for` loop, with the necessary data that needs to be passed on as external props stored inside a local array. Each unique Avatar instance will automatically be assigned a unique **key** using the `index` of its position in the array, which is needed for each element to be rendered properly. Thus an instance of the child component can emit an event which includes its _identity_ for which the `SelectTerrariumPage` component has declared a listener. Consistency is assured by the nature of how `v-for` will automatically update the assigned keys whenever the internal ordering in the local array changes. 
 
 Underneath the list of terrariums, a `manage terrariums` button lets the user toggle the `isManaging` boolean value to be able to set a new image and name for the `Avatars` - or delete them.
 
-An `Add Terrarium` button is rendered to the right of the `Avatars` (or as the only element in case there are none) which let's the user add a new Terrarium, displayed as an additional `Avatar` in the list. When such an event occurs, this component will change `isManaging` to `true`, which is also tied with the `Avatar` components `isEditable` prop using `v-bind` in the component declaration - equivalent to the user manually clicking the `manage terrariums` button, while also focusing the name input field for the newly added `Avatar`. A maximum of **5 terrariums** are allowed at once, and when the list is full, the last `Avatar` added will be displayed in place of the `Add Terrarium` button. 
+An `Add Terrarium` button is rendered to the right of the `Avatars` (or as the only element in case there are none) which let's the user add a new Terrarium, displayed as an additional Avatar in the list. When such an event occurs, this component will change `isManaging` to `true`, which is also tied with the Avatar component's `isEditable` prop using `v-bind` in the component declaration - equivalent to the user manually clicking the `manage terrariums` button, while also focusing the name input field for the newly added Avatar. A maximum of **5 terrariums** are allowed at once, and when the list is full, the last Avatar added will be displayed in place of the `Add Terrarium` button. 
 
 Perhaps the most important feature of this page, is the `MonitorTerrarium` child component. It lets the user monitor their enclosures by displaying the current readings, statistical averages, and graphs - all fetched live from the **Firebase Realtime Database**. 
 
@@ -411,7 +410,7 @@ Since this component's instance is cached when this component is removed from th
 
 ###### data()
 
-This field stores the local array `terrariumList`, holding necessary data for the `Avatar` component(s), as well as an `imageAssetsList` which is iterated through when the user cycles through the available images for the `Avatars`.
+This field stores the local array `terrariumList`, holding necessary data for the `Avatar` component(s), as well as an `imageAssetsList` which is iterated through when the user cycles through the available images for the Avatars.
 
 **Implementation Notes**
 
