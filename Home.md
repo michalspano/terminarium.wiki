@@ -19,8 +19,8 @@
     - [`Wio` Terminal - Usage](#wio-terminal---usage)
       - [1. `Arduino IDE` - Usage](#1-arduino-ide---usage)
       - [2. Automated `Shell` Script - Usage](#2-automated-shell-script---usage)
+    - [Web-based Application - Live Demo](#web-based-application---live-demo)
     - [Web-based Application - Local Usage](#web-based-application---local-usage)
-    - [Web-based Application - Deployment](#web-based-application---deployment)
     - [Demo and Examples](#demo-and-examples)
   - [System design](#system-design)
   - [Technical Stack and Tools](#technical-stack-and-tools)
@@ -203,6 +203,10 @@ Furthermore, this `script` emulates the **Serial monitor** right in your termina
 
 **Note:** the following script is only available for `Unix` based systems, such as `Linux` and `macOS`. However, the script can be easily modified to work with `Windows` based systems.
 
+### Web-based Application - [Live Demo](https://terminarium.netlify.app/)
+
+The **website application** is deployed via `Netlify`; a **report** of the deployment can be found [here](Sprint-3-Challenges).
+
 ### Web-based Application - Local Usage
 
 There's an opportunity to run the web-based application locally. The following steps are required to engage with the application locally:
@@ -226,10 +230,6 @@ npm run build
 
 All the additional commands, such as for **testing**, **linting**, etc. can be found in the [`package.json`](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/blob/main/src/web/terminarium-web/package.json) file.
 
-### Web-based Application - Deployment
-
-Even though it was not a requirement for the project, as part of the initial scope, since the **deployment** job was later added to the pipeline, the web-based application was attempted to be deployed to `Netlify`. However, the deployment was partially successful, since some of the **back-end** functionalities are not transpiled correctly in the `build` (static files) folder. A further investigation is required to resolve this issue and a **report** can be found [here](Sprint-3-Challenges). 
-
 ### Demo and Examples
 
 As part of the project's delivery, the following **video** was created to demonstrate the core functionality of the system:
@@ -247,6 +247,8 @@ The **system's design** is depicted in the following diagram (with an additional
 ## Technical Stack and Tools
 
 **Vue.js:** primary framework for Terminarium web app development. Preferred for its simplicity, excellent online resources and documentation, and its component-based architecture that allowed us to write modular, reusable code. In addition, Vue.js has good cross-platform integration, in our case enabling easy setup and communication with Firebase Realtime Database.
+
+More information can be found in the [Technical Stack and Tools](Technical-Stack-and-Tools) subpage.
 
 ### Code-Editing Tools
 

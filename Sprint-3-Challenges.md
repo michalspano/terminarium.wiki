@@ -1,5 +1,8 @@
 ### Deployment - Hosting the Web-Application via `Netlify`
 
+<details>
+<summary>OUTDATED</summary>
+
 In the [Continuous Integration](Continuous-Integration) section we state that we've made use of 5 jobs, the last being the **deployment** job via `Netlify`. At first, we've faced the issue over **deploying** the **web-application** due to using the _"non-secure"_ variant of the broker. However, having switched to the _"secure"_ variant, namely by enforcing `SSL` in the `Client`'s instantiation, as well as select port as `8884` for the `HiveMQ` **broker**, we've managed to overcome this issue.
 
 However, we've still not been able to deploy the **web-application** via `Netlify` (in fact, this would apply to any such service). Despite our best efforts, we continuously received the following error message (in the development tools opened in the browser of the deployed **web-application**):
@@ -24,6 +27,12 @@ Interestingly enough, the **source** was `built` and `deployed` without any erro
 We've tried to **debug** the issue, however, we've not been able to find the **root cause** of the issue. Put simply, we'd need a **server** with background jobs to run the **web-application** properly and eliminate such issues, we believe. Unfortunately, at the time of writing this report, we've not been able to find a **free** service that would provide us with such a **server**, and henceforth the website-application is not **fully functional** on the **production** environment at [https://terminarium.netlify.app](https://terminarium.netlify.app).
 
 > Note: The website can be still **accessed** and some of its features can be used, however, upon accessing the _'Your Terrariums'_ page, the functionality does not work as intended, in fact, no data is being displayed in the table, and so on. Still, the **web-application** can be **tested** locally, as described in the [README.md](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/blob/main/README.md) file. 
+
+</details>
+
+<br> 
+
+**>>LATEST:** The **website application** is successfully deployed and hosted via `Netlify` at [https://terminarium.netlify.app](https://terminarium.netlify.app) 🚀. The **root case** of this issue was: an improper use of `this` keyword in some of the **components** and an improper **path specifications** for the **images** used in the **web-application**. Now, the **web-application** is fully functional and can be used as intended.
 
 ### Producing a Practical System - Tedium regarding Wio Terminal Connectivity 
 
