@@ -33,7 +33,7 @@ The team has opted to use `C++` in the development for the **Wio Terminal** over
 - The abundance of documentation, learning resources and libraries available weighs heavily in the favor of `C++`. Since most of the team have little experience in working with micro-controllers this was deemed to be an important factor by the team, as it would help us get started on development faster.
 
 
-### `Arduino IDE`
+### `Arduino IDE` - A highly compatible coding environment
 
 The team has chosen `Arduino IDE` as primary code editor for working with the **Wio Terminal**. Thus, we have utilized it to write code in `C`/`C++` and create `.ino` files as well as source (`.cpp`) and header (`.h`) files in service of developing the program sketch.
 
@@ -42,6 +42,8 @@ The team has chosen `Arduino IDE` as primary code editor for working with the **
 - `Arduino IDE` is used mainly because of its many essential features for working with micro-controllers such as the **Wio Terminal** being supported by default. 
 - The official documentation for getting started with the **Wio Terminal** also uses `Arduino IDE`. 
 - `Arduino IDE` offers a plethora of Arduino-specific libraries easily and conveniently installable from within the IDE platform. This also enables very easy downgrading and upgrading of board and library versions where necessary for testing and troubleshooting.
+- There is ample documentation and educational resources provided by the Arduino development community and even the IDE itself (in the form of example sketches), ensuring that learning to develop for microcontrollers is a smooth and productive experience.
+- Overall, `Arduino IDE` boasts simplicity, a clean user interface, and high compatibility with the hardware we are developing for.
 
 ## Terminarium web app
 
