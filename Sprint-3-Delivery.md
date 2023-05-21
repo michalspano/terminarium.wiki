@@ -6,8 +6,6 @@ The **objective** of the sprint, as stated in [Sprint 3](Sprint-3#objective), _"
 
 ## Challenges and Lessons Learned
 
-> TODO: Short description of the main challenges found and what you learned from them. ASSIGNED TO: _Everyone_!!!
-
 Broadly speaking, this sprint the team has mainly been focused on wrapping up the project and applying the last finishing touches. As a result of this objective a lot of time has been spent on finishing up all defined issues as well as defining new ones necessary for the completion of the project. This has been an important learning opportunity in regards to reinforcing the value of having a well defined plan as to what needs to be done in order to reach the stated end product.
 
 **In addition to this some further challenges the team has faced:**
