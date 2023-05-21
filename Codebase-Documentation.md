@@ -129,7 +129,7 @@ TODO: fix the size of the sub-headings (amount of #'s).
 
 ### Front End
 
-This section documents the code developed for the Front-End with additional **functionalities** as part of the `Vue` component.
+This section documents the code developed for the Front-End with additional **functionalities** as part of the `Vue` components. We urge the readers to make them self familiar with vue concepts and component based architecture. The official vue team provides great documentation and tutorials [Vue documentation](https://vuejs.org/guide/introduction.html#what-is-vue). 
 
 #### Components
 
@@ -342,6 +342,9 @@ The YouTube video is embedded using functionality provided by the external [Vue-
 **Description**
 
 The MonitorTerrarium components displays environment values from a enclosure fitted with the Wio terminal system that is equipped with 6 sensors. The component displays sensor types, current sensor readings, 1 hour average readings, 24 hour average readings and graphs indicating sensor reading fluctuations over time. Values in the current readings column are displayed in green (good) or red (bad) based on wether they are within the users defined environment ranges. This makes it possible for users to quickly determine if the wellness of their enclosure in real time.
+
+**Technical description**
+
 
 TODO: Document the contents of this file
 
