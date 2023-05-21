@@ -14,7 +14,7 @@ By the end of `Sprint #2`, the project team aims to have made substantial progre
 
 ## List of requirements
 
-The following section includes the list of __requirements__ that were considered for `Sprint #2`. Moreover, for each, it is indicated whether it was __completed__ or not. As part of documenting the **issues**, the `Requirement` template was used, which enforced the use of **user stories**, SRS requirements, etc., as much as applicable. The list as the following:
+The following section includes the list of __requirements__ that were considered for `Sprint #2`. Moreover, for each, it is indicated whether it was __completed__ or not. As part of documenting the **issues**, the `Requirement` template was used, which enforced the use of **user stories**, SRS requirements, etc., as much as applicable. The list is the following (sorted by issue numbers):
 
 1. #29: Add configuration for Vue.js framework
 2. #30: Establish MQTT communication between Wio Terminal and computer terminal

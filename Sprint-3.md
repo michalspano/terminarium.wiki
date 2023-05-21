@@ -14,10 +14,10 @@ The __milestone__ can be found at the following link: [__Sprint \#3__](https://g
 
 ## List of requirements
 
-The following section includes the list of __requirements__ that were considered for `Sprint #3`. Moreover, for each, it is indicated whether it was __completed__ or not. As part of documenting the **issues**, the `Requirement` template was used, which enforced the use of **user stories**, SRS requirements, etc., as much as applicable. The list as the following:
+The following section includes the list of __requirements__ that were considered for `Sprint #3`. Moreover, for each, it is indicated whether it was __completed__ or not. As part of documenting the **issues**, the `Requirement` template was used, which enforced the use of **user stories**, SRS requirements, etc., as much as applicable. The list is the following (sorted by issue numbers):
 
 1. #47: Create Sitemap diagram
-   - This issue has been out-scoped for `Sprint #3` as it proved to be a non-essential addition to the project.
+   - This issue has been out-scoped for `Sprint #3` as it proved to be a non-essential addition to the project. Hence, the label `out-of-scope` was added to the issue.
 2. #62: Create navbar for logged in user 
 3. #63: Add reconnect to mqtt.js connect function
 4. #64: Create a Vue component for the sensor-specific graphs
@@ -42,16 +42,28 @@ The following section includes the list of __requirements__ that were considered
 23. #84: Add Unit Test for the Header Vue Component
 24. #85: Add a Unit Test for AccessButton Component
 25. #86: Add Unit Test for Avatar Component
+    - This issue could not be completed due to time constraints. Thus, the label `out-of-scope` was added to the issue.
 26. #87: Add Unit Test for Chart Component
+    - This issue was not completed due the implementation of the **component** which connects to the **database** to retrieve the **sensor data**. For that, the `.env` file would need to be _"injected"_ onto the **unit test**, which proved to be a **challenge**. Thus, the labels `out-of-scope`, `invalid` were added to the issue.
 27. #88: Add Unit Test for the SelectTerrariumPage Component
+   - Due to **time limitations**, this issue was not completed. Thus, the label `out-of-scope` was added to the issue.
 28. #89: Add Unit Test for the SetSensorRanges Component
+    - The issue was not completed due to **time constraints**. Thus, the label `out-of-scope` was added to the issue.
 29. #90: Allow user input to modify network credentials from Wio terminal
 30. #91: Bug: fix Wio Terminal errors when simultaneously receiving multiple ranges
 31. #92: Add functionality to User Settings save button
 32. #93: Create registration page
 33. #96: Save network info and sensor ranges in Wio Terminal flash storage
+34. #98: Bug: Fix Avatar Displaying Over Header + Fix Links in Header 
+35. #99: Color-code the Displayed Sensor Readings (Website)
+36. #100: Remove obsolete sensor test code
+    - This issue was the **closing** issue regarding the finalization and refactoring of the software. It was successfully **completed**.
 
-> TODO: revisit the states of the issues and update the list accordingly based on if they **were completed or not**.
+Overall, the team has managed to completed **all** the issues of the **high, medium** priorities; as indicated in the list, only a few issues (all being of the **low** priority) were not completed, particularly due to **time constraints** and infeasibility – #86, #87, #88, #89. Furthermore, the team has registered a **time overdue** in the delivery of some of the `Vue` components; however, the consequences of this were mitigated by the team's **agile** approach and the **flexibility** of the `Vue` framework.
+
+The team has put **great** emphasis on the **documentation** of the project, which could have influenced the **time overdue** of some of the issues. However, this was a **conscious** decision, as the team has recognized the **importance** of the documentation for the project, particularly for the **future** development of the project.
+
+Lastly, the process of **refactoring** and **refinement** of the software was also a **time-consuming** process, which was also a **conscious** decision, as the team has recognized the **significance** of the **quality** of the software for the project.
 
 ## Timeline
 
