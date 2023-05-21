@@ -206,7 +206,6 @@ In addition, at a defined time-interval, the function `writeToDB()` retrieves th
 
 Moreover, this **component** is responsible for handling the **'routing'** of the website application, namely via an `addEventListener()` function with a `"hashchange"` event. This function is called whenever the URL hash changes, and it is responsible for updating the `currentRoute` property of the `App.vue` component, which is used to determine which component to render in the **running** `Vue` instance. There's an `Object` `routes` that maps an `URL hash` to a specific **component**, which is used to determine which component to render.
 
-The page routing is handled by the vue app instance. All url's defined within the app instance and when the component is mounted to the DOM a event listener of type hashchange
 
 #### AccessButton.vue
 
