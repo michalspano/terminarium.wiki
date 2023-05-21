@@ -135,11 +135,11 @@ This section documents the code developed for the Front-End with additional **fu
 
 This section documents the `Vue` components.
 
-##### Component Description
+##### What is a component?
 
-`Vue` components are classes that define a self-contained part of the website. Components can specify how it is structured, behaves and looks. Components are self-contained and can be re-used in multiple places of a website. This modular approach leads to easy to understand and well organised directory structure and code.
+`Vue` components are reusable, encapsulated, UI elements. They define a self-contained part of the website. Components can specify how it is structured, behaves and looks. This modular approach leads to easy to understand and well organised code.
 
-##### Component Benefits
+##### Benefits of component based architecture during our project
 
 Building a the UI in a component based matter is very beneficial for feature slicing as one component in many cases make up one feature. Features can be developed and tested without the need for dependencies on other components or developers, eliminating many potential bottlenecks during development.
 
