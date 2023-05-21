@@ -46,7 +46,7 @@ The following section includes the list of __requirements__ that were considered
 26. #87: Add Unit Test for Chart Component
     - This issue was not completed due the implementation of the **component** which connects to the **database** to retrieve the **sensor data**. For that, the `.env` file would need to be _"injected"_ onto the **unit test**, which proved to be a **challenge**. Thus, the labels `out-of-scope`, `invalid` were added to the issue.
 27. #88: Add Unit Test for the SelectTerrariumPage Component
-   - Due to **time limitations**, this issue was not completed. Thus, the label `out-of-scope` was added to the issue.
+    - Due to **time limitations**, this issue was not completed. Thus, the label `out-of-scope` was added to the issue.
 28. #89: Add Unit Test for the SetSensorRanges Component
     - The issue was not completed due to **time constraints**. Thus, the label `out-of-scope` was added to the issue.
 29. #90: Allow user input to modify network credentials from Wio terminal
