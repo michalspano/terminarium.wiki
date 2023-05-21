@@ -232,9 +232,11 @@ All the additional commands, such as for **testing**, **linting**, etc. can be f
 
 ### Demo and Examples
 
-As part of the project's delivery, the following **video** was created to demonstrate the core functionality of the system:
+As part of the project's delivery, the following **video** was created to demonstrate the core functionality of the system, click on the image to view the video:
 
-[`Terminarium` - Project Demo](www.TODO.com)
+<a href="https://youtu.be/oMgfVUPOEtc">
+    <img src="https://www.iconpacks.net/icons/2/free-youtube-logo-icon-2431-thumb.png" width="100" height="100" />
+</a>
 
 ## System design
 
