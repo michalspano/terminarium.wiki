@@ -227,21 +227,42 @@ and conditionally displayed:
 
 By _default_ the Avatar (specifically the image) will be interactable, and upon clicking will invoke a method call (`handleAvatarClicked()`, which emits an event). Normally, the name will be displayed underneath, however, when the user has clicked the `manage terrarium` button - part of the [`SelectTerrariumPage`](#selectterrariumvue) component - instead, the name input field will be displayed in its place. This also triggers the delete button to be rendered over each Avatar-image allowing the user to delete a specific component instance (emits an event). Furthermore, when the user has input a new name to the input field and _blurs_ it (either by clicking elsewhere on the page or by pressing the `enter` key) the `handleNameChange()` method will be invoked, and the new value will be assigned.
 
-**Options:** TODO: list the relevant options Example:
-
-###### 
-
 ###### Mounted()
 
 This lifecycle hook serves as a function that is executed after the component has been inserted into the [`DOM`](https://www.w3schools.com/js/js_htmldom.asp). In this instance it will first evaluate if the external property `isManageable` equates to `true`. Inside the if-statement's body; `Vue API`'s [`nextTick()`](https://vuejs.org/api/general.html#nexttick) schedules a callback function after the next `DOM` update cycle, ensuring that the component is fully rendered before invoking the `highlightSelectTextbox()` (which otherwise will throw an error).
 
 Because the `isManageable` boolean value is always `false` when the parent component is [**activated**](https://vuejs.org/api/options-lifecycle.html#activated), it ensure that the callback function is **only** ever executed when a new `Avatar` component is added using the `Add Terrarium` button - **never** when they are rendered as part of their parent component.
 
-**Implementation Notes** TODO: write any important considerations when using component
+###### data()
+
+This field has only one property: `localName` - declared as an empty `String`. This is where an updated name is temporarily stored. After a new name has been successfully assigned this value is updated by:
+
+###### watch:
+
+This option adds a watcher to the external `name` property, which when triggered by a state change will assign the new value to the `localName` property. 
+
+Because watchers are _lazy_ by default they don't fetch initial data - instead only fetching it when the state changes. To fix this, we declare the callback as an object with a `handler()` function and the `immediate = true` option to create an [**eager watcher**](https://vuejs.org/guide/essentials/watchers.html#eager-watchers). The result of this is that the `localName` property will correlate with the `name` property other than when the former is temporarily storing a new value.
+
+###### props:
+
+Here, there are two **reuired** external props declared:
+
+- image - this is a **required** `String` used to determine which image asset should be assigned.
+- size - `String` value that determines both the height and width `CSS`-properties. **Default** is `"150px"`.
+- name - **required** `String` that determines the name of the `Avatar`.
+
+###### computed: 
+
+Here the full file path for the correct image asset is returned using `imageSrc()`. The function will concatenate the value of the `name` property with the commonly shared part of the file path, which otherwise follows the same convention for all the `Avatar` image assets.
+
+**Implementation Notes**
+
+In order to import and use this component, the two required external props **must** be passed on from the parent component. It is also important to carefully consider the `Vue`-syntax and use the same name for this component's `props` where it is declared inside the parent component. 
 
 ##### **Related Components**
 
-TODO: list + link to related components
+The primary intended use of this component is within [`SelectTerrariumPage`](#selectterrariumvue).
+
 
 ##### Background.vue
 
