@@ -366,8 +366,7 @@ The MonitorTerrarium components displays environment values from a enclosure fit
 
 **Technical description**
 
-
-TODO: Document the contents of this file
+This component makes use of majority of the Back-End **modules** that are further documented as part of the [`Modules`](#modules---backend) section of this document.
 
 ##### Register.vue
 
@@ -463,7 +462,7 @@ Overall, this `JavaScript` file provides a **convenient function** to retrieve d
 
 ##### mqtt_config.js
 
-This `JavaScript` file is responsible for **configuring** the `MQTT` client for the **web client's sensor readings**. It establishes a connection to the `MQTT` broke\` and defines callbacks for connection events.
+This `JavaScript` file is responsible for **configuring** the `MQTT` client for the **web client's sensor readings**. It establishes a connection to the `MQTT` broker and defines callbacks for connection events.
 
 The `onConnect` function is called when the connection to the `MQTT` broke is successfully made. It logs the connection details and subscribes to the `"/terminarium/sensor/#"` topic to receive sensor readings. That is, all live **sensor readings**.
 
@@ -480,5 +479,6 @@ This `Utils` `JavaScript` file contains utility functions for various purposes:
 - `MQTTClientInit()`: Initializes an `MQTT` client using the `HiveMQ` **public broker** and the `Paho` library. Returns a new MQTT client.
 - `generateUniqueID()`: Generates a pseudo-unique number to be used as a client ID for the `MQTT` client.
 - `createTimestamp()`: Formats the current time to a string in the format yyyy-mm-ddThh:mm, which is a convention used in the database to name nodes.
+- `parseVibrationData()`: This function simply returns `'Yes'` if the _"raw"_ value is `'true'`, otherwise it returns `'No'`. This is because the vibration sensor returns a `'boolean'` value (from the database), but we want to display `'Yes'` or `'No'` on the web client.
 
 These utility functions provide **convenient methods** for formatting dates, generating unique IDs, and working with MQTT clients.
