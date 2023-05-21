@@ -47,6 +47,10 @@ This subpage of the `Wiki` acts as a **centralized page** which documents the co
         - [MonitorTerrarium.vue](#monitorterrariumvue)
         - [Register.vue](#registervue)
         - [SelectTerrariumPage.vue](#selectterrariumpagevue)
+        - [**Technical Description**](#technical-description-3)
+          - [deactivated()](#deactivated)
+          - [data()](#data-1)
+        - [**Related Components**](#related-components-3)
         - [SetSensorRanges.vue](#setsensorrangesvue)
           - [`created`](#created)
         - [UserSettings.vue](#usersettingsvue)
@@ -367,6 +371,18 @@ The MonitorTerrarium components displays environment values from a enclosure fit
 **Technical description**
 
 This component makes use of majority of the Back-End **modules** that are further documented as part of the [`Modules`](#modules---backend) section of this document.
+
+**Further documentation**
+
+Each sensor type is represented by a row in the grid, and each row contains columns for the **sensor type**, **current reading**, **1-hour average**, **24-hour average**, and a **graph**. The current reading is displayed along with a **color indicator** based on whether it falls within user-defined ranges. **Green** indicates the reading is within the range, **red** indicates it's outside the range, and white is the default color.
+
+The component uses the `Chart` component imported from `"@/components/Chart.vue"` to display the **graphs** for each sensor type. The `Chart` component is passed various props such as the sensor type, chart range, height, and width.
+
+The component also includes a **button** that allows the user to set **acceptable sensor ranges** for the system as a whole. When clicked, it redirects the user to the `SetSensorRanges` component and the user can set the ranges for each sensor type.
+
+Internally, the component makes use of the [`averageSensorValues`](#averagevaluesjs) function from the `"@/modules/averageValues.js"` module to **calculate average** values for each sensor type. It also uses the [`parseVibrationData`](#utilsjs) function from the `"@/modules/utils"` module to parse and format vibration data.
+
+Overall, this component provides a **visually organized display** of real-time sensor data with **color indicators** and **graphs** for easy monitoring and **analysis**.
 
 ##### Register.vue
 
