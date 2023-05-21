@@ -12,20 +12,35 @@ This subpage of the `Wiki` acts as a **centralized page** which documents the co
     - [terminarium.ino](#terminariumino)
     - [mqtt.cpp](#mqttcpp)
     - [pins.h](#pinsh)
-    - [screen_control.cpp](#screen_controlcpp)
-    - [screen_draw.cpp](#screen_drawcpp)
-    - [user_input.cpp](#user_inputcpp)
-    - [save_data.cpp](#save_datacpp)
+    - [screen\_control.cpp](#screen_controlcpp)
+    - [screen\_draw.cpp](#screen_drawcpp)
+    - [user\_input.cpp](#user_inputcpp)
+    - [save\_data.cpp](#save_datacpp)
     - [utils.cpp](#utilscpp)
   - [Terminarium Web Application](#terminarium-web-application)
     - [Front End](#front-end)
       - [Components](#components)
+        - [What is a component?](#what-is-a-component)
+        - [Benefits of component based architecture during our project](#benefits-of-component-based-architecture-during-our-project)
       - [App.vue](#appvue)
-        - [AccessButton.vue](#accessbuttonvue)
-        - [Avatar.vue](#avatarvue)
+      - [AccessButton.vue](#accessbuttonvue)
+        - [**Technical Description**](#technical-description)
+          - [Inject](#inject)
+          - [Computed](#computed)
+        - [**Related Components**](#related-components)
+      - [Avatar.vue](#avatarvue)
+        - [**Technical Description**](#technical-description-1)
+          - [Mounted()](#mounted)
+          - [data()](#data)
+          - [watch:](#watch)
+          - [props:](#props)
+          - [computed:](#computed-1)
+        - [**Related Components**](#related-components-1)
         - [Background.vue](#backgroundvue)
         - [Chart.vue](#chartvue)
-        - [DefaultPageLayout.vue](#defaultpagelayoutvue)
+      - [DefaultPageLayout.vue](#defaultpagelayoutvue)
+        - [Technical description](#technical-description-2)
+        - [Related Components](#related-components-2)
         - [Footer.vue](#footervue)
         - [Header.vue](#headervue)
         - [Homepage.vue](#homepagevue)
@@ -33,6 +48,7 @@ This subpage of the `Wiki` acts as a **centralized page** which documents the co
         - [Register.vue](#registervue)
         - [SelectTerrariumPage.vue](#selectterrariumpagevue)
         - [SetSensorRanges.vue](#setsensorrangesvue)
+          - [`created`](#created)
         - [UserSettings.vue](#usersettingsvue)
       - [Modules - Backend](#modules---backend)
         - [averageValues.js](#averagevaluesjs)
@@ -40,7 +56,7 @@ This subpage of the `Wiki` acts as a **centralized page** which documents the co
         - [config.js](#configjs)
         - [database.js](#databasejs)
         - [fetch.js](#fetchjs)
-        - [mqtt_config.js](#mqtt_configjs)
+        - [mqtt\_config.js](#mqtt_configjs)
         - [utils.js](#utilsjs)
 
 ## Wio Terminal
@@ -177,6 +193,8 @@ To use any of the vue components in the project, follow these steps:
 
 #### App.vue
 
+Generally speaking, the `App.vue` component is the **entry point** of the application. It is the root component that holds all other components. It is also the component that is rendered by the `index.html` file. Furthermore, it is the **component** that holds the logic of the **navigation** between the 'pages' of the application (i.e. the different set of components that are rendered on the screen at a given time - indicating a change of page).
+
 Contains `saveData()` function that is passed sensor data as `String` messages received from the **Wio Terminal** via `MQTT`. These messages are parsed, processed and stored to the `sensorValues` map together with a formatted timestamp denoting the time that the message was received and saved.
 
 More specifically regarding the way the sensor data is stored:
@@ -184,7 +202,9 @@ More specifically regarding the way the sensor data is stored:
 * `sensorValues`: sensor data is stored in a map with 6 entries corresponding to 6 sensor types. For each entry, the key is the mqtt topic and the value is an object containing the sensor data and a timestamp of when the data is received. Having the unique sensor topics as keys allows both retrieval of specific sensor data and overwriting it when new incoming data is received.
 * `vibrationCount`: vibration data is a `boolean` value, useful for real-time monitoring but not for data analysis. Therefore we separately store the number of vibration occurrences (i.e. 'true' values) during each interval and write this number to the database instead of the `boolean` value stored in the `sensorValues` map.
 
-In addition, at a defined time-interval, the function `writeToDB()` retrieves the current data stored in `sensorValues` and `vibrationCount` (including the timestamps) and passes it to the `write()` function in `database.js` to be written to the **Firebase Realtime Database**.
+In addition, at a defined time-interval, the function `writeToDB()` retrieves the current data stored in `sensorValues` and `vibrationCount` (including the timestamps) and passes it to the `write()` function in `database.js` to be written to the **Firebase Realtime Database**. This **writing** is cyclically repeated at the defined time-interval - `DELAY` is a constant defined to repeat the **writing** every $5 \times 60 000$ milliseconds (5 minutes).
+
+Moreover, this **component** is responsible for handling the **'routing'** of the website application, namely via an `addEventListener()` function with a `"hashchange"` event. This function is called whenever the URL hash changes, and it is responsible for updating the `currentRoute` property of the `App.vue` component, which is used to determine which component to render in the **running** `Vue` instance. There's an `Object` `routes` that maps an `URL hash` to a specific **component**, which is used to determine which component to render.
 
 The page routing is handled by the vue app instance. All url's defined within the app instance and when the component is mounted to the DOM a event listener of type hashchange
 
