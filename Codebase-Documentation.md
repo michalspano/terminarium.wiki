@@ -289,7 +289,10 @@ The YouTube video is embedded using functionality provided by the external [Vue-
 
 ##### MonitorTerrarium.vue
 
-TODO: Document the contents of this file
+**Description**
+
+The MonitorTerrarium components displays environment values from a enclosure fitted with the Wio terminal system that is equipped with 6 sensors. The component displays sensor types, current sensor readings, 1 hour average readings, 24 hour average readings and graphs indicating sensor reading fluctuations over time. Values in the current readings column are displayed in green (good) or red (bad) based on wether they are within the users defined environment ranges. This makes it possible for users to quickly determine if the wellness of their enclosure in real time.  
+
 
 ##### Register.vue
 
@@ -303,7 +306,12 @@ TODO: Document the contents of this file
 
 ##### SetSensorRanges.vue
 
+**Description**
+
 The `SetSensorRanges` component is used to set the desired environment ranges for terrarium enclosures via the website. It allows the user to input minimum and maximum values for five different sensors: moisture, light, loudness, temperature, and humidity. The component handles validation of the ranges and publishes them to a mqtt broker. The component also saves and retrieves ranges using local storage to achieve persistent ranges between sessions in the web browser.
+
+**Technical description**
+ 
 
 **How to use:**
 
