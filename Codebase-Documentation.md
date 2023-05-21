@@ -314,18 +314,15 @@ The Header component contains a `HTML` `nav` element that checks the value of th
 
 **How to use:**
 
-In addition two the 3 general steps defined for all components.
+In addition 3 general steps defined for all components you can also modify the component styling.
 
-4. Customise the component as needed: You can modify the component's appearance and behaviour by adding CSS classes, inline styles, or modifying the component's code.
-5. Interact with the component: The component holds a logo image that can be clicked to go back to the home screen from any other page in the application. The navbar links can also be clicked to from all screens and re routes you to the specific page that was clicked. The header contains a log in button which is a child component, the behaviour of the log in button can be found under `AccessButton`.
+- **Customise:** The Header component includes CSS styling, which can be customised by modifying the corresponding CSS classes within the component's **style scoped** section. The styles being scoped means they are only applied to the elements within the component itself. Styles for link color and font is set by the `global.css` stylesheet found under Assets in the directory but can be overridden in the `<style scoped>` section of the component.
+
+**Interact with the component:** The component holds a logo image that can be clicked to go back to the home screen from any other page in the application. The navbar links can also be clicked to from all screens and re routes you to the specific page that was clicked. The header contains a log in button which is a child component, the behaviour of the log in button can be found under `AccessButton`.
 
 **Child components**
 
 `AccessButton` : Communication between the parent an child components happens through `@accessButtonEvent` which is `emitted` by `AccessButton`.
-
-**Styling**
-
-The Header component includes CSS styling, which can be customized by modifying the corresponding CSS classes within the component's section. The styles being scoped means they are only applied to the elements within the component itself. Styles for link color and font is set by the `global.css` stylesheet found under Assets in the directory but can be overridden in the `<style scoped>` section of the component.
 
 **Troubleshooting**
 
@@ -360,23 +357,21 @@ TODO: Document the contents of this file
 
 ##### SetSensorRanges.vue
 
-The `SetSensorRanges` component is used to set the desired environment ranges for terrarium enclosures via the website. It allows the user to input minimum and maximum values for five different sensors: moisture, light, loudness, temperature, and humidity. The component handles validation of the ranges and publishes them to a mqtt broker. The component also saves and retrieves ranges using local storage to achieve persistent ranges between sessions in the web browser. **How to use:**
+The `SetSensorRanges` component is used to set the desired environment ranges for terrarium enclosures via the website. It allows the user to input minimum and maximum values for five different sensors: moisture, light, loudness, temperature, and humidity. The component handles validation of the ranges and publishes them to a mqtt broker. The component also saves and retrieves ranges using local storage to achieve persistent ranges between sessions in the web browser.<br>
+ **How to use:**
 
-In addition two the 3 general steps defined for all components.
+In addition 3 general steps defined for all components you can also modify the component styling.
 
-4. Customise the component as needed: You can modify the component's appearance and behaviour by adding CSS classes, inline styles, or modifying the component's code.
-5. Interact with the component: The component provides input fields for setting the desired environment ranges for terrarium enclosures. The user can input the minimum and maximum values for five different sensors: moisture, light, loudness, temperature, and humidity. The component handles validation of the ranges and publishes them to an MQTT broker. The ranges are also saved in local storage for persistence.
+- **Customise:** The `SetSensorRanges` component includes CSS styling, which can be customised by modifying the corresponding CSS classes in the component's **style scoped** section. Changes in **style scoped** only applies to elements within the component. **style scoped** overrides styles set by the global.css style sheet.
+<br>
+
+**Interact with the component:** The component provides input fields for setting the desired environment ranges for terrarium enclosures. The user can input the minimum and maximum values for five different sensors: moisture, light, loudness, temperature, and humidity. The component handles validation of the ranges and publishes them to an MQTT broker. The ranges are also saved in local storage for persistence.
 
 ###### `created`
 
-A for loop Iterates over all sensor name in the sensorNames array. During every iteration of the loop min and max is set for a sensor. The local storage object is accessed and if given a key, if the is mapped to a value in local storage the value is set to a sensors min and max data. If the key is not mapped to a value the data is set to 0.
+This component uses the `created` lifecycle because it allows for the population of data before the component is mounted to the DOM this ensures that all data is displayed correctly when the component is used. To populate the data a for loop Iterates over all sensor names in the sensorNames array. During every iteration of the loop min and max is set for a sensor. The local storage object is accessed and given a key, if the key is mapped to a value in local storage the value is set to a sensors min and max data. If the key is not mapped to a value the data is set to 0.
 
 After populating the range data the window objects scroll property is accessed so that the user enters the set sensor ranges page at the top. This is necessary as the button to enter the page from the Your terrariums page can be located far down the screen on smaller devices.
-
-**Styling**
-
-The `SetSensorRanges` component includes CSS styling, which can be customised by modifying the corresponding CSS classes in the component's **style scoped** section. Changes in **style scoped** only applies to elements within the component.
-
 
 **Troubleshooting**
 
