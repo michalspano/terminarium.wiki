@@ -252,7 +252,7 @@ The **system's design** is depicted in the following diagram (with an additional
 
 **VS Code:** primary code editor, preferred for its versatility and extensibility. Using it, we could seamlessly switch between working in the various languages and various file formats involved in the project. We also used it for the Live Share feature for collaborative coding sessions.
 
-**Arduino IDE:** primary code editor for the Wio terminal program, used to write code in C/C++ and create Arduino .ino files as well as source (.cpp) and header (.h) files. Preferred for the plethora of Arduino-specific libraries easily installable from within the IDE platform.
+**Arduino IDE:** primary code editor for the Wio terminal program, used to write code in `C`/`C++` and create Arduino `.ino` files as well as source (`.cpp`) and header (`.h`) files. Preferred for the plethora of Arduino-specific libraries easily installable from within the IDE platform.
 
 Further description of the technical stack and tools can be found in the [Technical Stack and Tools](Technical-Stack-and-Tools).
 
