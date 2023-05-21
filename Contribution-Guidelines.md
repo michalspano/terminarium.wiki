@@ -33,7 +33,6 @@ To ensure correctness and traceability in project contributions, **all contribut
 
 The system requirements are written either in the **SRS-format** or as **User Epics**, which are then broken down into smaller **user stories** - each relating to one [issue](#issues).
 
-> TODO: add a link to the wiki requirements page per Sprint.
 
 ### Labels
 
@@ -56,7 +55,6 @@ The `Terminarium` repository (currently) contains the following template(s):
      - Issue Description
      - Acceptance Criteria
      - Related Issues
-2. TODO: add more templates (if necessary) and their descriptions.
   
 ### Milestones
 
