@@ -1,5 +1,3 @@
-> TODO: write about the documentation of the codebase of the project. List the structure of the project with the explanations of the sub-folders, files, components, libraries, etc. Provide a justification for the choice of the structure.
-
 # Codebase Documentation
 
 This subpage of the `Wiki` acts as a **centralized page** which documents the codebase in its entirety, in order to give contributors and other interested parties an accessible overview of the codebase.
@@ -269,11 +267,11 @@ In order to import and use this component, the two required external props **mus
 The primary intended use of this component is within [`SelectTerrariumPage`](#selectterrariumvue).
 
 
-##### Background.vue
+#### Background.vue
 
 This component contains the background image that is present throughout all component pages and is therefore present in the `<template>` section of `DefaultPageLayout.vue`. The background makes use of a jpg that is styled to cover the entire page and repeat on the y-axis.
 
-##### Chart.vue
+#### Chart.vue
 
 The purpose of this `Vue` component is to render a **line graph** based on sensor data fetched from a database. It provides a customizable and reusable **chart visualization** for displaying sensor readings.
 
@@ -303,11 +301,11 @@ Imports and uses:
 - [`Footer.vue`](#footervue)
 - [`Background.vue`](#backgroundvue)
 
-##### Footer.vue
+#### Footer.vue
 
 This component represents the footer element that is present throughout all component pages and is therefore present in the `<template>` section of `DefaultPageLayout.vue`.
 
-##### Header.vue
+#### Header.vue
 
 **Description**
 
@@ -335,13 +333,13 @@ In addition 3 general steps defined for all components you can also modify the c
 - **Solution:** The most likely cause of this is that you are not logged in to your account. Click the log in button in the top right corner of the page. This will redirect you to the log in page where you can fill in your account credentials. When logged in the Your Terrariums page should appear as an option in the navbar. If you need further support contact the Terminarium Support Team.
 
 
-##### Homepage.vue
+#### Homepage.vue
 
 This component represents the home page/landing page of the website. It presents two primary element types each contained in their own wrapper: text to the left side (that includes a heading and welcome text) and an embedded YouTube video to the right side.
 
 The YouTube video is embedded using functionality provided by the external [Vue-Plyr](https://github.com/redxtech/vue-plyr/) component.
 
-##### MonitorTerrarium.vue
+#### MonitorTerrarium.vue
 
 **Description**
 
@@ -363,13 +361,13 @@ Internally, the component makes use of the [`averageSensorValues`](#averagevalue
 
 Overall, this component provides a **visually organized display** of real-time sensor data with **color indicators** and **graphs** for easy monitoring and **analysis**.
 
-##### Register.vue
+#### Register.vue
 
 This component represents a user account registration page that allows the user to input a `Name`, `Username` and `Password` for the first time and store the values to local storage. The component includes a form with corresponding input fields, a register/submission button, and two prominent text elements that serve as page headings.
 
 In the `computed()` field of `script`, the `isEmpty()` function pays attention to whether the user has filled out all 3 forms and returns a corresponding boolean. Depending on its value, the registration button element is styled to either be grayed out and unclickable, or colored green and clickable. Clicking it when enabled saves the user input to local storage.
 
-##### SelectTerrariumPage.vue
+#### SelectTerrariumPage.vue
 
 `SelectTerrariumPage` serves as the entry point for the user to access and manage their terrariums, displayed as a list of [`Avatars`](#avatarvue), alongside the connected [Wio Terminal](#wio-terminal), and provides detailed information for a specific enclosure through the [monitoring board](#monitorterrarium).
 
@@ -385,10 +383,10 @@ Perhaps the most important feature of this page, is the `MonitorTerrarium` child
 
 **Noteworthy Options:**
 
-###### deactivated()
+##### deactivated()
 Since this component's instance is cached when this component is removed from the `DOM`, due to it being wrapped in the `<KeepAlive>` tags - where it is declared in [`App.vue`](#appvue), this option is added to ensure that the `isManaging` value is set to `false`. Otherwise it will interfere with code executed inside the `mounted()` option of the [`Avatar`](#avatarvue) component.
 
-###### data()
+##### data()
 
 This field stores the local array `terrariumList`, holding necessary data for the `Avatar` component(s), as well as an `imageAssetsList` which is iterated through when the user cycles through the available images for the Avatars.
 
@@ -402,7 +400,7 @@ This component implements the following two child components:
 - [`Avatar.vue`](#avatarvue)
 - [`MonitorTerrarium`](#monitorterrariumvue)
 
-##### SetSensorRanges.vue
+#### SetSensorRanges.vue
 
 The `SetSensorRanges` component is used to set the desired environment ranges for terrarium enclosures via the website. It allows the user to input minimum and maximum values for five different sensors: moisture, light, loudness, temperature, and humidity. The component handles validation of the ranges and publishes them to a mqtt broker. The component also saves and retrieves ranges using local storage to achieve persistent ranges between sessions in the web browser.<br>
  **How to use:**
@@ -414,7 +412,7 @@ In addition 3 general steps defined for all components you can also modify the c
 
 **Interact with the component:** The component provides input fields for setting the desired environment ranges for terrarium enclosures. The user can input the minimum and maximum values for five different sensors: moisture, light, loudness, temperature, and humidity. The component handles validation of the ranges and publishes them to an MQTT broker. The ranges are also saved in local storage for persistence.
 
-###### `created`
+##### `created`
 
 This component uses the `created` lifecycle because it allows for the population of data before the component is mounted to the DOM this ensures that all data is displayed correctly when the component is used. To populate the data a for loop Iterates over all sensor names in the sensorNames array. During every iteration of the loop min and max is set for a sensor. The local storage object is accessed and given a key, if the key is mapped to a value in local storage the value is set to a sensors min and max data. If the key is not mapped to a value the data is set to 0.
 
@@ -424,7 +422,7 @@ After populating the range data the window objects scroll property is accessed s
 
 Problem: The save button does not save my ranges. Solution: The most likely cause of this is invalid ranges. If your ranges are invalid a message under the save button appears with information about why the ranges are and a error is logged in the console. Make sure all ranges comply with the rules and try to save again!
 
-##### UserSettings.vue
+#### UserSettings.vue
 
 This component represents a user settings page which allows the user to modify their `Name`, `Username` and `Password` and store the new values in local storage. To achieve this, the component includes a form with corresponding input fields and a save/submission button.
 
@@ -432,11 +430,11 @@ In the `created()` field of `script`, the component loads the existing user cred
 
 When user data is inputted successfully, a confirmation message appears. If no changes are detected, a negative message appears. To detect this difference, the component uses the boolean variables `isEmpty` (checks that at least 1 input field is not empty, so that something can be saved) and isSaved (checks if a save was successful, so that the corresponding message appears).
 
-#### Modules - Backend
+### Modules - Backend
 
 This section documents the modules that are part of `terminarium-web`
 
-##### averageValues.js
+#### averageValues.js
 
 The `averageValues.js` has the single purpose of calculating the average values for all sensors given a specific time range. It exports a function called `averageSensorValues`.
 
@@ -444,7 +442,7 @@ This is accomplished in the `averageSensorValues(hours)` function. The hours par
 
 The function returns a _promise_ which resolves to a map containing all sensor values with the following structure: `Key: Sensor name, Value: Average sensor reading`. The average value in itself is calculated by summing all the values and dividing by the number of entries.
 
-##### chartGenerator.js
+#### chartGenerator.js
 
 This `JavaScript` file serves as a **chart generator module**. It exports a function called `generateLineGraph` that utilizes the `Chart.js` library to generate **line graphs**.
 
@@ -456,17 +454,17 @@ A **configuration** `object` is created, specifying the type of graph (line), th
 
 Finally, a new instance of the `Chart` class is created using the canvas context and the **configuration** `object`, and it is _returned_.
 
-##### config.js
+#### config.js
 
 This `JavaScript` file defines the **Firebase configuration** `object` using `Vite` **environment variables**. It securely stores the configuration values for connecting to the **Firebase Realtime Database**. The firebaseConfig `object` exports the configuration values obtained from the **environment variables** defined in the `.env` file. By separating the configuration into environment variables, it ensures **security** and **flexibility** in different environments.
 
-##### database.js
+#### database.js
 
 Contains code that interacts with the **Firebase Realtime Database**. It imports necessary functions from the `Firebase SDK` and initializes the **Firebase** app using the configuration object (_see below_). It sets up a listener to trigger whenever connection status is established or lost.
 
 Most importantly, it defines a function for writing data to the database. When called, the write function is passed a `String` representing the database address where the data should be stored, and the data value itself. The address `String` is exactly the `MQTT` topic name corresponding to the sensor data type, which is formatted in a way that conveniently matches the formatting conventions of the tree-like structure of **Firebase Realtime Database** (e.g. `/terminarium/sensor/<sensor_type>/<timestamp>/<value>`).
 
-##### fetch.js
+#### fetch.js
 
 The purpose of this `JavaScript` file is to provide functionality for **fetching (reading)** data from a **Firebase database**. It exports a function called `readSensorRange` that retrieves data entries from the database for a specified number of hours.
 
@@ -484,7 +482,7 @@ Finally, the promise is resolved with the populated result `Object`.
 
 Overall, this `JavaScript` file provides a **convenient function** to retrieve data entries from a **Firebase database** within a specified time range and format them for further processing or visualization, such as populating a **chart**.
 
-##### mqtt_config.js
+#### mqtt_config.js
 
 This `JavaScript` file is responsible for **configuring** the `MQTT` client for the **web client's sensor readings**. It establishes a connection to the `MQTT` broker and defines callbacks for connection events.
 
@@ -494,7 +492,7 @@ The `onConnectionLost` function is invoked when the connection is **lost**. It l
 
 Overall, this `JavaScript` file sets up the `MQTT` **client** for the web client's sensor readings. It establishes the connection to the `MQTT` broker, handles **connection events**, and ensures the client is subscribed to the appropriate **topic** for receiving sensor data.
 
-##### utils.js
+#### utils.js
 
 This `Utils` `JavaScript` file contains utility functions for various purposes:
 
