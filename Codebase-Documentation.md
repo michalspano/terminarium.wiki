@@ -123,6 +123,7 @@ Contains utility functions used throughout the program. It is divided into secti
 
 ## Terminarium Web Application
 
+
 This section documents the **Terminarium Web Application** codebase
 
 TODO: fix the size of the sub-headings (amount of #'s).
@@ -209,7 +210,41 @@ The main purpose of this component is its integration into the [`Header.vue`](#h
 
 #### Avatar.vue
 
-TODO: Document the contents of this file
+`Avatar.vue` is used to dynamically display the correct image and text corresponding to a specific terrarium. It also enables the user to edit the name and image as well as delete unwanted instances of the component - by emitting events that can be handled by the parent component.
+
+##### **Technical Description**
+
+This component's `\<template>` section defines **4 distinct elements**:
+
+- the Avatar's image itself;
+
+and conditionally displayed:
+
+- a delete button (overlaying the Avatar-image);
+- the name (underneath the Avatar-image)  
+**OR**
+- a name input field (occupies same space as the name).
+
+By _default_ the Avatar (specifically the image) will be interactable, and upon clicking will invoke a method call (`handleAvatarClicked()`, which emits an event). Normally, the name will be displayed underneath, however, when the user has clicked the `manage terrarium` button - part of the [`SelectTerrariumPage`](#selectterrariumvue) component - instead, the name input field will be displayed in its place. This also triggers the delete button to be rendered over each Avatar-image allowing the user to delete a specific component instance (emits an event). Furthermore, when the user has input a new name to the input field and _blurs_ it (either by clicking elsewhere on the page or by pressing the `enter` key) the `handleNameChange()` method will be invoked, and the new value will be assigned. 
+
+
+**Options:**
+TODO: list the relevant options
+Example:
+###### <OPTION-NAME>
+
+###### Mounted()
+This lifecycle hook serves as a function that is executed after the component has been inserted into the [`DOM`](https://www.w3schools.com/js/js_htmldom.asp). In this instance it will first evaluate if the external property `isManageable` equates to `true`. Inside the if-statement's body; `Vue API`'s [`nextTick()`](https://vuejs.org/api/general.html#nexttick) schedules a callback function after the next `DOM` update cycle, ensuring that the component is fully rendered before invoking the `highlightSelectTextbox()` (which otherwise will throw an error). 
+
+Because the `isManageable` boolean value is always `false` when the parent component is [**activated**](https://vuejs.org/api/options-lifecycle.html#activated), it ensure that the callback function is **only** ever executed when a new `Avatar` component is added using the `Add Terrarium` button - **never** when they are rendered as part of their parent component.
+
+
+**Implementation Notes**
+TODO: write any important considerations when using component
+
+##### **Related Components**
+TODO: list + link to related components
+
 
 ##### Background.vue
 
@@ -289,10 +324,7 @@ The YouTube video is embedded using functionality provided by the external [Vue-
 
 ##### MonitorTerrarium.vue
 
-**Description**
-
-The MonitorTerrarium components displays environment values from a enclosure fitted with the Wio terminal system that is equipped with 6 sensors. The component displays sensor types, current sensor readings, 1 hour average readings, 24 hour average readings and graphs indicating sensor reading fluctuations over time. Values in the current readings column are displayed in green (good) or red (bad) based on wether they are within the users defined environment ranges. This makes it possible for users to quickly determine if the wellness of their enclosure in real time.  
-
+TODO: Document the contents of this file
 
 ##### Register.vue
 
@@ -306,13 +338,7 @@ TODO: Document the contents of this file
 
 ##### SetSensorRanges.vue
 
-**Description**
-
 The `SetSensorRanges` component is used to set the desired environment ranges for terrarium enclosures via the website. It allows the user to input minimum and maximum values for five different sensors: moisture, light, loudness, temperature, and humidity. The component handles validation of the ranges and publishes them to a mqtt broker. The component also saves and retrieves ranges using local storage to achieve persistent ranges between sessions in the web browser.
-
-**Technical description**
- 
-
 **How to use:**
 
 In addition two the 3 general steps defined for all components.
