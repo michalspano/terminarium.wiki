@@ -6,7 +6,7 @@ This `wiki` page serves as an overview of the technical stack and tools used for
 - [Wio Terminal](#wio-terminal)
   - [C++ - The programming language](#c---the-programming-language)
     - [Why C++?](#why-c)
-  - [Arduino IDE - A highly compatible coding environment](#arduino-ide)
+  - [Arduino IDE - A highly compatible coding environment](#arduino-ide---a-highly-compatible-coding-environment)
     - [Why Arduino IDE?](#why-arduino-ide)
 - [Terminarium web app](#terminarium-web-app)
   - [JavaScript - The programming language](#javascript---the-programming-language)
