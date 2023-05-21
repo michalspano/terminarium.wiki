@@ -123,7 +123,6 @@ Contains utility functions used throughout the program. It is divided into secti
 
 ## Terminarium Web Application
 
-
 This section documents the **Terminarium Web Application** codebase
 
 TODO: fix the size of the sub-headings (amount of #'s).
@@ -146,22 +145,21 @@ Building a the UI in a component based matter is very beneficial for feature sli
 
 **How to Use**
 
-**Note:** Components can be modified or require props to function. If that is the case further steps are defined in the components specific documentation.<br>
+**Note:** Components can be modified or require props to function. If that is the case further steps are defined in the components specific documentation.
 
 To use any of the vue components in the project, follow these steps:
-
 
 1. Import the component:
 
    ```javascript
-   import SetSensorRanges from './components/Componant_Name';
+   import SetSensorRanges from './components/Component_Name';
    ```
 2. Register the component within your Vue instance or other component:
 
    ```javascript
    export default {
      components: {
-       Componant_Name
+       Component_Name
      },
      // ...
    }
@@ -171,9 +169,11 @@ To use any of the vue components in the project, follow these steps:
    ```html
    <template>
      <div>
-       <Componant_Name />
+       <Component_Name />
      </div>
    </template>
+   
+   ```
 
 #### App.vue
 
@@ -192,7 +192,7 @@ This component provides a **dynamic button** that displays either "Log in" or "L
 
 ##### **Technical Description**
 
-The `<button>` element inside the component will emit an event `accessButtonEvent` when clicked. Due to the nature of emitted events in `Vue`, the event needs to be _re-emitted_ in each subsequent parent component until it reaches its intended destination: [`App.vue`](#appvue) - otherwise the event will not propagate up the component tree. Here is where the event is finally handled and processed.
+The element inside the component will emit an event `accessButtonEvent` when clicked. Due to the nature of emitted events in `Vue`, the event needs to be _re-emitted_ in each subsequent parent component until it reaches its intended destination: [`App.vue`](#appvue) - otherwise the event will not propagate up the component tree. Here is where the event is finally handled and processed.
 
 **Options:**
 
@@ -202,7 +202,7 @@ In order for this component to determine the current login status it injects a `
 
 ###### Computed
 
-The login status is checked inside a computed value `accessButtonDescription`, which dynamically returns the appropriate `String` label for the button. 
+The login status is checked inside a computed value `accessButtonDescription`, which dynamically returns the appropriate `String` label for the button.
 
 ##### **Related Components**
 
@@ -210,50 +210,38 @@ The main purpose of this component is its integration into the [`Header.vue`](#h
 
 #### Avatar.vue
 
-`Avatar.vue` is used to dynamically display the correct image and text corresponding to a specific terrarium. It also enables the user to edit the name and image as well as delete unwanted instances of the component, by emitting events that can be handled by the parent component.
+`Avatar.vue` is used to dynamically display the correct image and text corresponding to a specific terrarium. It also enables the user to edit the name and image as well as delete unwanted instances of the component - by emitting events that can be handled by the parent component.
 
 ##### **Technical Description**
 
-This component's `<template>` section defines **4 distinct elements**:
+This component's `\<template>` section defines **4 distinct elements**:
 
 - the Avatar's image itself;
 
-and, conditionally displayed:
+and conditionally displayed:
 
 - a delete button (overlaying the Avatar-image);
-- the name (underneath the Avatar-image)  
-**OR**
+- the name (underneath the Avatar-image)\
+  **OR**
 - a name input field (occupies same space as the name).
 
-By _default_ the Avatar (specifically the image) will be interactable, and upon clicking will invoke a method call (`handleAvatarClicked()`, which emits an event). Normally, the name will be displayed underneath, however, when the user has clicked the `manage terrarium` button - part of the [`SelectTerrariumPage`](#selectterrariumvue) component - instead, the name input field will be displayed in its place. This also triggers the delete button to be rendered over each Avatar-image, allowing the user to delete a specific component instance (by emitting an event). Furthermore, when the user has input a new name to the input field and _blurs_ it (either by clicking elsewhere on the page or by pressing the `enter` key) the `handleNameChange()` method will be invoked, and the new value will be assigned. 
+By _default_ the Avatar (specifically the image) will be interactable, and upon clicking will invoke a method call (`handleAvatarClicked()`, which emits an event). Normally, the name will be displayed underneath, however, when the user has clicked the `manage terrarium` button - part of the [`SelectTerrariumPage`](#selectterrariumvue) component - instead, the name input field will be displayed in its place. This also triggers the delete button to be rendered over each Avatar-image allowing the user to delete a specific component instance (emits an event). Furthermore, when the user has input a new name to the input field and _blurs_ it (either by clicking elsewhere on the page or by pressing the `enter` key) the `handleNameChange()` method will be invoked, and the new value will be assigned.
 
+**Options:** TODO: list the relevant options Example:
 
-**Options:**
-TODO: list the relevant options
-
-Example: "###### [OPTION-NAME]"
+###### 
 
 ###### Mounted()
-This lifecycle hook serves as a function that is executed after the component has been inserted into the [`DOM`](https://www.w3schools.com/js/js_htmldom.asp). In this instance it will first evaluate if the external property `isManageable` equates to `true`. Inside the if-statement's body; `Vue API`'s [`nextTick()`](https://vuejs.org/api/general.html#nexttick) schedules a callback function after the next `DOM` update cycle, ensuring that the component is fully rendered before invoking the `highlightSelectTextbox()` (which otherwise will throw an error). 
 
-Because the `isManageable` boolean value is always `false` when the parent component is [**activated**](https://vuejs.org/api/options-lifecycle.html#activated), it ensures that the callback function is **only** ever executed when a **new** `Avatar` component is added using the `Add Terrarium` button, **never** when they are rendered as part of their parent component.
+This lifecycle hook serves as a function that is executed after the component has been inserted into the [`DOM`](https://www.w3schools.com/js/js_htmldom.asp). In this instance it will first evaluate if the external property `isManageable` equates to `true`. Inside the if-statement's body; `Vue API`'s [`nextTick()`](https://vuejs.org/api/general.html#nexttick) schedules a callback function after the next `DOM` update cycle, ensuring that the component is fully rendered before invoking the `highlightSelectTextbox()` (which otherwise will throw an error).
 
-###### data()
+Because the `isManageable` boolean value is always `false` when the parent component is [**activated**](https://vuejs.org/api/options-lifecycle.html#activated), it ensure that the callback function is **only** ever executed when a new `Avatar` component is added using the `Add Terrarium` button - **never** when they are rendered as part of their parent component.
 
-This field has only one property: `localName` - declared as an empty `String`. This is where an updated name is temporarily stored. After a new name has been successfully assigned this value is updated by:
-
-###### watch:
-
-This option adds a watcher to the external `name` property, which when triggered by a state change will assign the new value to the `localName` property. 
-
-Because watchers are _lazy_ by default they don't fetch initial data - instead only fetching it when the state changes. To fix this, we declare the callback as an object with a `handler()` function and the `immediate = true` option to create an [**eager watcher**](https://vuejs.org/guide/essentials/watchers.html#eager-watchers). The result of this is that the `localName` property will correlate with the `name` property other than when the former is temporarily storing a new value.
-
-**Implementation Notes**
-TODO: write any important considerations when using component
+**Implementation Notes** TODO: write any important considerations when using component
 
 ##### **Related Components**
-TODO: list + link to related components
 
+TODO: list + link to related components
 
 ##### Background.vue
 
@@ -275,7 +263,7 @@ Overall, this `Vue` component encapsulates the **functionality** to render a cus
 
 #### DefaultPageLayout.vue
 
-The purpose of this component is to  is to consolidate essential website elements into a unified container to consistently display them throughout the website. This consists of: the **SiteHeader**, the **SiteFooter**, and the **Background**. 
+The purpose of this component is to is to consolidate essential website elements into a unified container to consistently display them throughout the website. This consists of: the **SiteHeader**, the **SiteFooter**, and the **Background**.
 
 ##### Technical description
 
@@ -284,6 +272,7 @@ An event listener is attached to the `Header.vue` component that is embedded in 
 ##### Related Components
 
 Imports and uses:
+
 - [`Header.vue`](#headervue)
 - [`Footer.vue`](#footervue)
 - [`Background.vue`](#backgroundvue)
@@ -307,7 +296,6 @@ The Header component contains a `HTML` `nav` element that checks the value of th
 In addition two the 3 general steps defined for all components.
 
 4. Customise the component as needed: You can modify the component's appearance and behaviour by adding CSS classes, inline styles, or modifying the component's code.
-
 5. Interact with the component: The component holds a logo image that can be clicked to go back to the home screen from any other page in the application. The navbar links can also be clicked to from all screens and re routes you to the specific page that was clicked. The header contains a log in button which is a child component, the behaviour of the log in button can be found under `AccessButton`.
 
 **Child components**
@@ -333,9 +321,11 @@ The YouTube video is embedded using functionality provided by the external [Vue-
 
 ##### MonitorTerrarium.vue
 
-TODO: Document the contents of this file
+**Description**
 
 The MonitorTerrarium components displays environment values from a enclosure fitted with the Wio terminal system that is equipped with 6 sensors. The component displays sensor types, current sensor readings, 1 hour average readings, 24 hour average readings and graphs indicating sensor reading fluctuations over time. Values in the current readings column are displayed in green (good) or red (bad) based on wether they are within the users defined environment ranges. This makes it possible for users to quickly determine if the wellness of their enclosure in real time.
+
+TODO: Document the contents of this file
 
 ##### Register.vue
 
@@ -349,21 +339,23 @@ TODO: Document the contents of this file
 
 ##### SetSensorRanges.vue
 
-The `SetSensorRanges` component is used to set the desired environment ranges for terrarium enclosures via the website. It allows the user to input minimum and maximum values for five different sensors: moisture, light, loudness, temperature, and humidity. The component handles validation of the ranges and publishes them to a mqtt broker. The component also saves and retrieves ranges using local storage to achieve persistent ranges between sessions in the web browser.
-
-##### **Technical Description**
-
-**How to use:**
+The `SetSensorRanges` component is used to set the desired environment ranges for terrarium enclosures via the website. It allows the user to input minimum and maximum values for five different sensors: moisture, light, loudness, temperature, and humidity. The component handles validation of the ranges and publishes them to a mqtt broker. The component also saves and retrieves ranges using local storage to achieve persistent ranges between sessions in the web browser. **How to use:**
 
 In addition two the 3 general steps defined for all components.
 
 4. Customise the component as needed: You can modify the component's appearance and behaviour by adding CSS classes, inline styles, or modifying the component's code.
-
 5. Interact with the component: The component provides input fields for setting the desired environment ranges for terrarium enclosures. The user can input the minimum and maximum values for five different sensors: moisture, light, loudness, temperature, and humidity. The component handles validation of the ranges and publishes them to an MQTT broker. The ranges are also saved in local storage for persistence.
+
+###### `created`
+
+A for loop Iterates over all sensor name in the sensorNames array. During every iteration of the loop min and max is set for a sensor. The local storage object is accessed and if given a key, if the is mapped to a value in local storage the value is set to a sensors min and max data. If the key is not mapped to a value the data is set to 0.
+
+After populating the range data the window objects scroll property is accessed so that the user enters the set sensor ranges page at the top. This is necessary as the button to enter the page from the Your terrariums page can be located far down the screen on smaller devices.
 
 **Styling**
 
 The `SetSensorRanges` component includes CSS styling, which can be customised by modifying the corresponding CSS classes in the component's **style scoped** section. Changes in **style scoped** only applies to elements within the component.
+
 
 **Troubleshooting**
 
@@ -423,7 +415,7 @@ The function utilizes Firebase's `onValue` **listener** to listen for changes in
 
 If the time difference is less than the specified number of hours, the entry is added to the `result` `Object`. The result `Object` is organized based on sensor types, where a sensor type is given a `Object` of the timestamp and the recorded value.
 
-> Example: { 'temperature': { timestamp: <timestamp>, value: <value> }, 'humidity': { timestamp: <timestamp>, value: <value> }, ... }
+> Example: { 'temperature': { timestamp: , value: }, 'humidity': { timestamp: , value: }, ... }
 
 Finally, the promise is resolved with the populated result `Object`.
 
