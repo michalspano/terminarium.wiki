@@ -186,6 +186,8 @@ More specifically regarding the way the sensor data is stored:
 
 In addition, at a defined time-interval, the function `writeToDB()` retrieves the current data stored in `sensorValues` and `vibrationCount` (including the timestamps) and passes it to the `write()` function in `database.js` to be written to the **Firebase Realtime Database**.
 
+The page routing is handled by the vue app instance. All url's defined within the app instance and when the component is mounted to the DOM a event listener of type hashchange
+
 #### AccessButton.vue
 
 This component provides a **dynamic button** that displays either "Log in" or "Log out" based on the user's login status.
