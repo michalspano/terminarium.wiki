@@ -36,8 +36,7 @@ The team has opted to use `C++` in the development for the **Wio Terminal** over
 ### `Arduino IDE`
 
 - Used for working with the **Wio terminal.**
-- `Arduino IDE` is used mainly because of its many essential features for working with micro-controllers such as the **Wio Terminal** being supported by default. The official documentation for getting started with the **Wio Terminal** also uses `Arduino IDE`.
-- TODO: Expand on this section
+- `Arduino IDE` is used mainly because of its many essential features for working with micro-controllers such as the **Wio Terminal** being supported by default. The official documentation for getting started with the **Wio Terminal** also uses it. Lastly, `Arduino IDE` offers a plethora of Arduino-specific libraries easily and conveniently installable from within the IDE platform. This also enables very easy downgrading and upgrading of board and library versions where necessary for testing and troubleshooting.
 
 ## Terminarium web app
 
