@@ -1,6 +1,6 @@
 # Terminarium - Wiki
 
-![](images/terminarium.png){width="300px"}
+![](images/terminarium.png)
 
 ### Table of Contents
 
@@ -295,6 +295,3 @@ The contributing guidelines for the Terminarium project should be adhered to by 
 
 The **license** of the project is to be added once it has been released as an open-source repository to a public platform (i.e. `GitHub`).
 
----
-
-_Terminarium Wiki 2023_, `DIT113`, University of Gothenburg | Chalmers University of Technology, Sweden
