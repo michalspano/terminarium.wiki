@@ -1,10 +1,10 @@
 ## Scope
 
-The list of **requirements** that the team worked on during this sprint can be found via the `Sprint:1` __label__ at the following link: [__Sprint \#1__](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/issues/?sort=created_date&state=all&label_name%5B%5D=Sprint%3A1&first_page_size=20). 
+The list of **requirements** that the team worked on during this sprint can be found via the `Sprint:1` __label__ at the following link: [__Sprint \#1__](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/issues/?sort=created_date&state=all&label_name%5B%5D=Sprint%3A1&first_page_size=20) [internal].
 
 The team has __successfully__ completed all the requirements as part of this sprint, aside from #20 which was not completed due to __excessive complexity__, and the team has agreed that such functionality is not necessary for the project's development at this stage.
 
-Moreover, the team has managed to work beyond the requirements, and has started to work on additional tasks defined in the `Stretch` __milestone__ that can be further explored at the following link: [__Stretch__](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/milestones/2#tab-issues).
+Moreover, the team has managed to work beyond the requirements, and has started to work on additional tasks defined in the `Stretch` __milestone__ that can be further explored at the following link: [__Stretch__](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/milestones/2#tab-issues) [internal].
 
 ## Challenges and Lessons Learned
 

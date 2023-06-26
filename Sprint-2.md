@@ -1,4 +1,4 @@
-The __milestone__ can be found at the following link: [__Sprint \#2__](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/milestones/3).
+The __milestone__ can be found at the following link: [__Sprint \#2__](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/milestones/3) [internal].
 
 ## Objective
 
@@ -28,12 +28,12 @@ The following section includes the list of __requirements__ that were considered
 10. #42: Create Terminarium website footer 
 11. #43: Create Website "Page"-template
 12. #45: Implement global dynamic data properties in Vue
-    - This issue was closed and labeled as `deprecated`; a comment explaining the reason for this is provided under the issue, namely [here](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/issues/45#note_122136).
+    - This issue was closed and labeled as `deprecated`; a comment explaining the reason for this is provided under the issue, namely [here](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/issues/45#note_122136) [internal].
 13. #49: Update the System's Design (diagram)
 14. #50: Create set sensor values UI component
 15. #52: Create back-end functionality for displaying data in the form of graphs
 16. #53: Create logic for fetching data from firebase for displaying as graphs on website
-    - This issue was, however, closed and not completed; an analogy describing the reason for this is provided via a comment under the issue, namely [here](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/issues/53#note_121365).
+    - This issue was, however, closed and not completed; an analogy describing the reason for this is provided via a comment under the issue, namely [here](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/issues/53#note_121365) [internal].
 17. #54: Update Sprint #2 Delivery Wiki sub-page
 18. #55: Create Website "Avatar"-component
 19. #56: Create Website "Your Terrariums"-page 

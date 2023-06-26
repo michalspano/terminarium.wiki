@@ -13,9 +13,11 @@ The **Pipeline** of the project consists of the following jobs:
 
 ### Pipeline Configuration
 
-The **configuration** of the **Pipeline** is defined in the `gitlab-ci.yml` file in the **root** of the repository. It can be found [here](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/blob/main/.gitlab-ci.yml).
+**TODO:** Migrate the Pipeline Configuration (`GitLab`-based) to `GitHub`'s Actions.
 
-It was emphasized in the project that the **Pipeline** should be **efficient**, **well-documented**, and **structured**, hence the separation to standalone jobs.
+~~The **configuration** of the **Pipeline** is defined in the `gitlab-ci.yml` file in the **root** of the repository. It can be found [here](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/blob/main/.gitlab-ci.yml).~~
+
+~~It was emphasized in the project that the **Pipeline** should be **efficient**, **well-documented**, and **structured**, hence the separation to standalone jobs.~~
 
 ### Pipeline Jobs - Breakdown
 

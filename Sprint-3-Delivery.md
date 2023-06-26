@@ -1,6 +1,6 @@
 ## Scope
 
-The list of **requirements** that the team worked on during this sprint can be found via the `Sprint:3` __label__ at the following link: [__Sprint \#3__](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/issues/?sort=created_date&state=all&label_name%5B%5D=Sprint%3A3&first_page_size=20).
+The list of **requirements** that the team worked on during this sprint can be found via the `Sprint:3` __label__ at the following link: [__Sprint \#3__](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/issues/?sort=created_date&state=all&label_name%5B%5D=Sprint%3A3&first_page_size=20) [internal].
 
 The **objective** of the sprint, as stated in [Sprint 3](Sprint-3#objective), _"**Objective:** Enhance Website Application, Implement GitLab Pipeline, Supply Backend Functionality, and Refactor Software for Project Delivery"_ defined the **scope** of the requirements/enhancements/tasks that were considered for this sprint.
 

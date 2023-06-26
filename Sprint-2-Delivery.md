@@ -1,6 +1,6 @@
 ## Scope
 
-The list of **requirements** that the team worked on during this sprint can be found via the `Sprint:2` __label__ at the following link: [__Sprint \#2__](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/issues/?sort=created_date&state=all&label_name%5B%5D=Sprint%3A2&first_page_size=20).
+The list of **requirements** that the team worked on during this sprint can be found via the `Sprint:2` __label__ at the following link: [__Sprint \#2__](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/issues/?sort=created_date&state=all&label_name%5B%5D=Sprint%3A2&first_page_size=20) [internal].
 
 The work for the **scope** of the sprint consisted primarily of:
 1. Development of **UI** in a web-based environment using `Vue.js` and `Node.js`;
@@ -31,7 +31,7 @@ However, the team did not succeed in implementing the following issues: #45, #47
   - The **memory limits** of the **Wio Terminal** (particularly with drawing the sprites on the LCD screen while utilizing the WiFi library)
 - In terms of developing the `JS` modules, the team has managed to overcome all struggles neatly.
 
-__Further description__ of the encountered challenges can be obtained [here](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/wikis/Sprint-2-Challenges).
+__Further description__ of the encountered challenges can be obtained [here](https://github.com/michalspano/terminarium/wiki/Sprint-2-Challenges).
 
 ## Learning Outcomes
 

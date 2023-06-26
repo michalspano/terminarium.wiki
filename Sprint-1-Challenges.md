@@ -20,10 +20,10 @@ A considerable source of confusion came from ascertaining what information was t
 
 ### General discipline
 
-Discipline with regard to all processes on 'GitLab' needed to be cultivated as team members familiarized themselves with the platform. Details like forgetting to change status labels or including issue numbers in commit messages were commonplace, but expected. Eventually, as we learned our way around it, these oversights lessened. This challenge was solved definitively by producing our [__Code of Conduct__](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/blob/main/CONTRIBUTING.md), which codifies concrete contribution standards and even includes a checklist for team members to memorize. When in doubt, we can fall back on this.
+Discipline with regard to all processes on 'GitLab' needed to be cultivated as team members familiarized themselves with the platform. Details like forgetting to change status labels or including issue numbers in commit messages were commonplace, but expected. Eventually, as we learned our way around it, these oversights lessened. This challenge was solved definitively by producing our [__Code of Conduct__](https://github.com/michalspano/terminarium/blob/main/CONTRIBUTING.md), which codifies concrete contribution standards and even includes a checklist for team members to memorize. When in doubt, we can fall back on this.
 
 
-All of these challenges were overcome in large part thanks to [__Michal__](https://git.chalmers.se/spano), who had thorough prior experience and mentored us in its use. Through the oversight of his expertise and the additional guidance of our assigned teaching assistants, team members grasped the core concepts and learned the checklist of 
+All of these challenges were overcome in large part thanks to [__Michal__](https://github.com/spano), who had thorough prior experience and mentored us in its use. Through the oversight of his expertise and the additional guidance of our assigned teaching assistants, team members grasped the core concepts and learned the checklist of 
 
 ## Wio Terminal
 

@@ -1,4 +1,4 @@
-The __milestone__ can be found at the following link: [__Sprint \#1__](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/milestones/1).
+The __milestone__ can be found at the following link: [__Sprint \#1__](https://git.chalmers.se/courses/dit113/2023/group-15/terminarium/-/milestones/1) [internal].
 
 ## Objective
 
